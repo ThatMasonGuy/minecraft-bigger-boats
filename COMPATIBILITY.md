@@ -1,5 +1,7 @@
 # Compatibility
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
+
 Scope: Bigger Boats source compatibility from Minecraft `1.20` onward using the
 same version-profile model as Lifetime Stat Tracker.
 
@@ -14,10 +16,10 @@ same version-profile model as Lifetime Stat Tracker.
 | `26.2` | `26.2` | `26.2` | `26.x` |
 | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.x` |
 
-## Candidate Release Profiles
+| `26.3` | `26.3` | `26.3` | `26.x` |
+| `26.4` | `26.4` | `26.4` | `26.x` |
 
-- `26.3` and `26.4`: exact stable runtime versions, existing `26.x` overlay
-  subject to compile and live smoke testing.
+Both profiles passed packaged client and functional server checks.
 
 ## Drift Surfaces
 

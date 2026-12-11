@@ -1,4 +1,4 @@
-﻿{
+{
     "schema_version":  1,
     "profiles":  {
                      "1.20-1.20.4":  {
@@ -345,7 +345,7 @@
                                                                                   }
                                                                }
                                          },
-                     "26.3": {"profile_id": "26.3", "game_versions": {"26.3": {"status": "pending", "notes": "Local Fabric diagnostic functional server test passed with a test-only jar on 2026-12-11; exact Gradle-packaged client and server validation pending."}}},
-                     "26.4": {"profile_id": "26.4", "game_versions": {"26.4": {"status": "pending", "notes": "Local Fabric diagnostic functional server test passed with a test-only jar on 2026-12-11; exact Gradle-packaged client and server validation pending."}}}
+                     "26.3": {"profile_id": "26.3", "game_versions": {"26.3": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721567702", "notes": "Packaged client and server passed with four riders, fifth rejected, ordered separated seats, dismount and remount."}}},
+                     "26.4": {"profile_id": "26.4", "game_versions": {"26.4": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721567702", "notes": "Packaged client and server passed with four riders, fifth rejected, ordered separated seats, dismount and remount."}}}
                  }
 }
