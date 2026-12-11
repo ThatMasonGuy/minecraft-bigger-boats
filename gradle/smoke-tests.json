@@ -344,6 +344,8 @@
                                                                                                   ]
                                                                                   }
                                                                }
-                                         }
+                                         },
+                     "26.3": {"profile_id": "26.3", "game_versions": {"26.3": {"status": "pending", "notes": "Local Fabric diagnostic functional server test passed with a test-only jar on 2026-12-11; exact Gradle-packaged client and server validation pending."}}},
+                     "26.4": {"profile_id": "26.4", "game_versions": {"26.4": {"status": "pending", "notes": "Local Fabric diagnostic functional server test passed with a test-only jar on 2026-12-11; exact Gradle-packaged client and server validation pending."}}}
                  }
 }

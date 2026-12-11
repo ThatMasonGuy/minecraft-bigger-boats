@@ -39,6 +39,11 @@ public final class BiggerBoatsServerSmokeTest {
             throw new IllegalStateException("Bigger Boats smoke geometry is not configured for four passengers.");
         }
 
+        String gameVersion = System.getProperty("biggerboats.smokeGameVersion", "unknown");
+        if ("26.3".equals(gameVersion) || "26.4".equals(gameVersion)) {
+            BiggerBoatsServerFunctionalTest.verify(server);
+        }
+
         System.out.println(
                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS minecraftProfile="
                         + System.getProperty("biggerboats.smokeMinecraftProfile", "unknown")

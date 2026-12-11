@@ -1,4 +1,13 @@
 # Changelog
+## Unreleased
+
+- Staged stable Minecraft `26.3` and `26.4` candidate profiles with Fabric Loader
+  `0.20.1`, Loom `1.19.7`, and Gradle `9.8.0`; promotion awaits verification.
+- Added a real server-side functional smoke assertion for stable 26.3 and
+  26.4: natural boarding, four-rider capacity, fifth rejection, separated
+  positions, dismount, and replacement. Both versions passed a local Fabric
+  diagnostic launch; official packaged and client validation remains pending.
+
 
 ## 1.0.1 - 2026-06-24
 

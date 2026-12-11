@@ -14,6 +14,11 @@ same version-profile model as Lifetime Stat Tracker.
 | `26.2` | `26.2` | `26.2` | `26.x` |
 | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.x` |
 
+## Candidate Release Profiles
+
+- `26.3` and `26.4`: exact stable runtime versions, existing `26.x` overlay
+  subject to compile and live smoke testing.
+
 ## Drift Surfaces
 
 - `1.20.x` uses `net.minecraft.world.entity.vehicle.Boat` directly.

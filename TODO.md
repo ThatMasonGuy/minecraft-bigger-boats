@@ -1,6 +1,15 @@
 # TODO
 
 ## Current Checkpoint
+- Stable `26.3` and `26.4` profiles are candidates pending build, packaged
+  client and dedicated-server validation.
+- Cloud diagnostics on 2026-12-11 compiled all candidate Java sources for
+  both stable versions with JDK 25 and the exact official APIs. Separate
+  test-only jars ran the real dedicated-server functional mount, capacity,
+  seating, dismount and replacement checks successfully on both versions.
+  Official Gradle packaging and graphical client checks remain pending due to
+  cloud sandbox platform limitations. Keep candidate profiles unpromoted.
+
 
 - `v1.0.1` was published from commit
   `fe4617029325685b16b2d83ca85fd6100a52a9ed`.
