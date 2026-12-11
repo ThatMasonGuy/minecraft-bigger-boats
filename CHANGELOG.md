@@ -1,6 +1,9 @@
 # Changelog
 ## Unreleased
 
+- Stabilize hosted client smoke launches with SDL3 EGL, Mesa software
+  graphics, a longer live tick window, and bounded task execution.
+
 - Staged stable Minecraft `26.3` and `26.4` candidate profiles with Fabric Loader
   `0.20.1`, Loom `1.19.7`, and Gradle `9.8.0`; promotion awaits verification.
 - Added a real server-side functional smoke assertion for stable 26.3 and

@@ -5,9 +5,11 @@ import net.minecraft.client.Minecraft;
 
 public final class BiggerBoatsSmokeTest {
     private static final String SMOKE_TEST_PROPERTY = "biggerboats.smokeTest";
-    private static final int PASS_AFTER_TICKS = 20;
+    private static final int PASS_AFTER_TICKS = 120;
+    private static final long MIN_TICK_WINDOW_NANOS = 8_000_000_000L;
 
     private static int ticks;
+    private static long firstTickNanos;
     private static boolean complete;
 
     private BiggerBoatsSmokeTest() {
@@ -27,8 +29,11 @@ public final class BiggerBoatsSmokeTest {
             return;
         }
 
+        if (ticks == 0) {
+            firstTickNanos = System.nanoTime();
+        }
         ticks++;
-        if (ticks < PASS_AFTER_TICKS) {
+        if (ticks < PASS_AFTER_TICKS || System.nanoTime() - firstTickNanos < MIN_TICK_WINDOW_NANOS) {
             return;
         }
 
