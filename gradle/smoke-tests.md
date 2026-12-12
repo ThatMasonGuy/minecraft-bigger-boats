@@ -1,5 +1,7 @@
 # Smoke Tests
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
+
 The smoke launcher is inherited from Lifetime Stat Tracker and adapted for one
 public Bigger Boats jar.
 
@@ -50,6 +52,49 @@ making that historical record publish-blocking again.
   and `26.3-snapshot-1`, game versions `26.2` and `26.3-snapshot-1`, install
   set `bigger-boats-client-only`, with marker `BIGGERBOATS_SMOKE_TEST_PASS`
   and `maxPassengers=4`.
+
+## Stable 26.3/26.4 functional candidate check
+
+The server smoke additionally invokes `BiggerBoatsServerFunctionalTest` for
+exact stable 26.3 and 26.4. It constructs a vanilla oak boat and five vanilla
+chickens in the running server level, using normal (not forced) riding calls.
+Four must mount, the fifth must fail, `positionRider` must place the four
+riders in distinct ordered seats, and dismounting one must release a seat for
+the remaining rider. The temporary entities are not persisted to disk. The
+server smoke cannot pass for these profiles without all functional assertions.
+
+Cloud diagnostic evidence (2026-12-11 Brisbane):
+
+- The official Minecraft 26.3 and 26.4 client archives matched the Mojang
+  version manifest SHA-1 values. All common/client/26.x-overlay Java sources
+  compiled with JDK 25 `javac --release 25 -proc:none` against the exact
+  Minecraft and Fabric Loader/API/Mixin dependencies.
+- Both exact dedicated server versions launched using the official Fabric
+  installer server launcher (1.1.2), Loader 0.20.1 and matching Fabric API,
+  with a **test-only** JAR assembled from those compiled classes and expanded
+  resources. Both printed `BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS
+  riders=4 fifthRejected=true seatsSeparated=true remount=true` followed by the
+  normal server smoke marker, stopped cleanly and exited 0. The server listened
+  on a loopback-only ephemeral port.
+- `javap` confirmed the existing client renderer mixin target method signatures
+  and the targeted `PoseStack.scale(FFF)` invocation in both official client
+  archives. This is static signature evidence, not visual client validation.
+- The cloud sandbox denied the local socket required by Loom platform setup
+  and no graphical client could be launched. The diagnostic JAR is not the
+  official Gradle release artifact. Actual multiplayer player connections,
+  controlling player selection, and frame rendering were not tested.
+- Keep these profiles `candidate` and their historical matrix records `pending`
+  until `buildRelease` and packaged client/server checks succeed. Re-run the
+  historical supported-profile matrix after the wrapper change before publish.
+
+Focused acceptance on a computer able to launch Loom and the Minecraft client:
+
+```bash
+./gradlew buildRelease -Pminecraft_version_profile=26.3 --no-daemon --console=plain
+./gradlew buildRelease -Pminecraft_version_profile=26.4 --no-daemon --console=plain
+./gradlew smokeTestSelectedServers -Pbiggerboats_smoke_profiles=26.3,26.4 -Pbiggerboats_smoke_game_versions=26.3,26.4 --no-daemon --console=plain
+./gradlew smokeTestSelectedClients -Pbiggerboats_smoke_profiles=26.3,26.4 -Pbiggerboats_smoke_game_versions=26.3,26.4 --no-daemon --console=plain
+```
 
 ## Publish Evidence
 
