@@ -109,6 +109,13 @@ dependencies {
 	}
 	add(fabric_dependency_configuration, "net.fabricmc:fabric-loader:${loader_version}")
 	add(fabric_dependency_configuration, "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
+}
+
+test {
+	useJUnitPlatform()
+	workingDir temporaryDir
 }
 
 processResources {
@@ -595,9 +602,12 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 
 		gameVersionsForSmoke.each { gameVersion ->
 			installSetsForSmoke.each { installSet ->
+				def passengerLimit = applySelectionFilters && installSet.kind == 'server'
+						? findProperty('biggerboats_smoke_max_passengers') : null
+				def logSuffix = passengerLimit == null ? '' : "-max${passengerLimit}"
 				def taskName = "${taskPrefix}${safeTaskSuffix(profileName)}On${safeTaskSuffix(gameVersion)}${installSet.taskSuffix}"
 				def modListFile = layout.buildDirectory.file("smoke-mod-lists/${profileId}/${gameVersion}/${installSet.id}.txt")
-				def smokeLogFile = layout.buildDirectory.file("smoke-logs/${profileId}/${gameVersion}/${installSet.id}.log")
+				def smokeLogFile = layout.buildDirectory.file("smoke-logs/${profileId}/${gameVersion}/${installSet.id}${logSuffix}.log")
 				def smokeOutput = new ByteArrayOutputStream()
 				def runArguments = [
 						gradleWrapperExecutable,
@@ -608,6 +618,9 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 						"-Pbiggerboats_smoke_install_set=${installSet.id}",
 						"-Pbiggerboats_smoke_mods=@${modListFile.get().asFile.absolutePath}"
 				]
+				if (passengerLimit != null) {
+					runArguments.add("-Pbiggerboats_smoke_max_passengers=${passengerLimit}")
+				}
 				if (useSmokeTestNestedNoDaemon) {
 					runArguments.add('--no-daemon')
 				}
@@ -651,8 +664,17 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 						if (exitValue != 0) {
 							throw new GradleException("Smoke test ${taskName} failed with exit code ${exitValue}. Log: ${logFile}")
 						}
+						if (outputText.readLines().any { it.contains('@Mixin target') && it.contains('from mod bigger-boats') }) {
+							throw new GradleException("Smoke test ${taskName} could not apply a Bigger Boats mixin. Log: ${logFile}")
+						}
+						if (installSet.kind == 'server' && !outputText.contains("BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=${passengerLimit ?: 4} ")) {
+							throw new GradleException("Smoke test ${taskName} did not verify boat behavior. Log: ${logFile}")
+						}
 						if (!outputText.contains(installSet.passMarker)) {
 							throw new GradleException("Smoke test ${taskName} did not print ${installSet.passMarker}. Log: ${logFile}")
+						}
+						if (installSet.kind == 'server' && !outputText.contains(" maxPassengers=${passengerLimit ?: 4} ")) {
+							throw new GradleException("Smoke test ${taskName} loaded the wrong passenger limit. Log: ${logFile}")
 						}
 					}
 				}

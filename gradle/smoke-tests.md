@@ -35,6 +35,21 @@ making that historical record publish-blocking again.
 
 ## Local Evidence
 
+- 2026-12-16: The revised 1.x jars passed six-player server smoke on
+  `1.20`, `1.21.8` and `1.21.10`. The 1.21.10 run used the jar
+  compiled on 1.21.11.
+- 2026-12-16: Before regrouping 1.x, all eight 1.1.0 jars passed the six-player
+  functional and server smoke checks at their build anchors on `1.20`,
+  `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3-snapshot-1`, `26.3`
+  and `26.4`. Other patch versions in the grouped profiles still need
+  the full release validation run.
+- 2026-12-16: The 1.1.0 packaged server on Minecraft `26.4` passed with
+  limits 1, 3, 6 and 8 and with the generated four-seat default. An
+  additional launch with `maxPassengers=potato` logged a warning, preserved
+  the file and passed at four. Each run checked boarding, overflow, seat
+  positions, driver control, seat reuse and remount. The packaged `26.4`
+  client passed `smokeTestSelectedClients` with `geometryTestedThrough=8`
+  and did not create a passenger configuration.
 - 2026-06-13: `smokeTestSelectedServers` passed for profile `1.21.11`, game
   version `1.21.11`, install set `bigger-boats-server-only`, with marker
   `BIGGERBOATS_SERVER_SMOKE_TEST_PASS` and `maxPassengers=4`.
@@ -53,15 +68,41 @@ making that historical record publish-blocking again.
   set `bigger-boats-client-only`, with marker `BIGGERBOATS_SMOKE_TEST_PASS`
   and `maxPassengers=4`.
 
-## Stable 26.3/26.4 functional candidate check
+## Configurable capacity checks for 1.1.0
 
-The server smoke additionally invokes `BiggerBoatsServerFunctionalTest` for
-exact stable 26.3 and 26.4. It constructs a vanilla oak boat and five vanilla
-chickens in the running server level, using normal (not forced) riding calls.
-Four must mount, the fifth must fail, `positionRider` must place the four
-riders in distinct ordered seats, and dismounting one must release a seat for
-the remaining rider. The temporary entities are not persisted to disk. The
-server smoke cannot pass for these profiles without all functional assertions.
+Every exact Minecraft version must pass the functional check and load all
+required mixin targets. The server test uses a vanilla boat and temporary
+survival players. The players call normal
+`startRiding` on a running server. The test checks the driver and ordered
+positions as each player boards, rejects one extra player, checks control
+transfer when the driver exits, and tests seat reuse and the original
+driver's remount after the vanilla cooldown. It prints
+`BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS` only after all assertions pass.
+The test entities never enter the world's persistent entity store.
+These tests check which player controls the boat. They do not simulate
+keyboard input from a connected multiplayer client.
+
+Use the selected server task with `biggerboats_smoke_max_passengers` to
+write a real config in a separate smoke directory per limit. For example,
+run the following from the repository root in PowerShell.
+
+```powershell
+$checks = @('smokeTestSelectedServers', '-Pbiggerboats_smoke_profiles=26.4',
+    '-Pbiggerboats_smoke_game_versions=26.4', '--no-daemon', '--console=plain')
+.\gradlew.bat @checks
+.\gradlew.bat @checks '-Pbiggerboats_smoke_max_passengers=3'
+.\gradlew.bat @checks '-Pbiggerboats_smoke_max_passengers=6'
+```
+
+The default run expects four passengers. Each explicit limit from 1 to 8
+gets a `-maxN` suffix on the run directory and smoke log. The launcher
+checks the reported limit so an unintended fallback cannot pass a custom
+case. Client smoke checks the geometry through eight riders without a
+server config. It does not verify individual rendered frames.
+
+## Historical stable 26.3/26.4 candidate check
+
+The original candidate check used a vanilla oak boat and five chickens.
 
 Cloud diagnostic evidence (2026-12-11 Brisbane):
 
@@ -131,9 +172,9 @@ Focused acceptance on a computer able to launch Loom and the Minecraft client:
 ## Commands
 
 ```powershell
-.\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
-.\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
-.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat ciValidation --no-daemon --console=plain
 ```
 

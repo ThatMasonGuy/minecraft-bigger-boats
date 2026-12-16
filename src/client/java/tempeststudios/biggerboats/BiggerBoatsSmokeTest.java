@@ -38,8 +38,11 @@ public final class BiggerBoatsSmokeTest {
         }
 
         complete = true;
-        if (BiggerBoatsGeometry.MAX_PASSENGERS != 4 || BiggerBoatsGeometry.boatLengthScale(4) <= 1.0F) {
-            throw new IllegalStateException("Bigger Boats smoke geometry is not configured for four passengers.");
+        for (int count = 3; count <= BiggerBoatsConfig.MAX_SUPPORTED_PASSENGERS; count++) {
+            if (BiggerBoatsGeometry.boatLengthScale(count) <= BiggerBoatsGeometry.boatLengthScale(count - 1)
+                    || BiggerBoatsGeometry.seatOffset(count - 1, count) >= BiggerBoatsGeometry.seatOffset(count - 2, count)) {
+                throw new IllegalStateException("Bigger Boats client geometry failed for " + count + " passengers.");
+            }
         }
 
         System.out.println(
@@ -51,7 +54,7 @@ public final class BiggerBoatsSmokeTest {
                         + System.getProperty("biggerboats.smokeReleaseProfile", "unknown")
                         + " installSet="
                         + System.getProperty("biggerboats.smokeInstallSet", "unknown")
-                        + " maxPassengers=" + BiggerBoatsGeometry.MAX_PASSENGERS
+                        + " geometryTestedThrough=" + BiggerBoatsConfig.MAX_SUPPORTED_PASSENGERS
                         + " injectedMods="
                         + System.getProperty("fabric.addMods", "unknown")
         );

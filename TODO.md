@@ -1,5 +1,32 @@
 # TODO
 
+## Configurable passenger limit for 1.1.0
+
+- Issue #6 adds `config/bigger-boats.properties` on dedicated and integrated
+  server startup. `maxPassengers` accepts 1 through 8 and defaults to 4.
+  Missing or invalid values fall back to 4 without replacing existing files.
+- All four boat overlays read the server limit. Positions and optional client
+  rendering follow the live rider count, including five through eight seats.
+- Added config and geometry tests and made smoke checks capacity-aware.
+- Local `buildAllVersions` passed on 2026-12-16 for all eight profiles,
+  including 14 JUnit cases per profile and release metadata verification.
+- The previous publish log (run `48685423914`) showed missing boat and
+  renderer targets on 1.20.5 through 1.21.1. Regrouped the 1.x jars at
+  the 1.21.2 and 1.21.9 API changes without adding artifacts or dropping
+  supported game versions. All exact server runs now exercise real boats
+  with temporary players. Both launchers reject missing mod mixin targets.
+- Selected runs can stage a separate config with
+  `-Pbiggerboats_smoke_max_passengers=6`. The regrouped jars passed
+  six-player checks on 1.20, 1.21.8 and 1.21.10.
+- Local 26.4 server checks passed at 1, 3, 4 (generated default), 6 and 8
+  riders, including driver handoff and remount. An invalid file was left
+  intact with a warning and a four-rider fallback. The optional 26.4 client
+  passed its launch and geometry checks without creating a config.
+- Next, validate all 26 exact versions in the guarded workflow for PR #8.
+  Publish 1.1.0, tag the published commit, create the GitHub Release and
+  sync the Modrinth page. Check steering input and seat appearance with
+  connected players separately. NeoForge remains under issue #7.
+
 Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
 
 - Listing refresh: updated the canonical Modrinth copy and aligned the README lead. Sync the summary and description from `gradle/modrinth-project-pages.md`; verify both fields against the API after writing. No release or version metadata change.
@@ -99,7 +126,7 @@ a longer client tick window; verify exact candidates and both clean exits.
   - `1.0.1+mc26.1-26.1.2`: `ViIEU5Hi`
   - `1.0.1+mc26.2`: `7jcZxjqL`
   - `1.0.1+mc26.3-snapshot-1`: `gNaGk4dn`
-- Keep active release notes in `gradle/release-notes/1.0.1.md`.
+- Keep active release notes in `gradle/release-notes/1.1.0.md`.
 - Keep the previous `1.0.0` release notes in `gradle/release-notes/1.0.0.md`.
 - Keep public project-page copy in `gradle/modrinth-project-pages.md`.
 - After a successful real publish, tag the exact publish workflow commit.
