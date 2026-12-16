@@ -1,6 +1,8 @@
 # Changelog
 ## Unreleased
 
+- Clarify Bigger Boats’s public feature summary and installation details in the canonical Modrinth copy and README.
+
 - Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.
 
 - Replace project and embedded icons with deterministic plain typography.

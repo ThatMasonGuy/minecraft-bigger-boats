@@ -1,5 +1,8 @@
 # Modrinth Project Page Copy
 
+Maintain the summary and description here before syncing the live listing. Use
+only the contents of those sections, not the live update record.
+
 ## Bigger Boats
 
 - Modrinth project name: `Bigger Boats`
@@ -8,23 +11,17 @@
 
 ## Summary
 
-Let up to four players ride in one vanilla boat. Server-side first, optional
-client polish.
+Carry more players in the same vanilla Minecraft boat. Fabric server mod with optional client seating and visuals.
 
 ## Description
 
-Bigger Boats keeps vanilla boats simple, but makes them better for small groups.
-Install it on a Fabric server and up to four players can ride in the same boat.
-No new recipe, no new boat item, no custom entity to teach players about.
+Bigger Boats lets more players ride in the same boat in Minecraft Java multiplayer. Install it on your Fabric server and use the same vanilla boats you already have. No new boat items, recipes, or custom entities. The current public build seats up to four players instead of the vanilla two.
 
-The server controls the important behavior, so unmodded clients can still join.
-Players who install the mod on their client get cleaner visuals: extra riders
-are spaced out and the boat stretches slightly when a third or fourth passenger
-is aboard.
+The server handles passenger capacity, so unmodded clients can still join and ride. Players using the optional client mod get better seat spacing and a longer boat model when three or four passengers are aboard. Boats with one or two passengers keep their vanilla look.
 
 ## Features
 
-- Four players per vanilla boat
+- More seats in vanilla boats
 - Server-side gameplay support
 - Optional client-side visual polish
 - Normal one- and two-passenger boats stay visually normal
@@ -33,11 +30,16 @@ is aboard.
 
 ## Install Note
 
-For multiplayer, install Bigger Boats on the Fabric server. Clients do not need
-the mod to connect or ride, but installing it client-side improves how crowded
-boats look.
+For multiplayer, install Bigger Boats on the Fabric server. Clients do not need the mod to connect or ride, but installing it client-side improves how crowded boats look.
 
 Fabric API is required.
+
+## Downloads and compatibility
+
+Fabric builds are available for Minecraft Java 26.3 and 26.4. Pick the file that matches your exact Minecraft version and loader. Older builds are listed on Modrinth.
+
+- [Modrinth versions](https://modrinth.com/mod/AqXkZezn/versions)
+- [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/all)
 
 ## Live Update Record
 
