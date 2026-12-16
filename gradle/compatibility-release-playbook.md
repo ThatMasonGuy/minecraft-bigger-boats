@@ -30,3 +30,7 @@ Do not call a profile publish-ready until:
 - server checks print `BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS` on every version
 - neither launcher reports a missing Bigger Boats mixin target
 - release notes exist for the active `mod_version`
+- both store plans name only the tested versions and the same SHA-512
+
+See the [release guide](modrinth-publishing.md) for dry runs, verification
+and retrying a single storefront.

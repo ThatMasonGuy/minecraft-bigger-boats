@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added CurseForge to the manual publishing workflow. Resolve exact game
+  IDs, validate profiles in parallel and verify all jar hashes before either
+  upload. Store the file IDs for recovery. Added offline publisher tests
+  and documented secret setup, dry runs and store-specific retries.
+
 - Grouped the six stable 26.x versions in a single 26.1.2 build for 1.1.1.
   Generate exact Fabric alternatives from the tested labels and verify the
   array in the packaged jar. Retired the snapshot from future releases.

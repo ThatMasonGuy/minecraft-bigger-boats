@@ -36,6 +36,8 @@ jobs:
           distribution: 'temurin'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: test release planning and uploads with mocked stores
+        run: python3 -B -m unittest discover -s scripts
       - name: fast supported-profile build
         run: ./gradlew buildAllVersions --no-daemon --console=plain
       - name: capture build artifacts

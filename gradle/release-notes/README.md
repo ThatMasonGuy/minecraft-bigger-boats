@@ -1,6 +1,6 @@
 # Release Notes
 
-Modrinth-facing release notes should live in this directory as:
+Modrinth and CurseForge share a Markdown file for each release.
 
 ```text
 gradle/release-notes/<mod_version>.md

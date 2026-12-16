@@ -1,117 +1,157 @@
-name: modrinth publish
+name: Publish Modrinth and CurseForge
 
 on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Validate and print upload plan without publishing'
+        description: Validate all selected jars and prepare upload plans without publishing
         required: true
         type: boolean
         default: true
+      destination:
+        description: Release destination
+        required: true
+        type: choice
+        default: both
+        options: [both, modrinth, curseforge]
       release_profiles:
-        description: 'Optional comma-separated supported profiles to validate and publish'
+        description: Optional comma-separated supported profiles (empty selects all)
         required: false
         type: string
         default: ''
       version_type:
-        description: 'Modrinth release channel'
+        description: Release channel
         required: true
         type: choice
         default: release
-        options:
-          - release
-          - beta
-          - alpha
+        options: [release, beta, alpha]
       requested_status:
-        description: 'Requested Modrinth version status'
+        description: Visibility (use listed for CurseForge)
         required: true
         type: choice
         default: listed
-        options:
-          - listed
-          - unlisted
-          - draft
+        options: [listed, unlisted, draft]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bigger-boats-release
+  cancel-in-progress: false
+
+env:
+  DESTINATION: ${{ inputs.destination }}
+  RELEASE_PROFILES: ${{ inputs.release_profiles }}
+  VERSION_TYPE: ${{ inputs.version_type }}
+  REQUESTED_STATUS: ${{ inputs.requested_status }}
+  DRY_RUN: ${{ inputs.dry_run }}
 
 jobs:
-  modrinth:
+  plan:
     runs-on: ubuntu-24.04
-    env:
-      SDL_VIDEO_FORCE_EGL: "1"
-      LIBGL_ALWAYS_SOFTWARE: "1"
-    timeout-minutes: 90
+    timeout-minutes: 5
+    outputs:
+      profiles: ${{ steps.plan.outputs.profiles }}
+      curseforge_ids: ${{ steps.plan.outputs.curseforge_ids }}
     steps:
-      - name: checkout repository
-        uses: actions/checkout@v4
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
-      - name: setup jdk 21
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test release planning
+        run: python3 -B -m unittest discover -s scripts
+      - name: Resolve profiles and game version IDs
+        id: plan
+        env:
+          CURSEFORGE_TOKEN: ${{ inputs.destination != 'modrinth' && secrets.CURSEFORGE_TOKEN || '' }}
+        run: python3 scripts/publish.py preflight
+
+  validate:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ${{ fromJSON(needs.plan.outputs.profiles) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SDL_VIDEO_FORCE_EGL: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: actions/setup-java@v4
         with:
           java-version: '21'
-          distribution: 'microsoft'
-      - name: setup jdk 17 toolchain
-        uses: actions/setup-java@v4
+          distribution: microsoft
+      - uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
-      - name: setup jdk 25 toolchain
-        uses: actions/setup-java@v4
+          distribution: temurin
+      - uses: actions/setup-java@v4
         with:
           java-version: '25'
-          distribution: 'temurin'
-      - name: select gradle jdk 25
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-      - name: make gradle wrapper executable
-        run: chmod +x ./gradlew
-      - name: print java runtime
-        run: java -version
-      - name: install virtual display
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
-      - name: check modrinth token
-        if: ${{ !inputs.dry_run }}
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          distribution: temurin
+      - name: Install virtual display
         run: |
-          test -n "$MODRINTH_TOKEN" || (echo "Missing MODRINTH_TOKEN repository secret" && exit 1)
-      - name: modrinth dry run
-        if: ${{ inputs.dry_run }}
-        env:
-          RELEASE_PROFILES: ${{ inputs.release_profiles }}
-          VERSION_TYPE: ${{ inputs.version_type }}
-          REQUESTED_STATUS: ${{ inputs.requested_status }}
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
+      - name: Build and launch the packaged jar on every declared client and server
         run: |
-          set -euo pipefail
-          args=(publishModrinthDryRun -Pbiggerboats_smoke_xvfb=true "-Pmodrinth_version_type=$VERSION_TYPE" "-Pmodrinth_requested_status=$REQUESTED_STATUS")
-          if [ -n "$RELEASE_PROFILES" ]; then
-            args+=("-Pmodrinth_release_profiles=$RELEASE_PROFILES" "-Pminecraft_version_profile=${RELEASE_PROFILES%%,*}")
-          fi
-          ./gradlew "${args[@]}" --no-daemon --console=plain
-      - name: modrinth publish
-        if: ${{ !inputs.dry_run }}
-        env:
-          RELEASE_PROFILES: ${{ inputs.release_profiles }}
-          VERSION_TYPE: ${{ inputs.version_type }}
-          REQUESTED_STATUS: ${{ inputs.requested_status }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-        run: |
-          set -euo pipefail
-          args=(publishModrinth -Pbiggerboats_smoke_xvfb=true "-Pmodrinth_version_type=$VERSION_TYPE" "-Pmodrinth_requested_status=$REQUESTED_STATUS")
-          args+=('-Pmodrinth_confirm_publish=true')
-          if [ -n "$RELEASE_PROFILES" ]; then
-            args+=("-Pmodrinth_release_profiles=$RELEASE_PROFILES" "-Pminecraft_version_profile=${RELEASE_PROFILES%%,*}")
-          fi
-          ./gradlew "${args[@]}" --no-daemon --console=plain
-      - name: capture upload plan and release jars
-        if: always()
+          chmod +x ./gradlew
+          ./gradlew publishModrinthDryRun -Pbiggerboats_smoke_xvfb=true \
+            "-Pmodrinth_release_profiles=$PROFILE" "-Pminecraft_version_profile=$PROFILE" \
+            "-Pmodrinth_version_type=$VERSION_TYPE" "-Pmodrinth_requested_status=$REQUESTED_STATUS" \
+            --no-daemon --console=plain
+      - name: Save validated files and smoke logs
         uses: actions/upload-artifact@v4
         with:
-          name: Modrinth Upload Plan
+          name: validated-${{ matrix.profile }}
+          if-no-files-found: error
+          overwrite: true
           path: |
             build/modrinth/upload-plan.json
             build/release/
             build/smoke-logs/
-            build/smoke-mod-lists/
-            build/smoke-run/
+      - name: Save failed launch diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            build/smoke-logs/
+            build/smoke-run/**/logs/
+            build/smoke-run/**/crash-reports/
+
+  release:
+    needs: [plan, validate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CURSEFORGE_IDS: ${{ needs.plan.outputs.curseforge_ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validated-*
+          path: validated
+      - name: Verify all jars and generate store plans
+        if: inputs.dry_run
+        run: python3 scripts/publish.py dry-run
+      - name: Verify all jars and publish
+        if: ${{ !inputs.dry_run }}
+        env:
+          MODRINTH_TOKEN: ${{ inputs.destination != 'curseforge' && secrets.MODRINTH_TOKEN || '' }}
+          CURSEFORGE_TOKEN: ${{ inputs.destination != 'modrinth' && secrets.CURSEFORGE_TOKEN || '' }}
+        run: python3 scripts/publish.py publish
+      - name: Save store plans and completed file IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-report-${{ github.run_attempt }}
+          if-no-files-found: ignore
+          path: release-report/

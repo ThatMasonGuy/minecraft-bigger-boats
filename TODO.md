@@ -5,8 +5,9 @@
 - Preparing 1.1.1 with three existing 1.x jars and one stable 26.x jar
   compiled on 26.1.2. All four profiles now check recorded launch evidence.
   The local six-version probe passed and excluded 26.3 Snapshot 1.
-- Next, integrate CurseForge with the guarded release workflow and validate
-  all four jars on both sides of all 25 Minecraft versions.
+- Integrated CurseForge in the guarded workflow. The local four-profile
+  build and six offline publisher tests passed. Next, check both store
+  plans, run all 25 clients and servers, then publish and verify the files.
 
 ## Released 1.1.0
 

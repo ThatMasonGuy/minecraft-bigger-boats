@@ -12,8 +12,8 @@ Read these files before making changes:
 5. `gradle/version-profiles/README.md` for the active multi-version profile
    model, Java toolchains, compat overlays, and candidate-vs-supported rules.
 6. `gradle/smoke-tests.md` for the planned local and CI smoke-test gates.
-7. `gradle/modrinth-publishing.md` for release notes, secrets, dry runs, and
-   guarded publishing.
+7. `gradle/modrinth-publishing.md` for Modrinth and CurseForge release notes,
+   secrets, dry runs and guarded publishing.
 8. `gradle/modrinth-project-pages.md` for the Modrinth project summary and
    description-page source copy.
 9. `gradle/compatibility-release-playbook.md` for the portable strategy borrowed
@@ -31,7 +31,7 @@ unrelated user changes.
   2. Update `CHANGELOG.md` with repo-facing engineering history.
   3. Update `gradle/release-notes/<mod_version>.md` only when the change is
      user-facing for the release being prepared. Do not put internal-only CI,
-     shim, refactor, or docs housekeeping into Modrinth release notes.
+     shim, refactor, or docs housekeeping into public release notes.
   4. Run the appropriate verification command.
   5. Commit the change before starting the next major step.
 - Current verification ladder:
@@ -45,10 +45,10 @@ unrelated user changes.
     `.\gradlew.bat build "-Pminecraft_version_profile=<profile>" --no-daemon --console=plain`.
   - Full release validation after smoke tasks exist:
     `.\gradlew.bat ciValidation --no-daemon --console=plain`.
-- Before any Modrinth publish or dry-run publish for a new `mod_version`, add a
+- Before any publish or dry run for a new `mod_version`, add a
   concise per-release note file at `gradle/release-notes/<mod_version>.md`.
-  This file is the Modrinth changelog for that version. Do not rely on the full
-  `CHANGELOG.md` or the whole `## Unreleased` section for Modrinth uploads.
+  Both stores use these notes as the file changelog. Reserve `CHANGELOG.md`
+  for repository history.
 - Keep Modrinth project-page copy in `gradle/modrinth-project-pages.md`. Version
   publishing uploads jars and per-version changelogs only; it does not update
   the project summary, description body, gallery, categories, or other
@@ -59,11 +59,10 @@ unrelated user changes.
   docs-only or metadata-only follow-up commit.
 - After pushing the release tag, create a GitHub Release from that tag. Use one
   GitHub Release per `mod_version`, even when Modrinth has multiple
-  profile-suffixed versions for that mod version. Link the Modrinth project and
-  published Modrinth version ids instead of making GitHub the primary download
-  surface.
+  profile-suffixed versions for that mod version. Link both stores and their published
+  version or file IDs. Confirm CurseForge moderation status separately.
 - Keep the active `gradle/release-notes/<mod_version>.md` file updated as
-  user-facing changes accumulate for that Modrinth release. Put internal build,
+  user-facing changes accumulate for that release. Put internal build,
   shim, CI, docs, and migration details in `CHANGELOG.md` and `TODO.md`
   instead.
 - If multiple major changes happen in one session, stop between each major
@@ -90,8 +89,10 @@ unrelated user changes.
   and dedicated-server launch smoke. Use `smokeTestSelectedClients` or
   `smokeTestSelectedServers` for focused local checks, and use aggregate
   `smokeTestSelected` when validating workflow-shaped install-set filters.
-- Real Modrinth uploads should go through the guarded GitHub workflow unless the
-  user explicitly asks for a local publish task.
+- Run the guarded GitHub workflow for both stores unless the user explicitly
+  requests local publishing. Validate all selected artifacts before any upload.
+  Keep publishing secrets out of build and smoke jobs. For partial failures,
+  inspect the upload receipts and retry only missing destinations and profiles.
 
 ## Major Change Boundaries
 
@@ -104,7 +105,7 @@ Examples of major boundaries for this project:
 - Boat capacity, passenger positioning, or renderer compatibility shims.
 - Minecraft `26.x` remap vs non-remap build lane.
 - Smoke-test launcher automation.
-- Modrinth publishing automation.
+- Modrinth and CurseForge publishing automation.
 - Release promotion from candidate to supported profiles.
 
 ## Current Direction
@@ -123,7 +124,7 @@ Examples of major boundaries for this project:
   runtime behavior, or smoke-test failure.
 - A profile should compile one jar from one anchor Minecraft version, list every
   Minecraft version that exact jar has passed smoke testing on, and publish only
-  those tested game versions to Modrinth.
+  those tested game versions to both stores.
 - `supported_minecraft_version_profiles` and
   `candidate_minecraft_version_profiles` list profile file names. Release
   folders and Modrinth version suffixes use each profile's `profile_id`, which
@@ -139,10 +140,10 @@ Examples of major boundaries for this project:
 - This mod should need fewer compatibility overlays than Inventory Sort, but do
   not collapse ranges by assumption. Let compile probes and launcher smoke tests
   prove where the API breaks are.
-- Keep automated validation ahead of Modrinth publishing: compile/build checks,
+- Before publishing to either store, compile and build checks,
   release jar metadata checks, and launcher smoke tests must pass for every
   Minecraft version claimed by a compatibility-group profile.
-- Keep `CHANGELOG.md` as the broad repo history. Keep Modrinth-facing release
+- Keep `CHANGELOG.md` as the broad repo history. Keep store-facing release
   notes focused, version-specific, and user-facing in `gradle/release-notes/`.
 - Critical compatibility surfaces are vanilla boat class/package placement,
   `getMaxPassengers`, passenger attachment positioning, renderer submit/extract

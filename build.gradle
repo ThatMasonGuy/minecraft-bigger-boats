@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' apply false
 	id 'net.fabricmc.fabric-loom' apply false
@@ -1000,7 +1002,10 @@ def writeModrinthUploadPlan = { List<Map> plans ->
 				game_versions    : plan.gameVersions,
 				loaders          : plan.data.loaders,
 				jar              : plan.jar.absolutePath,
-				dependency_count : plan.data.dependencies.size()
+				dependency_count : plan.data.dependencies.size(),
+				// Let the upload job consume the exact payload and bytes that passed validation.
+				metadata         : plan.data,
+				sha512           : MessageDigest.getInstance('SHA-512').digest(plan.jar.bytes).encodeHex().toString()
 		]
 	}
 	planFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(printablePlans))

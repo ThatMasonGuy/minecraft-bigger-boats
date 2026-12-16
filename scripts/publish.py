@@ -1,0 +1,209 @@
+"""Plan and publish complete sets of Gradle-validated jars with the Python standard library."""
+
+import argparse
+import hashlib
+import http.client
+import json
+import os
+import secrets
+from pathlib import Path
+
+
+def properties(path):
+    # The release inputs use simple key=value lines without escapes or continuations.
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    return dict(line.strip().split("=", 1) for line in lines
+                if "=" in line and not line.lstrip().startswith(("#", "!")))
+
+
+def profiles(config, selected):
+    supported = config["supported_minecraft_version_profiles"].split(",")
+    names = [s.strip() for s in selected.split(",")] if selected.strip() else supported
+    if len(names) != len(set(names)) or not set(names) <= set(supported):
+        raise ValueError(f"Select each supported profile at most once from {supported}")
+    return {name: properties(f"gradle/version-profiles/{name}.properties") for name in names}
+
+
+def token(store):
+    value = os.environ.get(store.upper() + "_TOKEN", "").strip()
+    if not value:
+        raise ValueError(f"Missing {store.upper()}_TOKEN")
+    return value
+
+
+def request(store, path, content_type=None, body=None):
+    headers = {"User-Agent": "ThatMasonGuy/minecraft-bigger-boats (GitHub Actions)"}
+    if store == "curseforge":
+        host = "minecraft.curseforge.com"
+        headers["X-Api-Token"] = token(store)
+    else:
+        host = "api.modrinth.com"
+        headers["Authorization"] = token(store)
+    if content_type:
+        headers["Content-Type"] = content_type
+    conn = http.client.HTTPSConnection(host, timeout=120)
+    try:
+        # Do not follow redirects with credentials or automatically repeat an upload.
+        conn.request("POST" if body is not None else "GET", path, body, headers)
+        response = conn.getresponse()
+        raw = response.read()
+        if not 200 <= response.status < 300:
+            detail = raw.decode("utf-8", "replace")[:500].replace(token(store), "***")
+            raise RuntimeError(f"{store} {path} returned HTTP {response.status}: {detail}")
+        return json.loads(raw)
+    finally:
+        conn.close()
+
+
+def curseforge_ids(catalog, versions):
+    labels = {"Fabric", "Client", "Server", *versions}
+    found = {}
+    for item in catalog:
+        name = item["name"]
+        if name in labels:
+            if name in found:
+                raise ValueError(f"Ambiguous CurseForge label {name}")
+            found[name] = int(item["id"])
+    missing = labels - found.keys()
+    if missing:
+        raise ValueError(f"Missing CurseForge labels {sorted(missing)}")
+    return found
+
+
+def curseforge_metadata(data, ids, fabric_api_id, profile):
+    labels = [*data["game_versions"], "Fabric", "Client", "Server"]
+    return {
+        "displayName": f"Bigger Boats {data['version_number'].split('+')[0]} ({profile})",
+        "gameVersions": [ids[name] for name in labels],
+        "releaseType": data["version_type"],
+        "changelog": data["changelog"],
+        "changelogType": "markdown",
+        "relations": {"projects": [{
+            "slug": "fabric-api", "projectID": fabric_api_id, "type": "requiredDependency"
+        }]},
+    }
+
+
+def multipart(field, metadata, filename, jar):
+    boundary = secrets.token_hex(24)
+    body = b"\r\n".join((
+        f"--{boundary}".encode(),
+        f'Content-Disposition: form-data; name="{field}"'.encode(),
+        b"Content-Type: application/json",
+        b"", json.dumps(metadata).encode(),
+        f"--{boundary}".encode(),
+        f'Content-Disposition: form-data; name="file"; filename="{filename}"'.encode(),
+        b"Content-Type: application/java-archive",
+        b"", jar,
+        f"--{boundary}--".encode(), b"",
+    ))
+    return f"multipart/form-data; boundary={boundary}", body
+
+
+def validated(config, selection, root, channel, status):
+    version = config["mod_version"]
+    notes = Path(f"gradle/release-notes/{version}.md").read_text(encoding="utf-8").strip()
+    if not notes:
+        raise ValueError("Empty release notes")
+    jars = []
+    for name, profile in selection.items():
+        folder = root / f"validated-{name}"
+        [plan] = json.loads((folder / "modrinth/upload-plan.json").read_text(encoding="utf-8"))
+        pid = profile["profile_id"]
+        filename = f"{config['archives_base_name']}-{version}.jar"
+        jar = (folder / "release" / pid / filename).read_bytes()
+        data = plan["metadata"]
+        if hashlib.sha512(jar).hexdigest() != plan["sha512"]:
+            raise ValueError(f"SHA-512 mismatch for {pid}")
+        expected = {
+            "version_number": f"{version}+mc{pid}",
+            "project_id": config["modrinth_project_id"],
+            "game_versions": profile["modrinth_game_versions"].split(","),
+            "version_type": channel,
+            "requested_status": status,
+            "loaders": ["fabric"],
+            "changelog": notes,
+            "dependencies": [{"project_id": config["modrinth_fabric_api_project_id"],
+                              "dependency_type": "required"}],
+        }
+        if plan["profile_id"] != pid or any(data[key] != value for key, value in expected.items()):
+            raise ValueError(f"Unexpected upload metadata for {pid}")
+        jars.append((pid, data, filename, jar))
+    return jars
+
+
+def preflight(selection, stores):
+    ids = {}
+    if "curseforge" in stores:
+        games = [v for p in selection.values() for v in p["modrinth_game_versions"].split(",")]
+        ids = curseforge_ids(request("curseforge", "/api/game/versions"), games)
+        print("Resolved CurseForge labels", ids)
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+        print("profiles=" + json.dumps(list(selection)), file=outputs)
+        print("curseforge_ids=" + json.dumps(ids), file=outputs)
+
+
+def deliver(config, jars, stores, ids, publish):
+    uploads = []
+    for pid, data, filename, jar in jars:
+        if "modrinth" in stores:
+            uploads.append(("modrinth", pid, "/v2/version", "data", data, filename, jar))
+        if "curseforge" in stores:
+            cf = curseforge_metadata(data, ids, config["curseforge_fabric_api_project_id"], pid)
+            route = f"/api/projects/{config['curseforge_project_id']}/upload-file"
+            uploads.append(("curseforge", pid, route, "metadata", cf, f"{filename[:-4]}-mc{pid}.jar", jar))
+
+    output = Path("release-report")
+    output.mkdir(exist_ok=True)
+    for store, pid, route, field, metadata, filename, jar in uploads:
+        plan = {"path": route, "file": filename, "sha512": hashlib.sha512(jar).hexdigest(),
+                "metadata": metadata}
+        (output / f"{store}-{pid}.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+        print(f"Planned {store} {pid} {filename} SHA512 {plan['sha512']}", flush=True)
+    if not publish:
+        return
+    for store in stores:
+        token(store)
+    if "modrinth" in stores:
+        existing = request("modrinth", f"/v2/project/{config['modrinth_project_id']}/version")
+        duplicates = {v["version_number"] for v in existing} & {data["version_number"] for _, data, _, _ in jars}
+        if duplicates:
+            raise ValueError(f"Already on Modrinth: {sorted(duplicates)}. Select only missing uploads.")
+    for store, pid, route, field, metadata, filename, jar in uploads:
+        print(f"Uploading {store} {pid}", flush=True)
+        result = request(store, route, *multipart(field, metadata, filename, jar))
+        if not result.get("id"):
+            raise ValueError(f"Missing file ID from {store} for {pid}. Check the project before retrying.")
+        receipt = f"Published {store} {pid} ID {result['id']}"
+        print(receipt, flush=True)
+        with (output / "uploaded.txt").open("a", encoding="utf-8") as receipts:
+            print(receipt, file=receipts)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                print("- " + receipt, file=summary)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["preflight", "dry-run", "publish"])
+    args = parser.parse_args()
+    config = properties("gradle.properties")
+    selection = profiles(config, os.environ["RELEASE_PROFILES"])
+    destination = os.environ["DESTINATION"]
+    if destination not in {"both", "modrinth", "curseforge"}:
+        raise ValueError("Invalid destination")
+    stores = ["modrinth", "curseforge"] if destination == "both" else [destination]
+    status = os.environ["REQUESTED_STATUS"]
+    if "curseforge" in stores and status != "listed":
+        raise ValueError("For draft and unlisted uploads, select Modrinth only.")
+    if args.command == "preflight":
+        preflight(selection, stores)
+        return
+    if args.command == "publish" and os.environ.get("DRY_RUN") != "false":
+        raise ValueError("Real uploads require explicit dry_run=false")
+    jars = validated(config, selection, Path("validated"), os.environ["VERSION_TYPE"], status)
+    deliver(config, jars, stores, json.loads(os.environ["CURSEFORGE_IDS"]), args.command == "publish")
+
+
+if __name__ == "__main__":
+    main()

@@ -21,6 +21,10 @@ Server pass marker:
 BIGGERBOATS_SERVER_SMOKE_TEST_PASS
 ```
 
+The release workflow validates profiles concurrently. Each worker saves
+the exact jar and logs in its `validated-<profile>` artifact. The upload
+job waits for all selected workers and verifies the hashes again.
+
 ## Historical Matrix
 
 `gradle/smoke-tests.json` records the exact publish run for each game
