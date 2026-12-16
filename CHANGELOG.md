@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Grouped the six stable 26.x versions in a single 26.1.2 build for 1.1.1.
+  Generate exact Fabric alternatives from the tested labels and verify the
+  array in the packaged jar. Retired the snapshot from future releases.
+  Kept matching runtime toolchains and Fabric API versions for each launch.
+
 ## 1.1.0 - 2026-12-16
 
 - Merged #8 and closed #6. Published eight Fabric jars from

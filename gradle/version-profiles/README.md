@@ -1,11 +1,7 @@
 # Minecraft Version Profiles
 
-The [1.1.0 release runs](../modrinth-publishing.md#publish-history) cover
-all eight supported profiles and 26 exact Minecraft versions.
-
-This directory contains the multi-version profile metadata used by Gradle. The
-profile model is copied from Lifetime Stat Tracker and adapted for Bigger
-Boats.
+Four release profiles cover 25 stable Minecraft versions. The exact
+runtime profiles keep each game's Fabric Loader, API and Java settings.
 
 ## Goal
 
@@ -27,9 +23,9 @@ we intentionally decide to publish more jars.
 
 ```properties
 minecraft_version_profile=1.21.11
-supported_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.1.2,26.2,26.3-snapshot-1,26.3,26.4
+supported_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4
 candidate_minecraft_version_profiles=
-smoke_test_required_minecraft_version_profiles=26.3,26.4
+smoke_test_required_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4
 ```
 
 The supported list controls build and publish planning. Live `ciValidation`
@@ -39,8 +35,9 @@ advertised version. The smoke-required list also checks recorded evidence.
 The first three release groups correspond to direct rendering, render states
 and render-state submission. The 1.20 jar targets Java 17 and also runs on
 Java 21 for Minecraft 1.20.5 through 1.21.1. Exact runtime profiles choose
-the JDK and Fabric API for the launched game. The five 26.x profiles share
-`compat_group=26.x` with distinct Fabric API dependency predicates.
+the JDK and Fabric API for the launched game. The `26.1-26.4` profile builds on
+26.1.2 with `compat_group=26.x`. Keep separate smoke inputs for each
+runtime, even when only its Fabric API dependency changes.
 
 ## Profile Fields
 
@@ -59,8 +56,10 @@ unobfuscated_minecraft=false
 
 - `profile_id` is the release output folder and Modrinth version suffix.
 - `minecraft_version` is the compile anchor used by Loom and mappings.
-- `minecraft_dependency` is the Fabric Loader dependency range written into
-  `fabric.mod.json`.
+- `minecraft_dependency` supplies the Fabric range. Set it to `exact` for
+  the shared 26.x jar. Gradle emits one exact alternative for each label
+  in `modrinth_game_versions` and checks the packaged JSON array. This
+  excludes snapshots, intervening prereleases and untested patches.
 - `modrinth_game_versions` is the exact set of game versions to publish for the
   jar after live smoke testing.
 - `compat_group` selects any version-specific source overlay.

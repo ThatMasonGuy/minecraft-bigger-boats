@@ -24,9 +24,8 @@ unrelated user changes.
 
 ## Project Workflow
 
-- Keep the repo in a clean checkpoint-driven state while migrating from the
-  current single-target `1.21.11` build to a compatibility-group release
-  pipeline.
+- Keep the repo in a clean checkpoint-driven state across the four
+  compatibility groups.
 - After each major change or implementation step:
   1. Update `TODO.md` with completed work, current state, and next relevant task.
   2. Update `CHANGELOG.md` with repo-facing engineering history.
@@ -129,19 +128,14 @@ Examples of major boundaries for this project:
   `candidate_minecraft_version_profiles` list profile file names. Release
   folders and Modrinth version suffixes use each profile's `profile_id`, which
   can be broader than the file name.
-- Current release profiles align with the source compat groups:
-  `1.20-1.20.4`, `1.20.5-1.21.10`, `1.21.11`, `26.1-26.1.2`, `26.2`, and
-  `26.3-snapshot-1`, mapped onto source compat groups `1.20-1.20.4`,
-  `1.20.5-1.21.10`, `1.21.11`, and `26.x`.
-- Split a release profile away from its source compat group only when compile
-  probes, binary runtime checks, dependency metadata, or smoke tests prove that
-  one jar cannot honestly cover the proposed range.
-- For the Minecraft `26.x` lane, keep separate active release profiles for
-  `26.1-26.1.2`, `26.2`, and `26.3-snapshot-1`, all mapped to the shared
-  `26.x` source overlay. Fabric API now advertises separate Minecraft
-  dependency predicates for these minor lines, so follow Fabric API's
-  `minecraft` dependency string for `fabric.mod.json` and keep
-  `modrinth_game_versions` as the Modrinth label.
+- Release profiles `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`
+  and `26.1-26.4` use the first three same-named source groups and `26.x`.
+- Build one non-remapped Java 25 jar on 26.1.2 for the six supported stable
+  26.x versions. Use `minecraft_dependency=exact` and keep an exact smoke
+  runtime file for each version with its own Loader and Fabric API. Add
+  versions only after testing the same jar on each client and server.
+  A change to Fabric API's own Minecraft predicate alone does not require
+  a separate release. Keep 26.3 Snapshot 1 retired from new releases.
 - This mod should need fewer compatibility overlays than Inventory Sort, but do
   not collapse ranges by assumption. Let compile probes and launcher smoke tests
   prove where the API breaks are.
