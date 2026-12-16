@@ -35,7 +35,10 @@ making that historical record publish-blocking again.
 
 ## Local Evidence
 
-- 2026-12-16: All eight packaged 1.1.0 jars passed the six-player
+- 2026-12-16: The revised 1.x jars passed six-player server smoke on
+  `1.20`, `1.21.8` and `1.21.10`. The 1.21.10 run used the jar
+  compiled on 1.21.11.
+- 2026-12-16: Before regrouping 1.x, all eight 1.1.0 jars passed the six-player
   functional and server smoke checks at their build anchors on `1.20`,
   `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3-snapshot-1`, `26.3`
   and `26.4`. Other patch versions in the grouped profiles still need
@@ -67,8 +70,9 @@ making that historical record publish-blocking again.
 
 ## Configurable capacity checks for 1.1.0
 
-At the 1.20, 1.21.10 and 1.21.11 anchors and on 26.x, server smoke uses a
-vanilla boat and temporary survival players. The players call normal
+Every exact Minecraft version must pass the functional check and load all
+required mixin targets. The server test uses a vanilla boat and temporary
+survival players. The players call normal
 `startRiding` on a running server. The test checks the driver and ordered
 positions as each player boards, rejects one extra player, checks control
 transfer when the driver exits, and tests seat reuse and the original
@@ -168,9 +172,9 @@ Focused acceptance on a computer able to launch Loom and the Minecraft client:
 ## Commands
 
 ```powershell
-.\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
-.\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
-.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
+.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat ciValidation --no-daemon --console=plain
 ```
 

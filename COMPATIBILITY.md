@@ -9,28 +9,26 @@ same version-profile model as Lifetime Stat Tracker.
 
 | Profile | Compile anchor | Runtime versions | Compat group |
 | --- | --- | --- | --- |
-| `1.20-1.20.4` | `1.20` | `1.20` through `1.20.4` | `1.20-1.20.4` |
-| `1.20.5-1.21.10` | `1.21.10` | `1.20.5` through `1.21.10` | `1.20.5-1.21.10` |
-| `1.21.11` | `1.21.11` | `1.21.11` | `1.21.11` |
+| `1.20-1.21.1` | `1.20` | `1.20` through `1.21.1` | `1.20-1.21.1` |
+| `1.21.2-1.21.8` | `1.21.8` | `1.21.2` through `1.21.8` | `1.21.2-1.21.8` |
+| `1.21.9-1.21.11` | `1.21.11` | `1.21.9` through `1.21.11` | `1.21.9-1.21.11` |
 | `26.1-26.1.2` | `26.1.2` | `26.1` through `26.1.2` | `26.x` |
 | `26.2` | `26.2` | `26.2` | `26.x` |
 | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.x` |
-
 | `26.3` | `26.3` | `26.3` | `26.x` |
 | `26.4` | `26.4` | `26.4` | `26.x` |
 
-Both profiles passed packaged client and functional server checks.
-
 ## Drift Surfaces
 
-- `1.20.x` uses `net.minecraft.world.entity.vehicle.Boat` directly.
-- `1.20.5-1.21.10` uses
-  `net.minecraft.world.entity.vehicle.AbstractBoat`.
-- `1.21.11+` uses
-  `net.minecraft.world.entity.vehicle.boat.AbstractBoat`.
-- Newer clients use render states through
-  `net.minecraft.client.renderer.entity.AbstractBoatRenderer`; `1.20.x` renders
-  directly through `BoatRenderer#render`.
+- Through 1.21.1, `Boat` and `BoatRenderer` handle passengers and rendering
+  directly. Modifying the horizontal move in `positionRider` preserves vanilla
+  rotation and the different rider height calculations introduced in 1.20.2.
+- From 1.21.2 through 1.21.8, `AbstractBoat` supplies passenger attachments
+  and `AbstractBoatRenderer.render` consumes a `BoatRenderState`.
+- From 1.21.9 through 1.21.11, the renderer uses `submit` and the level
+  accessor changed. The package move to `vehicle.boat` in 1.21.11 keeps
+  the same intermediary names. The 1.21.10 and 1.21.11 builds produced
+  identical remapped class files.
 - The `26.x` lane changes some renderer package names, uses the non-remap
   build lane inherited from the donor pipeline, and now publishes separate
   profile jars for each current 26.x minor line because Fabric API advertises

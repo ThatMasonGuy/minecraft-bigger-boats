@@ -1,14 +1,13 @@
 package tempeststudios.biggerboats;
 
-import com.mojang.authlib.GameProfile;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
-
-import java.util.UUID;
 
 final class BoatSmokeEntities {
     private BoatSmokeEntities() {
@@ -19,12 +18,12 @@ final class BoatSmokeEntities {
     }
 
     static Player rider(Level level, int index) {
-        var profile = new GameProfile(UUID.randomUUID(), "BoatRider" + index);
-        return new Player(level, profile) {
+        // Use the game's player factory across the 1.21.6 constructor change.
+        return new GameTestHelper(null) {
             @Override
-            public GameType gameMode() {
-                return GameType.SURVIVAL;
+            public ServerLevel getLevel() {
+                return (ServerLevel) level;
             }
-        };
+        }.makeMockPlayer(GameType.SURVIVAL);
     }
 }

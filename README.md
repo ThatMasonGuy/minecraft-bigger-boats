@@ -62,12 +62,11 @@ local configuration. The optional client mod follows the actual rider count.
 
 ## Compatibility Notes
 
-The current version targets the same multi-version profile pipeline as the
-donor Lifetime Stat Tracker repo:
+Choose the Fabric jar that includes your Minecraft version.
 
-- `1.20-1.20.4`
-- `1.20.5-1.21.10`
-- `1.21.11`
+- `1.20-1.21.1`
+- `1.21.2-1.21.8`
+- `1.21.9-1.21.11`
 - `26.1-26.1.2`
 - `26.2`
 - `26.3-snapshot-1`

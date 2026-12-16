@@ -10,19 +10,22 @@
 - Added config and geometry tests and made smoke checks capacity-aware.
 - Local `buildAllVersions` passed on 2026-12-16 for all eight profiles,
   including 14 JUnit cases per profile and release metadata verification.
-- Server smoke uses temporary survival players at the 1.x build anchors and
-  on 26.x. Selected runs can stage a real isolated config with
-  `-Pbiggerboats_smoke_max_passengers=6` and check the loaded value.
-- All eight packaged jars passed six-player server checks at their respective
-  build anchors. See `gradle/smoke-tests.md` for the exact versions tested.
+- The previous publish log (run `48685423914`) showed missing boat and
+  renderer targets on 1.20.5 through 1.21.1. Regrouped the 1.x jars at
+  the 1.21.2 and 1.21.9 API changes without adding artifacts or dropping
+  supported game versions. All exact server runs now exercise real boats
+  with temporary players. Both launchers reject missing mod mixin targets.
+- Selected runs can stage a separate config with
+  `-Pbiggerboats_smoke_max_passengers=6`. The regrouped jars passed
+  six-player checks on 1.20, 1.21.8 and 1.21.10.
 - Local 26.4 server checks passed at 1, 3, 4 (generated default), 6 and 8
   riders, including driver handoff and remount. An invalid file was left
   intact with a warning and a four-rider fallback. The optional 26.4 client
   passed its launch and geometry checks without creating a config.
-- Next, check steering input and seat appearance with connected players
-  and run the full exact-version client and server matrix before publishing.
-- `1.0.2` is already published for 26.3 and 26.4. Keep that release intact.
-  Prepare `1.1.0` locally. NeoForge remains separate under issue #7.
+- Next, validate all 26 exact versions in the guarded workflow for PR #8.
+  Publish 1.1.0, tag the published commit, create the GitHub Release and
+  sync the Modrinth page. Check steering input and seat appearance with
+  connected players separately. NeoForge remains under issue #7.
 
 Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
 

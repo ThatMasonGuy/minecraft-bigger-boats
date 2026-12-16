@@ -1,11 +1,10 @@
 package tempeststudios.biggerboats.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.AbstractBoatRenderer;
 import net.minecraft.client.renderer.entity.state.BoatRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -36,7 +35,7 @@ public abstract class BiggerBoatsRendererMixin {
     }
 
     @Inject(
-            method = "submit(Lnet/minecraft/client/renderer/entity/state/BoatRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
+            method = "render(Lnet/minecraft/client/renderer/entity/state/BoatRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V",
@@ -45,8 +44,8 @@ public abstract class BiggerBoatsRendererMixin {
     private void biggerboats$stretchBoat(
             BoatRenderState state,
             PoseStack poseStack,
-            SubmitNodeCollector collector,
-            CameraRenderState cameraState,
+            MultiBufferSource bufferSource,
+            int light,
             CallbackInfo ci) {
         float lengthScale = BiggerBoatsGeometry.boatLengthScale(BIGGERBOATS_PASSENGER_COUNTS.getOrDefault(state, 0));
         if (lengthScale != 1.0F) {

@@ -12,6 +12,13 @@
   rejection, seat positions and remounts. Give each selected capacity its
   own smoke directory and log and bind local test servers to loopback.
 
+- Correct the pre-26 profiles after the earlier launch-only checks missed
+  absent mixin targets on 1.20.5 through 1.21.1. Group jars by the actual
+  boat and renderer APIs, keep vanilla height and rotation through 1.21.1,
+  and match the render-state API on 1.21.2 through 1.21.8.
+- Require the boarding and driver checks on every advertised runtime and
+  fail on missing Bigger Boats mixin targets in either launcher.
+
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
 - Clarify Bigger Boats’s public feature summary and installation details in the canonical Modrinth copy and README.

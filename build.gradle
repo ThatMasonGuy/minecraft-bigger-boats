@@ -664,6 +664,12 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 						if (exitValue != 0) {
 							throw new GradleException("Smoke test ${taskName} failed with exit code ${exitValue}. Log: ${logFile}")
 						}
+						if (outputText.readLines().any { it.contains('@Mixin target') && it.contains('from mod bigger-boats') }) {
+							throw new GradleException("Smoke test ${taskName} could not apply a Bigger Boats mixin. Log: ${logFile}")
+						}
+						if (installSet.kind == 'server' && !outputText.contains("BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=${passengerLimit ?: 4} ")) {
+							throw new GradleException("Smoke test ${taskName} did not verify boat behavior. Log: ${logFile}")
+						}
 						if (!outputText.contains(installSet.passMarker)) {
 							throw new GradleException("Smoke test ${taskName} did not print ${installSet.passMarker}. Log: ${logFile}")
 						}
