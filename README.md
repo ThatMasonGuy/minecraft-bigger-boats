@@ -8,6 +8,12 @@ clients can still join and ride. Installing the same jar on the client improves
 the visual experience by spacing the extra passengers and stretching the boat
 model when a third or fourth passenger is aboard.
 
+## Downloads
+
+- **Bigger Boats:** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
+
+Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
+
 ## Install Modes
 
 ### Server Only
@@ -46,6 +52,7 @@ donor Lifetime Stat Tracker repo:
 - `26.1-26.1.2`
 - `26.2`
 - `26.3-snapshot-1`
+- Stable `26.3` and `26.4`
 
 Minecraft's boat classes moved across these ranges, so Bigger Boats uses small
 compatibility overlays for the different package layouts. See
