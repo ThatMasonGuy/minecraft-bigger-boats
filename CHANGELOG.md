@@ -7,6 +7,10 @@
 - Use the live rider count for seat offsets and optional rendering above
   four riders. Let vanilla position one and two riders. Cover parsing,
   fallback and geometry with tests and remove fixed limits from smoke checks.
+- Test configured capacity with temporary survival players on packaged
+  dedicated servers. Verify normal boarding, driver handoff, overflow
+  rejection, seat positions and remounts. Give each selected capacity its
+  own smoke directory and log and bind local test servers to loopback.
 
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 

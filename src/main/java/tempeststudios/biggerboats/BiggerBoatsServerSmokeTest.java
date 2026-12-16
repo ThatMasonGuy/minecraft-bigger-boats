@@ -41,7 +41,9 @@ public final class BiggerBoatsServerSmokeTest {
         }
 
         String gameVersion = System.getProperty("biggerboats.smokeGameVersion", "unknown");
-        if ("26.3".equals(gameVersion) || "26.4".equals(gameVersion)) {
+        // Player constructors differ across Minecraft releases. Exercise each build anchor.
+        if ("1.20".equals(gameVersion) || "1.21.10".equals(gameVersion)
+                || "1.21.11".equals(gameVersion) || gameVersion.startsWith("26.")) {
             BiggerBoatsServerFunctionalTest.verify(server);
         }
 
