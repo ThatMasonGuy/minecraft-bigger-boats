@@ -1,50 +1,78 @@
-# Modrinth Publishing
+# Publishing to Modrinth and CurseForge
 
-Publishing uses the guarded Gradle tasks and manual GitHub Actions workflow
-copied from Lifetime Stat Tracker.
+Use [Publish Modrinth and CurseForge](../.github/workflows/modrinth-publish.yml)
+in GitHub Actions. The existing workflow filename preserves the dispatch URL.
+Normal pushes and pull requests run the build and offline publisher tests.
 
-## Required Setup
+## Setup
 
-`gradle.properties` records the Bigger Boats Modrinth project id:
+Keep both tokens in repository Actions secrets. The CurseForge secret is a
+[project upload token](https://support.curseforge.com/support/solutions/articles/9000197321-curseforge-upload-api).
+The account must have upload permission on Bigger Boats. The upload workflow
+uses the following project IDs from `gradle.properties`.
 
-```properties
-modrinth_project_id=AqXkZezn
-```
+| Store | Bigger Boats | Required Fabric API | Actions secret |
+| --- | --- | --- | --- |
+| [Modrinth](https://modrinth.com/mod/bigger-boats) | `AqXkZezn` | `P7dR8mSH` | `MODRINTH_TOKEN` |
+| [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats) | `1866973` | `306612` | `CURSEFORGE_TOKEN` |
 
-Do not replace this with a donor project id.
+## Release steps
 
-Fabric API dependency project id:
+1. Set `mod_version`, update the supported profiles and add
+   `gradle/release-notes/<mod_version>.md`. Both stores receive this Markdown.
+2. Run the workflow with `dry_run=true` and `destination=both`. Leave
+   `release_profiles` empty for the full set. Use `version_type=release`
+   and `requested_status=listed` for a public release. Beta and alpha are
+   also supported. Draft and unlisted visibility require Modrinth only.
+3. Review the per-profile logs and the `release-report-<attempt>` artifact.
+   The dry run only reads the CurseForge version catalog, which requires
+   its token. Check the exact game labels, loader, site IDs, Fabric API
+   dependency and changelog before publishing.
+4. Dispatch again on the approved commit with `dry_run=false`. All selected
+   profiles run again. The workflow sends the same tested bytes to each
+   selected store. CurseForge filenames include the range to distinguish
+   files in the same project. The upload API returns a file ID before
+   moderation necessarily finishes. Confirm public availability separately.
+5. After successful uploads, create an annotated `v<mod_version>` tag at the
+   exact publish SHA and push it. Create one GitHub Release linking both
+   projects and their individual files. Verify download hashes, record
+   run and file IDs, and commit updated evidence separately. Project pages
+   and galleries are maintained separately from file uploads.
 
-```properties
-modrinth_fabric_api_project_id=P7dR8mSH
-```
+## How validation works
 
-## Gradle Tasks
+The preflight step reads supported profile names and resolves every game
+label plus Fabric, Client and Server against CurseForge. Missing or
+ambiguous names fail the run. The catalog repeats each Minecraft label in
+categories 1 and 615. The resolver excludes both and uses the separate
+mod version type for each Minecraft line. Each matrix worker calls
+`publishModrinthDryRun`, which runs `publishValidation` for that profile.
+The worker builds one jar and launches it on every exact client and dedicated
+server. The workers receive no publishing secrets. Each validated artifact
+contains the jar, smoke logs and Gradle's upload plan including SHA-512.
 
-```powershell
-.\gradlew.bat publishValidation
-.\gradlew.bat prepareModrinthUploads
-.\gradlew.bat publishModrinthDryRun
-.\gradlew.bat publishModrinth -Pmodrinth_confirm_publish=true
-```
+Only after all selected workers pass does `scripts/publish.py` verify every
+downloaded artifact against the plan and checkout, prepare the store
+metadata and, on a real run, submit the files. Modrinth receives the Gradle
+payload. CurseForge receives its numeric game IDs, the same notes, a required
+Fabric API relation and the matching release channel.
 
-`publishValidation` builds supported profiles and runs live client plus
-dedicated-server smoke tests before upload planning.
+## Recovery
 
-## GitHub Workflow
-
-Use `.github/workflows/modrinth-publish.yml`.
-
-Inputs:
-
-- Keep `dry_run` enabled for validation-only runs.
-- Use `release_profiles` to select comma-separated supported profiles.
-  When splitting a release, validate all groups first and publish each
-  profile exactly once from the same commit.
-- `version_type`: `release`, `beta`, or `alpha`
-- `requested_status`: `listed`, `unlisted`, or `draft`
-
-Real publishes require the repository secret `MODRINTH_TOKEN`.
+- If validation fails, inspect the failed profile's logs. No upload step runs
+  until all profiles pass. Retry the failed validation jobs as needed.
+- If a store upload fails, inspect the job summary and `uploaded.txt` in
+  the release report. Check both storefronts, including files under review,
+  before retrying. A lost response can mean that the store received the file.
+  Upload requests are never automatically retried.
+- Dispatch from the same commit with `destination=curseforge` or
+  `destination=modrinth` and a comma-separated `release_profiles` list of
+  only the missing profile names. Existing Modrinth version numbers stop a
+  real run before uploads. Check CurseForge's author dashboard for duplicates.
+- To test locally, run `python -B -m unittest discover -s scripts` with Python
+  3.11+ and `.\gradlew.bat publishModrinthDryRun` for the full local Gradle
+  validation. The existing explicitly confirmed Gradle `publishModrinth`
+  task remains Modrinth-only. Use the workflow for joint releases.
 
 ## Publish History
 
@@ -104,4 +132,4 @@ gradle/release-notes/<mod_version>.md
 ```
 
 Keep each file focused on user-visible changes and installation guidance.
-The 1.1.0 release used `gradle/release-notes/1.1.0.md`.
+For 1.1.1, both stores use `gradle/release-notes/1.1.1.md`.

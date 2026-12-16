@@ -1,11 +1,8 @@
 # Smoke Tests
 
-Bigger Boats 1.1.0 passed client launches and functional dedicated-server
-tests on all 26 supported Minecraft versions on 2026-12-16. See the
-[release runs](modrinth-publishing.md#publish-history).
-
-The smoke launcher is inherited from Lifetime Stat Tracker and adapted for one
-public Bigger Boats jar.
+The supported matrix covers 25 stable Minecraft versions across four jars.
+All six stable 26.x launches use one release file and each exact runtime's
+matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
 ## Live Gates
 
@@ -24,6 +21,10 @@ Server pass marker:
 BIGGERBOATS_SERVER_SMOKE_TEST_PASS
 ```
 
+The release workflow validates profiles concurrently. Each worker saves
+the exact jar and logs in its `validated-<profile>` artifact. The upload
+job waits for all selected workers and verifies the hashes again.
+
 ## Historical Matrix
 
 `gradle/smoke-tests.json` records the exact publish run for each game
@@ -31,6 +32,12 @@ version. The historical gate uses `smoke_test_required_minecraft_version_profile
 Live checks always run again before publishing the selected profiles.
 
 ## Local Evidence
+
+- 2026-12-16. A 26.1.2 build of 1.1.0 with only its Minecraft dependency
+  changed passed client geometry and six-player server checks on 26.1,
+  26.1.1, 26.1.2, 26.2, 26.3 and 26.4. Fabric rejected 26.3 Snapshot 1.
+  The shared test jar had SHA-256
+  `08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12`.
 
 - 2026-12-16. A temporary loopback test connected one Minecraft 26.4
   client to a dedicated server. Villagers filled the remaining seats.
@@ -135,7 +142,8 @@ Cloud diagnostic evidence (2026-12-11 Brisbane):
   until `buildRelease` and packaged client/server checks succeed. Re-run the
   historical supported-profile matrix after the wrapper change before publish.
 
-Focused acceptance on a computer able to launch Loom and the Minecraft client:
+These commands were used during the former 26.3 and 26.4 candidate phase.
+For the current group, use the selected commands below.
 
 ```bash
 ./gradlew buildRelease -Pminecraft_version_profile=26.3 --no-daemon --console=plain
@@ -184,6 +192,7 @@ Focused acceptance on a computer able to launch Loom and the Minecraft client:
 ## Commands
 
 ```powershell
+.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=26.1-26.4"
 .\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"

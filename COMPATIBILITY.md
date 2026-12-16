@@ -1,8 +1,7 @@
 # Compatibility
 
-Bigger Boats 1.1.0 passed packaged client and dedicated-server checks for
-all 26 Minecraft versions below on 2026-12-16. See the
-[release runs and downloads](gradle/modrinth-publishing.md#publish-history).
+The four Fabric jars cover 25 stable Minecraft versions. Each packaged jar
+must pass both client and dedicated-server checks on every listed version.
 
 ## Supported Release Profiles
 
@@ -11,11 +10,7 @@ all 26 Minecraft versions below on 2026-12-16. See the
 | `1.20-1.21.1` | `1.20` | `1.20` through `1.21.1` | `1.20-1.21.1` |
 | `1.21.2-1.21.8` | `1.21.8` | `1.21.2` through `1.21.8` | `1.21.2-1.21.8` |
 | `1.21.9-1.21.11` | `1.21.11` | `1.21.9` through `1.21.11` | `1.21.9-1.21.11` |
-| `26.1-26.1.2` | `26.1.2` | `26.1` through `26.1.2` | `26.x` |
-| `26.2` | `26.2` | `26.2` | `26.x` |
-| `26.3-snapshot-1` | `26.3-snapshot-1` | `26.3-snapshot-1` | `26.x` |
-| `26.3` | `26.3` | `26.3` | `26.x` |
-| `26.4` | `26.4` | `26.4` | `26.x` |
+| `26.1-26.4` | `26.1.2` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`, `26.4` | `26.x` |
 
 ## Drift Surfaces
 
@@ -28,10 +23,11 @@ all 26 Minecraft versions below on 2026-12-16. See the
   accessor changed. The package move to `vehicle.boat` in 1.21.11 keeps
   the same intermediary names. The 1.21.10 and 1.21.11 builds produced
   identical remapped class files.
-- The `26.x` lane changes some renderer package names, uses the non-remap
-  build lane inherited from the donor pipeline, and now publishes separate
-  profile jars for each current 26.x minor line because Fabric API advertises
-  separate Minecraft dependency predicates for `26.1`, `26.2`, and `26.3`.
+- The `26.x` lane uses Java 25 and unobfuscated Minecraft. The 1.1.0
+  builds contained identical classes across the minor versions. A copy of
+  the 26.1.2 jar with exact stable version metadata passed on all six and
+  Fabric rejected 26.3 Snapshot 1. Use one release jar with the Fabric API
+  and Loader chosen by each exact runtime profile.
 
 ## Server-Only Contract
 

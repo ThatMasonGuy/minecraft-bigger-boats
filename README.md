@@ -11,9 +11,10 @@ model when three or more passengers are aboard.
 
 ## Downloads
 
-- **Bigger Boats:** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
+- **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
+Install the Bigger Boats jar for your Minecraft version with a matching
+[Fabric API](https://modrinth.com/mod/fabric-api) build.
 
 ## Install Modes
 
@@ -67,14 +68,18 @@ Choose the Fabric jar that includes your Minecraft version.
 - `1.20-1.21.1`
 - `1.21.2-1.21.8`
 - `1.21.9-1.21.11`
-- `26.1-26.1.2`
-- `26.2`
-- `26.3-snapshot-1`
-- Stable `26.3` and `26.4`
+- `26.1-26.4` covers the stable releases `26.1`, `26.1.1`, `26.1.2`,
+  `26.2`, `26.3` and `26.4`. Snapshot users can still download the
+  1.1.0 build for 26.3 Snapshot 1 from Modrinth.
 
 Minecraft's boat classes moved across these ranges, so Bigger Boats uses small
 compatibility overlays for the different package layouts. See
 `COMPATIBILITY.md` for details.
+
+## Publishing
+
+The [release guide](gradle/modrinth-publishing.md) covers the guarded
+GitHub Actions workflow, both storefronts and partial upload recovery.
 
 ## Build
 

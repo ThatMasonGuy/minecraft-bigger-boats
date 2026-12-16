@@ -15,8 +15,9 @@ testing before publishing.
 - 1.21.2 through 1.21.8 use `AbstractBoat` and render a boat state.
 - 1.21.9 through 1.21.11 submit a boat render state. The package move in
   1.21.11 preserves the intermediary targets.
-- The 26.x profiles share one source overlay. Each uses the Fabric API
-  dependency predicate for its Minecraft version.
+- Compile the stable 26.x jar on 26.1.2 and select each runtime's Fabric API
+  separately. Use exact Fabric version alternatives to exclude snapshots.
+  A new Fabric API build alone does not require another Bigger Boats jar.
 
 ## Promotion Rule
 
@@ -29,3 +30,7 @@ Do not call a profile publish-ready until:
 - server checks print `BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS` on every version
 - neither launcher reports a missing Bigger Boats mixin target
 - release notes exist for the active `mod_version`
+- both store plans name only the tested versions and the same SHA-512
+
+See the [release guide](modrinth-publishing.md) for dry runs, verification
+and retrying a single storefront.

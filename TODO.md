@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+- Preparing 1.1.1 with three existing 1.x jars and one stable 26.x jar
+  compiled on 26.1.2. All four profiles now check recorded launch evidence.
+  The local six-version probe passed and excluded 26.3 Snapshot 1.
+- CurseForge preflight showed three entries for every game label, including
+  patch releases. Select the mod-specific version family and fail on missing
+  or ambiguous labels. Next, verify both plans on GitHub before releasing.
+
+## Released 1.1.0
+
 - Released Bigger Boats 1.1.0 for Fabric on 2026-12-16. PR #8 closed #6.
   The annotated `v1.1.0` tag and [GitHub Release v1.1.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.0)
   point to `4e0ae4f8bc4a45d324105c8b2075faf6ae22692d`.

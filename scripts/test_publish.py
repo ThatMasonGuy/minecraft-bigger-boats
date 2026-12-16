@@ -1,0 +1,127 @@
+import contextlib
+import hashlib
+import io
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import publish
+
+
+class PublishingTest(unittest.TestCase):
+    def setUp(self):
+        self.config = publish.properties("gradle.properties")
+        self.name = self.config["supported_minecraft_version_profiles"].split(",")[-1]
+        self.selection = publish.profiles(self.config, self.name)
+        p = self.selection[self.name]
+        self.pid = p["profile_id"]
+        self.games = p["modrinth_game_versions"].split(",")
+        self.ids = {label: n for n, label in enumerate(self.games + ["Client", "Server", "Fabric"], 1)}
+        version = self.config["mod_version"]
+        self.data = {
+            "project_id": self.config["modrinth_project_id"],
+            "version_number": f"{version}+mc{self.pid}",
+            "game_versions": self.games,
+            "loaders": ["fabric"],
+            "dependencies": [{"project_id": self.config["modrinth_fabric_api_project_id"],
+                              "dependency_type": "required"}],
+            "changelog": Path(f"gradle/release-notes/{version}.md").read_text(encoding="utf-8").strip(),
+            "version_type": "release",
+            "requested_status": "listed",
+        }
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        folder = self.root / f"validated-{self.name}"
+        jar = folder / "release" / self.pid / f"bigger-boats-{version}.jar"
+        jar.parent.mkdir(parents=True)
+        self.content = b"PK\x03\x04test"
+        jar.write_bytes(self.content)
+        self.plan = folder / "modrinth/upload-plan.json"
+        self.plan.parent.mkdir()
+        self.plan.write_text(json.dumps([{"profile_id": self.pid, "metadata": self.data,
+                                          "sha512": hashlib.sha512(self.content).hexdigest()}]))
+
+    def validated(self):
+        return publish.validated(self.config, self.selection, self.root, "release", "listed")
+
+    def test_filters_are_supported_and_unique(self):
+        for selection in ["26.3-snapshot-1", "../unknown", f"{self.name},{self.name}"]:
+            with self.assertRaises(ValueError):
+                publish.profiles(self.config, selection)
+
+    def test_catalog_requires_exact_unambiguous_labels(self):
+        catalog = [{"id": n, "name": name, "gameVersionTypeID": 83806} for name, n in self.ids.items()]
+        self.assertEqual(publish.curseforge_ids(catalog, self.games), self.ids)
+        for bad in (catalog[1:], catalog + catalog[:1]):
+            with self.assertRaises(ValueError):
+                publish.curseforge_ids(bad, self.games)
+
+    def test_mod_versions_exclude_duplicate_cross_version_categories(self):
+        catalog = [{"id": n, "name": name, "gameVersionTypeID": 75208}
+                   for n, name in enumerate(["Client", "Server", "Fabric"])]
+        catalog += [
+            {"id": 9970, "name": "1.20", "gameVersionTypeID": 615},
+            {"id": 9974, "name": "1.20", "gameVersionTypeID": 1},
+            {"id": 9971, "name": "1.20", "gameVersionTypeID": 75125},
+        ]
+        self.assertEqual(publish.curseforge_ids(catalog, ["1.20"])["1.20"], 9971)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            publish.curseforge_ids(catalog[:-1], ["1.20"])
+
+    def test_validation_rejects_changed_jar_or_metadata(self):
+        self.assertEqual(self.validated()[0][3], self.content)
+        original = json.loads(self.plan.read_text())
+        for key, value in (("sha512", "0"), ("metadata", dict(self.data, game_versions=["wrong"]))):
+            self.plan.write_text(json.dumps([dict(original[0], **{key: value})]))
+            with self.assertRaises(ValueError):
+                self.validated()
+
+    @patch("publish.request")
+    def test_dry_run_writes_both_plans_without_posts(self, request):
+        jars = self.validated()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(io.StringIO()):
+            publish.deliver(self.config, jars, ["modrinth", "curseforge"], self.ids, False)
+            report = Path("release-report")
+            cf = json.loads((report / f"curseforge-{self.pid}.json").read_text())
+            mr = json.loads((report / f"modrinth-{self.pid}.json").read_text())
+        request.assert_not_called()
+        self.assertEqual(mr["sha512"], cf["sha512"])
+        self.assertEqual(set(cf["metadata"]["gameVersions"]), set(self.ids.values()))
+        self.assertEqual(cf["metadata"]["changelog"], self.data["changelog"])
+        self.assertIn(self.pid, cf["file"])
+        [dep] = cf["metadata"]["relations"]["projects"]
+        self.assertEqual((dep["slug"], dep["type"]), ("fabric-api", "requiredDependency"))
+
+    @patch.dict(os.environ, {"MODRINTH_TOKEN": "mock", "CURSEFORGE_TOKEN": "mock"}, clear=True)
+    @patch("publish.request")
+    def test_posts_exact_bytes_and_records_ids(self, request):
+        request.side_effect = [[], {"id": "mockMR"}, {"id": 120}]
+        jars = self.validated()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(io.StringIO()):
+            publish.deliver(self.config, jars, ["modrinth", "curseforge"], self.ids, True)
+            receipts = Path("release-report/uploaded.txt").read_text()
+        self.assertIn("mockMR", receipts)
+        self.assertIn("120", receipts)
+        _, mr, cf = request.call_args_list
+        self.assertEqual(mr.args[:2], ("modrinth", "/v2/version"))
+        self.assertEqual(cf.args[:2], ("curseforge", "/api/projects/1866973/upload-file"))
+        for call, field in [(mr, b'data'), (cf, b'metadata')]:
+            self.assertIn(b'name="' + field + b'"', call.args[3])
+            self.assertIn(self.content, call.args[3])
+
+    @patch.dict(os.environ, {"MODRINTH_TOKEN": "mock"}, clear=True)
+    @patch("publish.request")
+    def test_missing_secret_or_duplicate_prevents_posts(self, request):
+        jars = self.validated()
+        with contextlib.chdir(self.root), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "CURSEFORGE_TOKEN"):
+                publish.deliver(self.config, jars, ["modrinth", "curseforge"], self.ids, True)
+            request.assert_not_called()
+            request.return_value = [self.data]
+            with self.assertRaisesRegex(ValueError, "Already on Modrinth"):
+                publish.deliver(self.config, jars, ["modrinth"], {}, True)
+        request.assert_called_once()
