@@ -80,6 +80,51 @@ class PublishingTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.validated()
 
+    @patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"})
+    @patch("publish.subprocess.check_output")
+    def test_recovery_requires_verified_main_artifacts(self, command):
+        source = {"head_repository": {"full_name": "owner/repo"}, "head_branch": "main",
+                  "path": ".github/workflows/modrinth-publish.yml", "event": "workflow_dispatch",
+                  "head_sha": "abc", "status": "completed", "conclusion": "failure"}
+        passed = {"jobs": [{"name": f"validate ({self.name})", "conclusion": "success"}]}
+        with self.assertRaisesRegex(ValueError, "numeric"):
+            publish.check_source("../other", self.selection)
+        command.assert_not_called()
+        command.side_effect = [json.dumps(source), "scripts/publish.py\n", json.dumps(passed)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            publish.check_source("123", self.selection)
+        for bad in [dict(source, head_branch="other"), dict(source, event="pull_request"),
+                    dict(source, head_repository={"full_name": "fork/repo"}),
+                    dict(source, path="other.yml"), dict(source, status="in_progress")]:
+            command.side_effect = [json.dumps(bad)]
+            with self.assertRaisesRegex(ValueError, "completed main"):
+                publish.check_source("123", self.selection)
+        command.side_effect = [json.dumps(source), "build.gradle\n"]
+        with self.assertRaisesRegex(ValueError, "publisher"):
+            publish.check_source("123", self.selection)
+        command.side_effect = [json.dumps(source), "", '{"jobs":[]}']
+        with self.assertRaisesRegex(ValueError, "successful profile"):
+            publish.check_source("123", self.selection)
+
+    @patch("publish.request")
+    def test_recovery_checks_public_primary_hash(self, request):
+        jars = self.validated()
+        file = {"primary": True, "filename": jars[0][2],
+                "hashes": {"sha512": hashlib.sha512(self.content).hexdigest()}}
+        version = dict(self.data, status="listed", id="mockMR", files=[file])
+        request.return_value = [version]
+        with contextlib.redirect_stdout(io.StringIO()):
+            publish.check_listed(self.config, jars)
+        request.assert_called_once_with("modrinth", "/v2/project/AqXkZezn/version", public=True)
+        for bad in [[], [version, version], [dict(version, status="draft")]]:
+            request.return_value = bad
+            with self.assertRaisesRegex(ValueError, "one listed"):
+                publish.check_listed(self.config, jars)
+        request.return_value = [version]
+        file["hashes"]["sha512"] = "different"
+        with self.assertRaisesRegex(ValueError, "file mismatch"):
+            publish.check_listed(self.config, jars)
+
     @patch("publish.request")
     def test_dry_run_writes_both_plans_without_posts(self, request):
         jars = self.validated()

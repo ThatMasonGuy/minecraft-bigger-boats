@@ -6,6 +6,7 @@ import http.client
 import json
 import os
 import secrets
+import subprocess
 from pathlib import Path
 
 
@@ -31,14 +32,17 @@ def token(store):
     return value
 
 
-def request(store, path, content_type=None, body=None):
+def request(store, path, content_type=None, body=None, *, public=False):
     headers = {"User-Agent": "ThatMasonGuy/minecraft-bigger-boats (GitHub Actions)"}
+    if public and (store != "modrinth" or body is not None):
+        raise ValueError("Only Modrinth reads can be public")
     if store == "curseforge":
         host = "minecraft.curseforge.com"
         headers["X-Api-Token"] = token(store)
     else:
         host = "api.modrinth.com"
-        headers["Authorization"] = token(store)
+        if not public:
+            headers["Authorization"] = token(store)
     if content_type:
         headers["Content-Type"] = content_type
     conn = http.client.HTTPSConnection(host, timeout=120)
@@ -48,7 +52,9 @@ def request(store, path, content_type=None, body=None):
         response = conn.getresponse()
         raw = response.read()
         if not 200 <= response.status < 300:
-            detail = raw.decode("utf-8", "replace")[:500].replace(token(store), "***")
+            detail = raw.decode("utf-8", "replace")[:500]
+            if not public:
+                detail = detail.replace(token(store), "***")
             raise RuntimeError(f"{store} {path} returned HTTP {response.status}: {detail}")
         return json.loads(raw)
     finally:
@@ -146,6 +152,43 @@ def preflight(selection, stores):
         print("curseforge_ids=" + json.dumps(ids), file=outputs)
 
 
+def check_source(run_id, selection):
+    if not run_id.isascii() or not run_id.isdecimal():
+        raise ValueError("Expected a numeric Modrinth publish run ID")
+    repo = os.environ["GITHUB_REPOSITORY"]
+    path = f"repos/{repo}/actions/runs/{run_id}"
+    run = json.loads(subprocess.check_output(["gh", "api", path]))
+    workflow = ".github/workflows/modrinth-publish.yml"
+    if (run["path"] != workflow or run["event"] != "workflow_dispatch"
+            or run["head_repository"]["full_name"] != repo or run["head_branch"] != "main"
+            or run["status"] != "completed" or run["conclusion"] not in {"success", "failure"}):
+        raise ValueError("Recovery requires a completed main publish run in this repository")
+    changes = subprocess.check_output(
+        ["git", "diff", "--name-only", run["head_sha"], "HEAD"], text=True).splitlines()
+    allowed = {workflow, "scripts/publish.py", "scripts/test_publish.py",
+               "gradle/modrinth-publishing.md", "TODO.md", "CHANGELOG.md"}
+    if set(changes) - allowed:
+        raise ValueError("Only publisher and release documentation changes are allowed for recovery")
+    jobs = json.loads(subprocess.check_output(["gh", "api", path + "/jobs?per_page=100"]))
+    passed = {j["name"] for j in jobs["jobs"] if j["conclusion"] == "success"}
+    if not {f"validate ({name})" for name in selection} <= passed:
+        raise ValueError("Missing successful profile validation in the source run")
+    print(f"Verified source run {run_id} at {run['head_sha']} for {list(selection)}")
+
+
+def check_listed(config, jars):
+    versions = request("modrinth", f"/v2/project/{config['modrinth_project_id']}/version", public=True)
+    for pid, data, filename, jar in jars:
+        matches = [v for v in versions if v["version_number"] == data["version_number"]
+                   and v["status"] == "listed" and v["version_type"] == data["version_type"]]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one listed Modrinth release for {pid}")
+        [primary] = [f for f in matches[0]["files"] if f["primary"]]
+        if primary["filename"] != filename or primary["hashes"]["sha512"] != hashlib.sha512(jar).hexdigest():
+            raise ValueError(f"Modrinth file mismatch for {pid}")
+        print(f"Verified {pid} against Modrinth {matches[0]['id']}")
+
+
 def deliver(config, jars, stores, ids, publish):
     uploads = []
     for pid, data, filename, jar in jars:
@@ -188,7 +231,7 @@ def deliver(config, jars, stores, ids, publish):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["preflight", "dry-run", "publish"])
+    parser.add_argument("command", choices=["check-source", "preflight", "dry-run", "publish"])
     args = parser.parse_args()
     config = properties("gradle.properties")
     selection = profiles(config, os.environ["RELEASE_PROFILES"])
@@ -196,6 +239,12 @@ def main():
     if destination not in {"both", "modrinth", "curseforge"}:
         raise ValueError("Invalid destination")
     stores = ["modrinth", "curseforge"] if destination == "both" else [destination]
+    source = os.environ.get("MODRINTH_RUN_ID", "")
+    if source and destination != "curseforge":
+        raise ValueError("Recovery from Modrinth requires destination=curseforge")
+    if args.command == "check-source":
+        check_source(source, selection)
+        return
     status = os.environ["REQUESTED_STATUS"]
     if "curseforge" in stores and status != "listed":
         raise ValueError("For draft and unlisted uploads, select Modrinth only.")
@@ -205,6 +254,8 @@ def main():
     if args.command == "publish" and os.environ.get("DRY_RUN") != "false":
         raise ValueError("Real uploads require explicit dry_run=false")
     jars = validated(config, selection, Path("validated"), os.environ["VERSION_TYPE"], status)
+    if source:
+        check_listed(config, jars)
     deliver(config, jars, stores, json.loads(os.environ["CURSEFORGE_IDS"]), args.command == "publish")
 
 

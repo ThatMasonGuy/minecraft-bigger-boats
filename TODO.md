@@ -12,6 +12,9 @@
   Modrinth `aNjbfn59`. CurseForge rejected a string dependency ID.
   Corrected the type and added regression coverage. Complete the remaining
   three Modrinth files and retry only CurseForge for all four profiles.
+- Added a CurseForge recovery input to reuse validated artifacts from an
+  earlier Modrinth run. Verify the source jobs and public file hashes
+  before submitting each group.
 
 ## Released 1.1.0
 

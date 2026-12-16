@@ -71,6 +71,18 @@ even though the upload documentation shows one.
   `destination=modrinth` and a comma-separated `release_profiles` list of
   only the missing profile names. Existing Modrinth version numbers stop a
   real run before uploads. Check CurseForge's author dashboard for duplicates.
+- If Modrinth already lists the file, use `destination=curseforge` with
+  `modrinth_run_id` set to the original Actions run number from the URL
+  (`/runs/<id>`). Select only the profiles uploaded in that run that are
+  missing from CurseForge. Group them by source run and dry-run each group
+  first. This reuses the exact validated jars, including their manifest
+  ordering. Leave the input blank for normal releases.
+- Recovery requires a completed manual publish run on this repository's
+  `main`, a successful validation job for every selected profile, and
+  unexpired artifacts. Only publisher and release documentation changes
+  may differ. Before submitting anything, check the Gradle plans as usual
+  and compare all SHA-512 hashes with the listed Modrinth primary files.
+  A missing or mismatched file stops the entire selection.
 - To test locally, run `python -B -m unittest discover -s scripts` with Python
   3.11+ and `.\gradlew.bat publishModrinthDryRun` for the full local Gradle
   validation. The existing explicitly confirmed Gradle `publishModrinth`
