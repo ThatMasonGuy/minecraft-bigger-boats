@@ -1,7 +1,8 @@
 # Bigger Boats
 
-A Fabric mod for Minecraft `1.20` and newer that lets up to four players ride
-in a normal vanilla boat.
+Fit up to four players in one vanilla Minecraft boat instead of two. Bigger
+Boats is a Fabric mod for multiplayer servers running Minecraft Java `1.20`
+and newer; choose the download for your exact version.
 
 The mod is primarily server-side. Install it on a Fabric server and unmodded
 clients can still join and ride. Installing the same jar on the client improves
