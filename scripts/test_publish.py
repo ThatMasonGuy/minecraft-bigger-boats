@@ -54,22 +54,23 @@ class PublishingTest(unittest.TestCase):
                 publish.profiles(self.config, selection)
 
     def test_catalog_requires_exact_unambiguous_labels(self):
-        catalog = [{"id": n, "name": name} for name, n in self.ids.items()]
+        catalog = [{"id": n, "name": name, "gameVersionTypeID": 83806} for name, n in self.ids.items()]
         self.assertEqual(publish.curseforge_ids(catalog, self.games), self.ids)
         for bad in (catalog[1:], catalog + catalog[:1]):
             with self.assertRaises(ValueError):
                 publish.curseforge_ids(bad, self.games)
 
-    def test_base_version_uses_only_the_family_of_its_patches(self):
-        catalog = [{"id": n, "name": name} for n, name in enumerate(["Client", "Server", "Fabric"])]
+    def test_mod_versions_exclude_duplicate_cross_version_categories(self):
+        catalog = [{"id": n, "name": name, "gameVersionTypeID": 75208}
+                   for n, name in enumerate(["Client", "Server", "Fabric"])]
         catalog += [
-            {"id": 4, "name": "1.20", "gameVersionTypeID": 1},
-            {"id": 5, "name": "1.20", "gameVersionTypeID": 2},
-            {"id": 6, "name": "1.20.1", "gameVersionTypeID": 2},
+            {"id": 9970, "name": "1.20", "gameVersionTypeID": 615},
+            {"id": 9974, "name": "1.20", "gameVersionTypeID": 1},
+            {"id": 9971, "name": "1.20", "gameVersionTypeID": 75125},
         ]
-        self.assertEqual(publish.curseforge_ids(catalog, ["1.20", "1.20.1"])["1.20"], 5)
-        with self.assertRaisesRegex(ValueError, "Ambiguous"):
-            publish.curseforge_ids(catalog, ["1.20"])
+        self.assertEqual(publish.curseforge_ids(catalog, ["1.20"])["1.20"], 9971)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            publish.curseforge_ids(catalog[:-1], ["1.20"])
 
     def test_validation_rejects_changed_jar_or_metadata(self):
         self.assertEqual(self.validated()[0][3], self.content)

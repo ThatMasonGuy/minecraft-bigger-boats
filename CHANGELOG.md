@@ -1,8 +1,9 @@
 # Changelog
 ## Unreleased
 
-- Match ambiguous CurseForge base versions to the selected patch family.
-  Log public catalog IDs during preflight and fail closed on remaining ties.
+- The live catalog showed that both base games and patches have duplicate
+  names. Exclude the cross-version categories 1 and 615, then resolve each
+  mod version and reject any remaining ambiguity.
 
 - Added CurseForge to the manual publishing workflow. Resolve exact game
   IDs, validate profiles in parallel and verify all jar hashes before either

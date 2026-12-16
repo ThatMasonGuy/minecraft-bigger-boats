@@ -43,7 +43,9 @@ uses the following project IDs from `gradle.properties`.
 
 The preflight step reads supported profile names and resolves every game
 label plus Fabric, Client and Server against CurseForge. Missing or
-ambiguous names fail the run. Each matrix worker calls
+ambiguous names fail the run. The catalog repeats each Minecraft label in
+categories 1 and 615. The resolver excludes both and uses the separate
+mod version type for each Minecraft line. Each matrix worker calls
 `publishModrinthDryRun`, which runs `publishValidation` for that profile.
 The worker builds one jar and launches it on every exact client and dedicated
 server. The workers receive no publishing secrets. Each validated artifact

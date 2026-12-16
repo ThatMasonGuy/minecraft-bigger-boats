@@ -5,9 +5,9 @@
 - Preparing 1.1.1 with three existing 1.x jars and one stable 26.x jar
   compiled on 26.1.2. All four profiles now check recorded launch evidence.
   The local six-version probe passed and excluded 26.3 Snapshot 1.
-- The first CurseForge preflight found multiple entries for 1.20. Resolve
-  base game labels against their selected patches and fail if still ambiguous.
-  Next, verify both plans on GitHub before releasing.
+- CurseForge preflight showed three entries for every game label, including
+  patch releases. Select the mod-specific version family and fail on missing
+  or ambiguous labels. Next, verify both plans on GitHub before releasing.
 
 ## Released 1.1.0
 
