@@ -4,6 +4,7 @@
 
 - Modrinth project name: `Bigger Boats`
 - Project ID: `AqXkZezn`
+- Icon: `src/main/resources/assets/bigger-boats/icon.jpg`
 
 ## Summary
 
