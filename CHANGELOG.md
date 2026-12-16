@@ -1,6 +1,9 @@
 # Changelog
 ## Unreleased
 
+- Match ambiguous CurseForge base versions to the selected patch family.
+  Log public catalog IDs during preflight and fail closed on remaining ties.
+
 - Added CurseForge to the manual publishing workflow. Resolve exact game
   IDs, validate profiles in parallel and verify all jar hashes before either
   upload. Store the file IDs for recovery. Added offline publisher tests

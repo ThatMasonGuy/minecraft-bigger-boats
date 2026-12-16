@@ -60,6 +60,17 @@ class PublishingTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish.curseforge_ids(bad, self.games)
 
+    def test_base_version_uses_only_the_family_of_its_patches(self):
+        catalog = [{"id": n, "name": name} for n, name in enumerate(["Client", "Server", "Fabric"])]
+        catalog += [
+            {"id": 4, "name": "1.20", "gameVersionTypeID": 1},
+            {"id": 5, "name": "1.20", "gameVersionTypeID": 2},
+            {"id": 6, "name": "1.20.1", "gameVersionTypeID": 2},
+        ]
+        self.assertEqual(publish.curseforge_ids(catalog, ["1.20", "1.20.1"])["1.20"], 5)
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            publish.curseforge_ids(catalog, ["1.20"])
+
     def test_validation_rejects_changed_jar_or_metadata(self):
         self.assertEqual(self.validated()[0][3], self.content)
         original = json.loads(self.plan.read_text())

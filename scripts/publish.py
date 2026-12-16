@@ -57,16 +57,27 @@ def request(store, path, content_type=None, body=None):
 
 def curseforge_ids(catalog, versions):
     labels = {"Fabric", "Client", "Server", *versions}
-    found = {}
+    matches = {label: [] for label in labels}
     for item in catalog:
-        name = item["name"]
-        if name in labels:
-            if name in found:
-                raise ValueError(f"Ambiguous CurseForge label {name}")
-            found[name] = int(item["id"])
-    missing = labels - found.keys()
+        if item["name"] in matches:
+            matches[item["name"]].append(item)
+    missing = {name for name, rows in matches.items() if not rows}
     if missing:
         raise ValueError(f"Missing CurseForge labels {sorted(missing)}")
+
+    found = {}
+    for name, rows in sorted(matches.items()):
+        if len(rows) > 1:
+            # Some base names also occur in unrelated version families.
+            # Trust a family only when the selected patches identify it uniquely.
+            families = {patches[0].get("gameVersionTypeID")
+                        for v, patches in matches.items()
+                        if v.startswith(name + ".") and len(patches) == 1}
+            if len(families) == 1 and None not in families:
+                rows = [row for row in rows if row.get("gameVersionTypeID") in families]
+        if len(rows) != 1:
+            raise ValueError(f"Ambiguous CurseForge label {name}")
+        found[name] = int(rows[0]["id"])
     return found
 
 
@@ -136,7 +147,11 @@ def preflight(selection, stores):
     ids = {}
     if "curseforge" in stores:
         games = [v for p in selection.values() for v in p["modrinth_game_versions"].split(",")]
-        ids = curseforge_ids(request("curseforge", "/api/game/versions"), games)
+        catalog = request("curseforge", "/api/game/versions")
+        for item in catalog:
+            if item["name"] in {*games, "Fabric", "Client", "Server"}:
+                print("Catalog", item["name"], item["id"], item.get("gameVersionTypeID"), item.get("slug"))
+        ids = curseforge_ids(catalog, games)
         print("Resolved CurseForge labels", ids)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
         print("profiles=" + json.dumps(list(selection)), file=outputs)
