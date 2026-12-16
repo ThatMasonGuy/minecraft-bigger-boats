@@ -1,5 +1,19 @@
 # TODO
 
+## Current checkpoint
+
+- Released Bigger Boats 1.1.0 for Fabric on 2026-12-16. PR #8 closed #6.
+  The annotated `v1.1.0` tag and [GitHub Release v1.1.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.0)
+  point to `4e0ae4f8bc4a45d324105c8b2075faf6ae22692d`.
+- The guarded dry runs and publish runs passed all 26 client launches and
+  26 dedicated-server checks. All eight listed files were downloaded and
+  verified. [Publish records](gradle/modrinth-publishing.md#publish-history)
+  link the run IDs to each Modrinth version.
+- Synced and verified the Modrinth project copy. The server is required
+  and client installation remains optional.
+- Next feature request is NeoForge support under #7. Keep that separate
+  from the released Fabric jars.
+
 ## Configurable passenger limit for 1.1.0
 
 - Issue #6 adds `config/bigger-boats.properties` on dedicated and integrated
@@ -17,40 +31,23 @@
   with temporary players. Both launchers reject missing mod mixin targets.
 - Selected runs can stage a separate config with
   `-Pbiggerboats_smoke_max_passengers=6`. The regrouped jars passed
-  six-player checks on 1.20, 1.21.8 and 1.21.10.
+  six-player checks on 1.20, 1.21.1, 1.21.2, 1.21.8 and 1.21.10.
 - Local 26.4 server checks passed at 1, 3, 4 (generated default), 6 and 8
   riders, including driver handoff and remount. An invalid file was left
   intact with a warning and a four-rider fallback. The optional 26.4 client
   passed its launch and geometry checks without creating a config.
-- Next, validate all 26 exact versions in the guarded workflow for PR #8.
-  Publish 1.1.0, tag the published commit, create the GitHub Release and
-  sync the Modrinth page. Check steering input and seat appearance with
-  connected players separately. NeoForge remains under issue #7.
+- A connected 26.4 test verified movement and steering at three, four
+  and six seats. Six worked both with and without the client mod.
+  See [local evidence](gradle/smoke-tests.md#local-evidence).
 
-Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
+## Earlier checkpoints
 
-- Listing refresh: updated the canonical Modrinth copy and aligned the README lead. Sync the summary and description from `gradle/modrinth-project-pages.md`; verify both fields against the API after writing. No release or version metadata change.
-
-Icon checkpoint (2026-12-16): Record the shipped plain-type icon assets as the source for Modrinth project icons. Existing mod files and galleries are unchanged.
-
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
-
-Hosted validation checkpoint (2026-12-11): prior packaged build completed,
-but the first virtual-display client launch stalled until the workflow timeout.
-Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with
-a longer client tick window; verify exact candidates and both clean exits.
-
-## Current Checkpoint
-- Stable `26.3` and `26.4` profiles are candidates pending build, packaged
-  client and dedicated-server validation.
-- Cloud diagnostics on 2026-12-11 compiled all candidate Java sources for
-  both stable versions with JDK 25 and the exact official APIs. Separate
-  test-only jars ran the real dedicated-server functional mount, capacity,
-  seating, dismount and replacement checks successfully on both versions.
-  Official Gradle packaging and graphical client checks remain pending due to
-  cloud sandbox platform limitations. Keep candidate profiles unpromoted.
-
-
+- Stable 26.3 and 26.4 passed candidate validation in run `48721567702`
+  and shipped as 1.0.2 in run `48728615671`. The smoke launcher uses
+  SDL3 EGL, Mesa software rendering and a bounded client tick window.
+- Keep project copy in `gradle/modrinth-project-pages.md`. Use the
+  existing compatibility list and Versions tab. The shipped plain-type
+  icon is the source for the Modrinth project icon.
 - `v1.0.1` was published from commit
   `fe4617029325685b16b2d83ca85fd6100a52a9ed`.
 - GitHub Release `v1.0.1` is live.
@@ -115,7 +112,8 @@ a longer client tick window; verify exact candidates and both clean exits.
 - The live Modrinth page copy, license, and icon were updated on 2026-06-13.
 - Modrinth reads back `project_type=mod`, `client_side=optional`, and
   `server_side=required`.
-- Published Modrinth versions:
+- See [publish history](gradle/modrinth-publishing.md#publish-history) for
+  current version IDs and workflow runs. Earlier Modrinth versions include
   - `1.0.0+mc1.20-1.20.4`: `7VszMwsz`
   - `1.0.0+mc1.20.5-1.21.10`: `Wn7e3XTl`
   - `1.0.0+mc1.21.11`: `sb9snz5O`
@@ -126,7 +124,7 @@ a longer client tick window; verify exact candidates and both clean exits.
   - `1.0.1+mc26.1-26.1.2`: `ViIEU5Hi`
   - `1.0.1+mc26.2`: `7jcZxjqL`
   - `1.0.1+mc26.3-snapshot-1`: `gNaGk4dn`
-- Keep active release notes in `gradle/release-notes/1.1.0.md`.
+- The published release notes are in `gradle/release-notes/1.1.0.md`.
 - Keep the previous `1.0.0` release notes in `gradle/release-notes/1.0.0.md`.
 - Keep public project-page copy in `gradle/modrinth-project-pages.md`.
 - After a successful real publish, tag the exact publish workflow commit.

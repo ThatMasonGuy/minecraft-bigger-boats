@@ -1,6 +1,7 @@
 # Minecraft Version Profiles
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
+The [1.1.0 release runs](../modrinth-publishing.md#publish-history) cover
+all eight supported profiles and 26 exact Minecraft versions.
 
 This directory contains the multi-version profile metadata used by Gradle. The
 profile model is copied from Lifetime Stat Tracker and adapted for Bigger

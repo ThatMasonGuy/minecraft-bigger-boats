@@ -1,6 +1,8 @@
 # Smoke Tests
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
+Bigger Boats 1.1.0 passed client launches and functional dedicated-server
+tests on all 26 supported Minecraft versions on 2026-12-16. See the
+[release runs](modrinth-publishing.md#publish-history).
 
 The smoke launcher is inherited from Lifetime Stat Tracker and adapted for one
 public Bigger Boats jar.
@@ -24,19 +26,24 @@ BIGGERBOATS_SERVER_SMOKE_TEST_PASS
 
 ## Historical Matrix
 
-`gradle/smoke-tests.json` starts with pending Bigger Boats records. The copied
-Lifetime Stat Tracker evidence was removed from the release gate by setting
-`smoke_test_required_minecraft_version_profiles=` until real Bigger Boats smoke
-evidence exists.
-
-After a profile passes real client and server smoke launches, update the matrix
-with the run id, date, install set, and profile/game-version evidence before
-making that historical record publish-blocking again.
+`gradle/smoke-tests.json` records the exact publish run for each game
+version. The historical gate uses `smoke_test_required_minecraft_version_profiles`.
+Live checks always run again before publishing the selected profiles.
 
 ## Local Evidence
 
+- 2026-12-16. A temporary loopback test connected one Minecraft 26.4
+  client to a dedicated server. Villagers filled the remaining seats.
+  Simulated forward and right input moved and turned the boat with 3,
+  4 and 6 aboard. The server confirmed driver ownership, rejected overflow
+  and recorded movement and a change of heading. Runs with 4 and 6 seats
+  worked without Bigger Boats on the client. With 6 aboard, adjacent
+  seats overlapped without the optional client mod and measured 0.6 blocks
+  apart with it. These are entity positions, measured without screenshot
+  comparisons. The test harness was separate from the published jars.
+
 - 2026-12-16: The revised 1.x jars passed six-player server smoke on
-  `1.20`, `1.21.8` and `1.21.10`. The 1.21.10 run used the jar
+  `1.20`, `1.21.1`, `1.21.2`, `1.21.8` and `1.21.10`. The last run used the jar
   compiled on 1.21.11.
 - 2026-12-16: Before regrouping 1.x, all eight 1.1.0 jars passed the six-player
   functional and server smoke checks at their build anchors on `1.20`,
@@ -138,6 +145,11 @@ Focused acceptance on a computer able to launch Loom and the Minecraft client:
 ```
 
 ## Publish Evidence
+
+- 2026-12-16. Both the guarded dry runs and the 1.1.0 uploads passed all
+  client and server checks. Each server logged the functional pass marker
+  at four riders. No Bigger Boats mixin targets were missing. The
+  [publish table](modrinth-publishing.md#publish-history) records all run IDs.
 
 - 2026-06-24: GitHub Actions run `28088910843` attempt 2 completed the real
   `modrinth publish` workflow with `dry_run=false`, `version_type=release`, and

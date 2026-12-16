@@ -43,6 +43,11 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 
 ## Live Update Record
 
+- 2026-12-16. Published all eight 1.1.0 Fabric jars. Synced the configuration
+  instructions and verified both the summary and description against the
+  public API. The listing reports client optional and server required.
+  [Publish history](modrinth-publishing.md#publish-history) links every file.
+
 - 2026-06-13: Updated the live Modrinth summary, description, license, and icon
   through the Modrinth API.
 - 2026-06-13: Modrinth accepted PATCH requests for `client_side=optional` and

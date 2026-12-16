@@ -1,6 +1,17 @@
 # Changelog
 ## Unreleased
 
+## 1.1.0 - 2026-12-16
+
+- Merged #8 and closed #6. Published eight Fabric jars from
+  `4e0ae4f8bc4a45d324105c8b2075faf6ae22692d` and tagged the same
+  commit as `v1.1.0`. Verified the public files, game version labels,
+  Fabric API dependencies, release notes and Modrinth page copy.
+- All 26 client and dedicated-server pairs passed the dry runs and the
+  real publishing workflows. [Release records](gradle/modrinth-publishing.md#publish-history)
+  link each upload to its validation run. A separate connected client
+  test on 26.4 verified steering at limits 3, 4 and 6.
+
 - Add server-configurable boat capacity for 1.1.0 (#6). Load
   `config/bigger-boats.properties` on server start, validate `maxPassengers`
   from 1 to 8 and fall back to 4 without overwriting invalid files.
@@ -27,18 +38,14 @@
 
 - Replace project and embedded icons with deterministic plain typography.
 
-- Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 1.0.2; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702; 26.4: https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/48721567702.
+## 1.0.2 - 2026-12-11
 
-- Stabilize hosted client smoke launches with SDL3 EGL, Mesa software
-  graphics, a longer live tick window, and bounded task execution.
-
-- Staged stable Minecraft `26.3` and `26.4` candidate profiles with Fabric Loader
-  `0.20.1`, Loom `1.19.7`, and Gradle `9.8.0`; promotion awaits verification.
-- Added a real server-side functional smoke assertion for stable 26.3 and
-  26.4: natural boarding, four-rider capacity, fifth rejection, separated
-  positions, dismount, and replacement. Both versions passed a local Fabric
-  diagnostic launch; official packaged and client validation remains pending.
-
+- Promoted stable 26.3 and 26.4 after packaged client and server checks
+  in run `48721567702`. Published both versions in run `48728615671`.
+- Stabilized hosted client smoke launches with SDL3 EGL, Mesa software
+  graphics, a longer live tick window and bounded task execution.
+- Added dedicated-server checks for natural boarding, the four-rider
+  limit, fifth rider rejection, separated seats, dismount and replacement.
 
 ## 1.0.1 - 2026-06-24
 

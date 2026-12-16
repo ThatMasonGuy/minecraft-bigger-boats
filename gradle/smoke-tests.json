@@ -1,351 +1,461 @@
 {
-    "schema_version":  1,
-    "profiles":  {
-                     "1.20-1.20.4":  {
-                                         "profile_id":  "1.20-1.20.4",
-                                         "game_versions":  {
-                                                               "1.20":  {
-                                                                            "status":  "passed",
-                                                                            "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                            "date":  "2026-06-13",
-                                                                            "github_run_id":  "27429801346",
-                                                                            "install_sets":  [
-                                                                                                 "bigger-boats-client-only",
-                                                                                                 "bigger-boats-server-only"
-                                                                                             ],
-                                                                            "markers":  [
-                                                                                            "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                        ]
-                                                                        },
-                                                               "1.20.1":  {
-                                                                              "status":  "passed",
-                                                                              "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                              "date":  "2026-06-13",
-                                                                              "github_run_id":  "27429801346",
-                                                                              "install_sets":  [
-                                                                                                   "bigger-boats-client-only",
-                                                                                                   "bigger-boats-server-only"
-                                                                                               ],
-                                                                              "markers":  [
-                                                                                              "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                              "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                          ]
-                                                                          },
-                                                               "1.20.2":  {
-                                                                              "status":  "passed",
-                                                                              "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                              "date":  "2026-06-13",
-                                                                              "github_run_id":  "27429801346",
-                                                                              "install_sets":  [
-                                                                                                   "bigger-boats-client-only",
-                                                                                                   "bigger-boats-server-only"
-                                                                                               ],
-                                                                              "markers":  [
-                                                                                              "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                              "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                          ]
-                                                                          },
-                                                               "1.20.3":  {
-                                                                              "status":  "passed",
-                                                                              "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                              "date":  "2026-06-13",
-                                                                              "github_run_id":  "27429801346",
-                                                                              "install_sets":  [
-                                                                                                   "bigger-boats-client-only",
-                                                                                                   "bigger-boats-server-only"
-                                                                                               ],
-                                                                              "markers":  [
-                                                                                              "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                              "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                          ]
-                                                                          },
-                                                               "1.20.4":  {
-                                                                              "status":  "passed",
-                                                                              "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                              "date":  "2026-06-13",
-                                                                              "github_run_id":  "27429801346",
-                                                                              "install_sets":  [
-                                                                                                   "bigger-boats-client-only",
-                                                                                                   "bigger-boats-server-only"
-                                                                                               ],
-                                                                              "markers":  [
-                                                                                              "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                              "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                          ]
-                                                                          }
-                                                           }
-                                     },
-                     "1.20.5-1.21.10":  {
-                                            "profile_id":  "1.20.5-1.21.10",
-                                            "game_versions":  {
-                                                                  "1.20.5":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.20.6":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21":  {
-                                                                               "status":  "passed",
-                                                                               "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                               "date":  "2026-06-13",
-                                                                               "github_run_id":  "27429801346",
-                                                                               "install_sets":  [
-                                                                                                    "bigger-boats-client-only",
-                                                                                                    "bigger-boats-server-only"
-                                                                                                ],
-                                                                               "markers":  [
-                                                                                               "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                               "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                           ]
-                                                                           },
-                                                                  "1.21.1":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.2":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.3":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.4":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.5":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.6":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.7":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.8":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.9":  {
-                                                                                 "status":  "passed",
-                                                                                 "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                 "date":  "2026-06-13",
-                                                                                 "github_run_id":  "27429801346",
-                                                                                 "install_sets":  [
-                                                                                                      "bigger-boats-client-only",
-                                                                                                      "bigger-boats-server-only"
-                                                                                                  ],
-                                                                                 "markers":  [
-                                                                                                 "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                 "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                             ]
-                                                                             },
-                                                                  "1.21.10":  {
-                                                                                  "status":  "passed",
-                                                                                  "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                  "date":  "2026-06-13",
-                                                                                  "github_run_id":  "27429801346",
-                                                                                  "install_sets":  [
-                                                                                                       "bigger-boats-client-only",
-                                                                                                       "bigger-boats-server-only"
-                                                                                                   ],
-                                                                                  "markers":  [
-                                                                                                  "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                  "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                              ]
-                                                                              }
-                                                              }
-                                        },
-                     "1.21.11":  {
-                                     "profile_id":  "1.21.11",
-                                     "game_versions":  {
-                                                           "1.21.11":  {
-                                                                           "status":  "passed",
-                                                                           "install_set":  "bigger-boats-server-only",
-                                                                           "marker":  "BIGGERBOATS_SERVER_SMOKE_TEST_PASS",
-                                                                           "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                           "date":  "2026-06-13",
-                                                                           "github_run_id":  "27429801346",
-                                                                           "install_sets":  [
-                                                                                                "bigger-boats-client-only",
-                                                                                                "bigger-boats-server-only"
-                                                                                            ],
-                                                                           "markers":  [
-                                                                                           "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                           "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                       ]
-                                                                       }
-                                                       }
-                                 },
-                     "26.1-26.2-pre-3":  {
-                                             "profile_id":  "26.1-26.2-pre-3",
-                                             "game_versions":  {
-                                                                   "26.1":  {
-                                                                                "status":  "passed",
-                                                                                "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                "date":  "2026-06-13",
-                                                                                "github_run_id":  "27429801346",
-                                                                                "install_sets":  [
-                                                                                                     "bigger-boats-client-only",
-                                                                                                     "bigger-boats-server-only"
-                                                                                                 ],
-                                                                                "markers":  [
-                                                                                                "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                            ]
-                                                                            },
-                                                                   "26.1.1":  {
-                                                                                  "status":  "passed",
-                                                                                  "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                  "date":  "2026-06-13",
-                                                                                  "github_run_id":  "27429801346",
-                                                                                  "install_sets":  [
-                                                                                                       "bigger-boats-client-only",
-                                                                                                       "bigger-boats-server-only"
-                                                                                                   ],
-                                                                                  "markers":  [
-                                                                                                  "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                  "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                              ]
-                                                                              },
-                                                                   "26.1.2":  {
-                                                                                  "status":  "passed",
-                                                                                  "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                  "date":  "2026-06-13",
-                                                                                  "github_run_id":  "27429801346",
-                                                                                  "install_sets":  [
-                                                                                                       "bigger-boats-client-only",
-                                                                                                       "bigger-boats-server-only"
-                                                                                                   ],
-                                                                                  "markers":  [
-                                                                                                  "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                  "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                              ]
-                                                                              },
-                                                                   "26.2-pre-3":  {
-                                                                                      "status":  "passed",
-                                                                                      "notes":  "GitHub Modrinth publish workflow passed client and dedicated-server smoke with maxPassengers=4 before upload.",
-                                                                                      "date":  "2026-06-13",
-                                                                                      "github_run_id":  "27429801346",
-                                                                                      "install_sets":  [
-                                                                                                           "bigger-boats-client-only",
-                                                                                                           "bigger-boats-server-only"
-                                                                                                       ],
-                                                                                      "markers":  [
-                                                                                                      "BIGGERBOATS_SMOKE_TEST_PASS",
-                                                                                                      "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
-                                                                                                  ]
-                                                                                  }
-                                                               }
-                                         },
-                     "26.3": {"profile_id": "26.3", "game_versions": {"26.3": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721567702", "notes": "Packaged client and server passed with four riders, fifth rejected, ordered separated seats, dismount and remount."}}},
-                     "26.4": {"profile_id": "26.4", "game_versions": {"26.4": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721567702", "notes": "Packaged client and server passed with four riders, fifth rejected, ordered separated seats, dismount and remount."}}}
-                 }
+  "schema_version": 1,
+  "profiles": {
+    "1.20-1.21.1": {
+      "profile_id": "1.20-1.21.1",
+      "game_versions": {
+        "1.20": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.1": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.2": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.3": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.4": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.5": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.20.6": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.1": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728884368",
+          "github_run_id": "49728884368",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "1.21.2-1.21.8": {
+      "profile_id": "1.21.2-1.21.8",
+      "game_versions": {
+        "1.21.2": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.3": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.4": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.5": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.6": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.7": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.8": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728891026",
+          "github_run_id": "49728891026",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "1.21.9-1.21.11": {
+      "profile_id": "1.21.9-1.21.11",
+      "game_versions": {
+        "1.21.9": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.10": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "1.21.11": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "26.1-26.1.2": {
+      "profile_id": "26.1-26.1.2",
+      "game_versions": {
+        "26.1": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "26.1.1": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "26.1.2": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "26.2": {
+      "profile_id": "26.2",
+      "game_versions": {
+        "26.2": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728897637",
+          "github_run_id": "49728897637",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "26.3-snapshot-1": {
+      "profile_id": "26.3-snapshot-1",
+      "game_versions": {
+        "26.3-snapshot-1": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728903314",
+          "github_run_id": "49728903314",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "26.3": {
+      "profile_id": "26.3",
+      "game_versions": {
+        "26.3": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728903314",
+          "github_run_id": "49728903314",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    },
+    "26.4": {
+      "profile_id": "26.4",
+      "game_versions": {
+        "26.4": {
+          "status": "pass",
+          "tested_at": "2026-12-16",
+          "method": "GitHub Actions Modrinth publish 49728903314",
+          "github_run_id": "49728903314",
+          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        }
+      }
+    }
+  }
 }
