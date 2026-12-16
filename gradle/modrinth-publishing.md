@@ -116,8 +116,21 @@ and added verified recovery. The CurseForge runs used publisher
 `92731c562e35734a34bb500eae869f31a9f6ce9e` and the original build artifacts
 after dry runs [49743981650](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49743981650)
 and [49744422581](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744422581).
-All four upload receipts matched the selected profiles. Each submission
-used the exact SHA-512 of its corresponding public Modrinth download.
+All four files appeared on the public CurseForge listing with the correct
+game versions and a required Fabric API dependency. Downloaded all eight
+public files. Each pair matched byte for byte and had the same SHA-512 as
+the corresponding validated artifact.
+
+#### Published SHA-512 checksums
+
+- `1.20-1.21.1`
+  `078b645a8c1153e4c7be7891eca345b08a4406cfade031958e0c95a00da957ec6530c01f64172973a77956aae5bbf924da9d1d2aea5f1f3c5fcba85139292dd3`
+- `1.21.2-1.21.8`
+  `080556a408e078e7d91fe6f100ea5bcd435495c881ac4be502b0f4ef42d91798b9ebae767d3bf33796093fab180492aa6a60bf98259efcfcc16edd9d43b8aa15`
+- `1.21.9-1.21.11`
+  `4c80830f606b15fb6fb9c88b910738c49a926632ed06270dea7f50fcf5555a2a5935e4d0473dab1ac0191670d389c01649b71e59a4098f3635d954de2b485eab`
+- `26.1-26.4`
+  `44b459f07f474f9a8d781dfbae17505c4c91105b0b138078c0688c95966ecc7359aeb1d576ba2e691320247ba9d8359862aed5d3fc082523ea7cdc9add19e93a`
 
 ### 1.1.0 on 2026-12-16
 

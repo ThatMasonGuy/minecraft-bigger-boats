@@ -6,7 +6,8 @@
 - Released four Fabric jars for 25 stable versions from PR #9. Tagged
   `3b8a4043461c209d803158c71948b73c6f6d2aa2` as `v1.1.1`. All 25 clients
   and dedicated servers passed. The [release history](gradle/modrinth-publishing.md#publish-history)
-  records the upload runs and file IDs for both stores.
+  records the upload runs, file IDs and SHA-512 checksums. Downloaded
+  all four published pairs and verified identical bytes across the stores.
 - Combined all six stable 26.x releases in a single 26.1.2 build. Generated
   exact Fabric alternatives from the tested game labels and checked the
   packaged metadata. Retired the separate snapshot jar.

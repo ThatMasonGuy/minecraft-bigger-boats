@@ -9,7 +9,7 @@
   passed all six stable 26.x versions. 26.3 Snapshot 1 remains on 1.1.0.
 - Every client checked seat positions through eight riders. Each dedicated
   server checked boarding, overflow, control transfer and remount at four.
-- Modrinth lists all four jars. CurseForge accepted the same four files
+- Both stores list all four jars. Verified the public downloads byte for byte
   after PR #10 fixed the numeric Fabric API dependency ID. The
   [release records](gradle/modrinth-publishing.md#publish-history) link
   each upload and document how to recover a partial release.
