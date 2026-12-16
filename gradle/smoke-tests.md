@@ -29,7 +29,10 @@ job waits for all selected workers and verifies the hashes again.
 
 `gradle/smoke-tests.json` records the exact publish run for each game
 version. The historical gate uses `smoke_test_required_minecraft_version_profiles`.
-Live checks always run again before publishing the selected profiles.
+Normal releases repeat the live checks on the selected profiles. For a
+CurseForge-only recovery, verify the source run's successful checks and
+reuse those exact bytes after matching the listed Modrinth SHA-512.
+See [recovery](modrinth-publishing.md#recovery).
 
 ## Local Evidence
 
@@ -55,8 +58,7 @@ Live checks always run again before publishing the selected profiles.
 - 2026-12-16: Before regrouping 1.x, all eight 1.1.0 jars passed the six-player
   functional and server smoke checks at their build anchors on `1.20`,
   `1.21.10`, `1.21.11`, `26.1.2`, `26.2`, `26.3-snapshot-1`, `26.3`
-  and `26.4`. Other patch versions in the grouped profiles still need
-  the full release validation run.
+  and `26.4`. The 1.1.0 publish runs later covered every patch at four seats.
 - 2026-12-16: The 1.1.0 packaged server on Minecraft `26.4` passed with
   limits 1, 3, 6 and 8 and with the generated four-seat default. An
   additional launch with `maxPassengers=potato` logged a warning, preserved
@@ -153,6 +155,15 @@ For the current group, use the selected commands below.
 ```
 
 ## Publish Evidence
+
+- 2026-12-16. Release 1.1.1 passed 25 client and 25 dedicated-server
+  launches with four jars. Run `49739763772` validated the full matrix
+  and uploaded the first Modrinth jar. Run `49742560259` repeated the
+  checks for the remaining three profiles and published them. Each
+  client checked geometry through eight seats. Each dedicated server
+  checked four riders, overflow, seat separation, driver handoff and
+  remount. The [publish table](modrinth-publishing.md#publish-history)
+  maps both stores to the original artifacts.
 
 - 2026-12-16. Both the guarded dry runs and the 1.1.0 uploads passed all
   client and server checks. Each server logged the functional pass marker

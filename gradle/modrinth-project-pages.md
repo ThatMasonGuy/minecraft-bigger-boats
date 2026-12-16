@@ -43,6 +43,11 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 
 ## Live Update Record
 
+- 2026-12-16. Published four 1.1.1 jars covering 25 stable versions.
+  Verified the live summary and description still match this file and the
+  client remains optional. [Publish history](modrinth-publishing.md#publish-history)
+  links all four Modrinth versions.
+
 - 2026-12-16. Published all eight 1.1.0 Fabric jars. Synced the configuration
   instructions and verified both the summary and description against the
   public API. The listing reports client optional and server required.

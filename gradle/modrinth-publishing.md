@@ -90,6 +90,35 @@ even though the upload documentation shows one.
 
 ## Publish History
 
+### 1.1.1 on 2026-12-16
+
+The [GitHub Release v1.1.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.1)
+and its annotated tag point to `3b8a4043461c209d803158c71948b73c6f6d2aa2`.
+[Dry run 49736330522](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49736330522) validated all four profiles.
+The merge had the same tree. The packaged jars passed all 25 client
+launches and all 25 dedicated-server checks again before upload.
+
+| Minecraft | Build and Modrinth run | Modrinth version | CurseForge run | CurseForge file |
+| --- | --- | --- | --- | --- |
+| `1.20-1.21.1` | [49739763772](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49739763772) | [aNjbfn59](https://modrinth.com/mod/bigger-boats/version/aNjbfn59) | [49744579081](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744579081) | [10350743](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10350743) |
+| `1.21.2-1.21.8` | [49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259) | [ZMcvkrXY](https://modrinth.com/mod/bigger-boats/version/ZMcvkrXY) | [49744685143](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744685143) | [10350751](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10350751) |
+| `1.21.9-1.21.11` | [49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259) | [XtnheB9k](https://modrinth.com/mod/bigger-boats/version/XtnheB9k) | [49744685143](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744685143) | [10350752](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10350752) |
+| `26.1-26.4` | [49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259) | [LJ3T71Kp](https://modrinth.com/mod/bigger-boats/version/LJ3T71Kp) | [49744685143](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744685143) | [10350753](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10350753) |
+
+The first run uploaded `aNjbfn59` before CurseForge rejected the quoted
+dependency ID. The second run targeted only the remaining Modrinth files.
+All four public Modrinth downloads matched the tested artifacts byte for
+byte. The listings had the expected game versions, notes and Fabric API
+dependency.
+
+[PR #10](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/10) corrected the ID type
+and added verified recovery. The CurseForge runs used publisher
+`92731c562e35734a34bb500eae869f31a9f6ce9e` and the original build artifacts
+after dry runs [49743981650](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49743981650)
+and [49744422581](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49744422581).
+All four upload receipts matched the selected profiles. Each submission
+used the exact SHA-512 of its corresponding public Modrinth download.
+
 ### 1.1.0 on 2026-12-16
 
 The four scoped dry runs on `f98ed04` validated all eight profiles.
@@ -139,11 +168,6 @@ release notes and packaged classes.
 
 ## Release Notes
 
-Per-version Modrinth changelogs live in:
-
-```text
-gradle/release-notes/<mod_version>.md
-```
-
+The workflow reads `gradle/release-notes/<mod_version>.md` for both stores.
 Keep each file focused on user-visible changes and installation guidance.
-For 1.1.1, both stores use `gradle/release-notes/1.1.1.md`.
+For example, see the [1.1.1 notes](release-notes/1.1.1.md).

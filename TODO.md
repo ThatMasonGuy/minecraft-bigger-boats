@@ -2,19 +2,19 @@
 
 ## Current checkpoint
 
-- Preparing 1.1.1 with three existing 1.x jars and one stable 26.x jar
-  compiled on 26.1.2. All four profiles now check recorded launch evidence.
-  The local six-version probe passed and excluded 26.3 Snapshot 1.
-- CurseForge preflight showed three entries for every game label, including
-  patch releases. Select the mod-specific version family and fail on missing
-  or ambiguous labels. Both plans passed the dry run on GitHub.
-- Run `49739763772` passed all 25 client and server pairs and published
-  Modrinth `aNjbfn59`. CurseForge rejected a string dependency ID.
-  Corrected the type and added regression coverage. Complete the remaining
-  three Modrinth files and retry only CurseForge for all four profiles.
-- Added a CurseForge recovery input to reuse validated artifacts from an
-  earlier Modrinth run. Verify the source jobs and public file hashes
-  before submitting each group.
+- Released Bigger Boats 1.1.1 on 2026-12-16. The annotated `v1.1.1` tag
+  and [GitHub Release](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.1)
+  point to `3b8a4043461c209d803158c71948b73c6f6d2aa2` from PR #9.
+- Four Fabric jars cover 25 stable Minecraft versions. The 26.1.2 build
+  passed all six stable 26.x versions. 26.3 Snapshot 1 remains on 1.1.0.
+- Every client checked seat positions through eight riders. Each dedicated
+  server checked boarding, overflow, control transfer and remount at four.
+- Modrinth lists all four jars. CurseForge accepted the same four files
+  after PR #10 fixed the numeric Fabric API dependency ID. The
+  [release records](gradle/modrinth-publishing.md#publish-history) link
+  each upload and document how to recover a partial release.
+- Next feature request is NeoForge support under #7. Keep it separate
+  from these Fabric jars.
 
 ## Released 1.1.0
 
@@ -27,8 +27,6 @@
   link the run IDs to each Modrinth version.
 - Synced and verified the Modrinth project copy. The server is required
   and client installation remains optional.
-- Next feature request is NeoForge support under #7. Keep that separate
-  from the released Fabric jars.
 
 ## Configurable passenger limit for 1.1.0
 

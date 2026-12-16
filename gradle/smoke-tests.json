@@ -7,9 +7,9 @@
         "1.20": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -23,9 +23,9 @@
         "1.20.1": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -39,9 +39,9 @@
         "1.20.2": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -55,9 +55,9 @@
         "1.20.3": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -71,9 +71,9 @@
         "1.20.4": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -87,9 +87,9 @@
         "1.20.5": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -103,9 +103,9 @@
         "1.20.6": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -119,9 +119,9 @@
         "1.21": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -135,9 +135,9 @@
         "1.21.1": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728884368",
-          "github_run_id": "49728884368",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49739763772",
+          "github_run_id": "49739763772",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -156,9 +156,9 @@
         "1.21.2": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -172,9 +172,9 @@
         "1.21.3": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -188,9 +188,9 @@
         "1.21.4": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -204,9 +204,9 @@
         "1.21.5": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -220,9 +220,9 @@
         "1.21.6": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -236,9 +236,9 @@
         "1.21.7": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -252,9 +252,9 @@
         "1.21.8": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728891026",
-          "github_run_id": "49728891026",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -273,9 +273,9 @@
         "1.21.9": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728897637",
-          "github_run_id": "49728897637",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -289,9 +289,9 @@
         "1.21.10": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728897637",
-          "github_run_id": "49728897637",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -305,9 +305,9 @@
         "1.21.11": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "GitHub Actions Modrinth publish 49728897637",
-          "github_run_id": "49728897637",
-          "notes": "Packaged 1.1.0 client and dedicated server passed at the four-rider default. Verified overflow, seat separation, control transfer and remount.",
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -326,38 +326,98 @@
         "26.1": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         },
         "26.1.1": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         },
         "26.1.2": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         },
         "26.2": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         },
         "26.3": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         },
         "26.4": {
           "status": "pass",
           "tested_at": "2026-12-16",
-          "method": "Local Fabric client and dedicated server, shared 1.1.0 jar with exact version list",
-          "notes": "SHA256 08d3ae8e234418173141f97ae031649aed0c808cf257c6edfa6592e38bb25d12. Six riders, rejected overflow, separated seats, driver handoff and remount."
+          "method": "GitHub Actions release validation 49742560259",
+          "github_run_id": "49742560259",
+          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
         }
       }
     }

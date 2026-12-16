@@ -27,7 +27,9 @@ must pass both client and dedicated-server checks on every listed version.
   builds contained identical classes across the minor versions. A copy of
   the 26.1.2 jar with exact stable version metadata passed on all six and
   Fabric rejected 26.3 Snapshot 1. Use one release jar with the Fabric API
-  and Loader chosen by each exact runtime profile.
+  and Loader chosen by each exact runtime profile. The published 1.1.1
+  jar passed all six client and dedicated-server pairs in
+  [run 49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259).
 
 ## Server-Only Contract
 

@@ -1,27 +1,23 @@
 # Changelog
 ## Unreleased
 
-- Recover missing CurseForge files using the original validated artifacts
-  from a main release run. Require matching public Modrinth hashes and
-  reject changes to build inputs, failed validation jobs and unlisted files.
+## 1.1.1 - 2026-12-16
 
-- Serialize CurseForge's Fabric API project ID as an integer. Check the
-  type in the generated plan and the multipart request after the upload
-  API rejected the string in its example.
-
-- The live catalog showed that both base games and patches have duplicate
-  names. Exclude the cross-version categories 1 and 615, then resolve each
-  mod version and reject any remaining ambiguity.
-
-- Added CurseForge to the manual publishing workflow. Resolve exact game
-  IDs, validate profiles in parallel and verify all jar hashes before either
-  upload. Store the file IDs for recovery. Added offline publisher tests
-  and documented secret setup, dry runs and store-specific retries.
-
-- Grouped the six stable 26.x versions in a single 26.1.2 build for 1.1.1.
-  Generate exact Fabric alternatives from the tested labels and verify the
-  array in the packaged jar. Retired the snapshot from future releases.
-  Kept matching runtime toolchains and Fabric API versions for each launch.
+- Released four Fabric jars for 25 stable versions from PR #9. Tagged
+  `3b8a4043461c209d803158c71948b73c6f6d2aa2` as `v1.1.1`. All 25 clients
+  and dedicated servers passed. The [release history](gradle/modrinth-publishing.md#publish-history)
+  records the upload runs and file IDs for both stores.
+- Combined all six stable 26.x releases in a single 26.1.2 build. Generated
+  exact Fabric alternatives from the tested game labels and checked the
+  packaged metadata. Retired the separate snapshot jar.
+- Added CurseForge to the manual GitHub Actions workflow. Validated
+  profiles in parallel, checked all jar hashes before uploading and saved
+  completed file IDs. Excluded duplicate version categories 1 and 615
+  when resolving the CurseForge catalog.
+- Corrected the CurseForge relation ID to a JSON integer in PR #10 after
+  the upload API rejected a string. Added regression tests for the actual
+  multipart body and a recovery option that checks successful source jobs
+  and public Modrinth hashes before sending the same jars to CurseForge.
 
 ## 1.1.0 - 2026-12-16
 
