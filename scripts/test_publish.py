@@ -94,6 +94,7 @@ class PublishingTest(unittest.TestCase):
         self.assertEqual(cf["metadata"]["changelog"], self.data["changelog"])
         self.assertIn(self.pid, cf["file"])
         [dep] = cf["metadata"]["relations"]["projects"]
+        self.assertEqual(dep["projectID"], 306612)
         self.assertEqual((dep["slug"], dep["type"]), ("fabric-api", "requiredDependency"))
 
     @patch.dict(os.environ, {"MODRINTH_TOKEN": "mock", "CURSEFORGE_TOKEN": "mock"}, clear=True)
@@ -109,6 +110,8 @@ class PublishingTest(unittest.TestCase):
         _, mr, cf = request.call_args_list
         self.assertEqual(mr.args[:2], ("modrinth", "/v2/version"))
         self.assertEqual(cf.args[:2], ("curseforge", "/api/projects/1866973/upload-file"))
+        metadata = json.loads(cf.args[3].split(b"\r\n\r\n", 1)[1].split(b"\r\n", 1)[0])
+        self.assertIsInstance(metadata["relations"]["projects"][0]["projectID"], int)
         for call, field in [(mr, b'data'), (cf, b'metadata')]:
             self.assertIn(b'name="' + field + b'"', call.args[3])
             self.assertIn(self.content, call.args[3])

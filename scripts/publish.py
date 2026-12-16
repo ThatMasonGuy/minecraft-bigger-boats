@@ -82,7 +82,7 @@ def curseforge_metadata(data, ids, fabric_api_id, profile):
         "changelog": data["changelog"],
         "changelogType": "markdown",
         "relations": {"projects": [{
-            "slug": "fabric-api", "projectID": fabric_api_id, "type": "requiredDependency"
+            "slug": "fabric-api", "projectID": int(fabric_api_id), "type": "requiredDependency"
         }]},
     }
 

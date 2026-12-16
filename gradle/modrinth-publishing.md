@@ -55,7 +55,9 @@ Only after all selected workers pass does `scripts/publish.py` verify every
 downloaded artifact against the plan and checkout, prepare the store
 metadata and, on a real run, submit the files. Modrinth receives the Gradle
 payload. CurseForge receives its numeric game IDs, the same notes, a required
-Fabric API relation and the matching release channel.
+Fabric API relation and the matching release channel. Send the relation's
+`projectID` as the JSON integer `306612`. The live API rejects a quoted ID
+even though the upload documentation shows one.
 
 ## Recovery
 

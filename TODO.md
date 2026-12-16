@@ -7,7 +7,11 @@
   The local six-version probe passed and excluded 26.3 Snapshot 1.
 - CurseForge preflight showed three entries for every game label, including
   patch releases. Select the mod-specific version family and fail on missing
-  or ambiguous labels. Next, verify both plans on GitHub before releasing.
+  or ambiguous labels. Both plans passed the dry run on GitHub.
+- Run `49739763772` passed all 25 client and server pairs and published
+  Modrinth `aNjbfn59`. CurseForge rejected a string dependency ID.
+  Corrected the type and added regression coverage. Complete the remaining
+  three Modrinth files and retry only CurseForge for all four profiles.
 
 ## Released 1.1.0
 
