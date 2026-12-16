@@ -3,7 +3,7 @@
   "id": "bigger-boats",
   "version": "${version}",
   "name": "Bigger Boats",
-  "description": "Lets up to four players ride in vanilla boats, with optional client-side seat spacing and dynamic boat stretching.",
+  "description": "Set the passenger limit for vanilla boats from one to eight, with four by default. Optional client installation improves seating and stretches occupied boats.",
   "authors": ["Tempest Studios"],
   "contact": {
     "homepage": "https://github.com/tempeststudios/bigger-boats"

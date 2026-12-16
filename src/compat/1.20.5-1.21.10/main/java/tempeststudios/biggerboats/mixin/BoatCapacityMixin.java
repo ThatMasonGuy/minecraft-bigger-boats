@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import tempeststudios.biggerboats.BiggerBoats;
 import tempeststudios.biggerboats.BiggerBoatsGeometry;
 
 @Mixin(AbstractBoat.class)
@@ -19,7 +20,9 @@ public abstract class BoatCapacityMixin {
 
     @Inject(method = "getMaxPassengers", at = @At("HEAD"), cancellable = true)
     private void biggerboats$getMaxPassengers(CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(BiggerBoatsGeometry.MAX_PASSENGERS);
+        if (!((Entity) (Object) this).level().isClientSide()) {
+            cir.setReturnValue(BiggerBoats.maxPassengers());
+        }
     }
 
     @Inject(method = "getPassengerAttachmentPoint", at = @At("HEAD"), cancellable = true)
@@ -30,6 +33,9 @@ public abstract class BoatCapacityMixin {
             CallbackInfoReturnable<Vec3> cir) {
         AbstractBoat boat = (AbstractBoat) (Object) this;
         int passengerCount = boat.getPassengers().size();
+        if (passengerCount <= BiggerBoatsGeometry.VANILLA_PASSENGERS) {
+            return;
+        }
         int passengerIndex = boat.getPassengers().indexOf(passenger);
         float seatOffset = BiggerBoatsGeometry.seatOffset(passengerIndex, passengerCount);
         if (passenger instanceof Animal) {

@@ -109,6 +109,13 @@ dependencies {
 	}
 	add(fabric_dependency_configuration, "net.fabricmc:fabric-loader:${loader_version}")
 	add(fabric_dependency_configuration, "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
+}
+
+test {
+	useJUnitPlatform()
+	workingDir temporaryDir
 }
 
 processResources {

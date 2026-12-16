@@ -15,9 +15,11 @@ Carry more players in the same vanilla Minecraft boat. Fabric server mod with op
 
 ## Description
 
-Bigger Boats lets more players ride in the same boat in Minecraft Java multiplayer. Install it on your Fabric server and use the same vanilla boats you already have. No new boat items, recipes, or custom entities. The current public build seats up to four players instead of the vanilla two.
+Bigger Boats lets more players ride in the same boat in Minecraft Java multiplayer. Install it on your Fabric server and use the same vanilla boats you already have. No new boat items, recipes, or custom entities. Boats seat four by default.
 
-The server handles passenger capacity, so unmodded clients can still join and ride. Players using the optional client mod get better seat spacing and a longer boat model when three or four passengers are aboard. Boats with one or two passengers keep their vanilla look.
+Starting with Bigger Boats 1.1.0, set `maxPassengers` in `config/bigger-boats.properties` to a whole number from 1 to 8. For six seats, use `maxPassengers=6` and restart the server. In single-player, close and reopen the world.
+
+The server handles passenger capacity, so unmodded clients can still join and ride. Players using the optional client mod get better seat spacing and a longer boat model when three or more passengers are aboard. Boats with one or two passengers keep their vanilla look.
 
 ## Features
 
@@ -25,7 +27,7 @@ The server handles passenger capacity, so unmodded clients can still join and ri
 - Server-side gameplay support
 - Optional client-side visual polish
 - Normal one- and two-passenger boats stay visually normal
-- Dynamic client-side stretch for three and four passengers
+- Dynamic client-side stretch for three or more passengers
 - No extra crafting recipes or replacement boat items
 
 ## Install Note

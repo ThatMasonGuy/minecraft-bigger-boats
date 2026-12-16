@@ -2,36 +2,30 @@ package tempeststudios.biggerboats;
 
 public final class BiggerBoatsGeometry {
     public static final int VANILLA_PASSENGERS = 2;
-    public static final int MAX_PASSENGERS = 4;
+    private static final float[] THREE_SEATS = {0.55F, -0.15F, -0.85F};
+    private static final float[] FOUR_SEATS = {0.75F, 0.25F, -0.35F, -0.95F};
 
     private BiggerBoatsGeometry() {
     }
 
     public static float seatOffset(int passengerIndex, int passengerCount) {
-        int clampedCount = clamp(passengerCount, 1, MAX_PASSENGERS);
-        int clampedIndex = clamp(passengerIndex, 0, clampedCount - 1);
-
-        if (clampedCount == 1) {
+        // Both sides know the live passenger list, even when only the server knows the limit.
+        if (passengerCount <= 1) {
             return 0.0F;
         }
-        if (clampedCount == 2) {
-            return clampedIndex == 0 ? 0.2F : -0.6F;
-        }
-        if (clampedCount == 3) {
-            return new float[]{0.55F, -0.15F, -0.85F}[clampedIndex];
-        }
-        return new float[]{0.75F, 0.25F, -0.35F, -0.95F}[clampedIndex];
+        int index = Math.max(0, Math.min(passengerIndex, passengerCount - 1));
+        return switch (passengerCount) {
+            case 2 -> index == 0 ? 0.2F : -0.6F;
+            case 3 -> THREE_SEATS[index];
+            case 4 -> FOUR_SEATS[index];
+            // Keep the four-seat midpoint and allow a player's width for each rider.
+            default -> ((passengerCount - 1) * 0.5F - index) * 0.6F - 0.1F;
+        };
     }
 
     public static float boatLengthScale(int passengerCount) {
-        int clampedCount = clamp(passengerCount, 0, MAX_PASSENGERS);
-        if (clampedCount <= VANILLA_PASSENGERS) {
-            return 1.0F;
-        }
-        return 1.0F + ((clampedCount - VANILLA_PASSENGERS) * 0.25F);
-    }
-
-    private static int clamp(int value, int min, int max) {
-        return Math.max(min, Math.min(max, value));
+        return passengerCount <= VANILLA_PASSENGERS
+                ? 1.0F
+                : 1.0F + (passengerCount - VANILLA_PASSENGERS) * 0.25F;
     }
 }

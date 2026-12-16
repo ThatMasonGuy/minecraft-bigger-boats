@@ -35,8 +35,9 @@ public final class BiggerBoatsServerSmokeTest {
         }
 
         complete = true;
-        if (BiggerBoatsGeometry.MAX_PASSENGERS != 4 || BiggerBoatsGeometry.boatLengthScale(4) <= 1.0F) {
-            throw new IllegalStateException("Bigger Boats smoke geometry is not configured for four passengers.");
+        int limit = BiggerBoats.maxPassengers();
+        if (limit < 1 || limit > BiggerBoatsConfig.MAX_SUPPORTED_PASSENGERS) {
+            throw new IllegalStateException("Invalid server passenger limit " + limit);
         }
 
         String gameVersion = System.getProperty("biggerboats.smokeGameVersion", "unknown");
@@ -53,7 +54,7 @@ public final class BiggerBoatsServerSmokeTest {
                         + System.getProperty("biggerboats.smokeReleaseProfile", "unknown")
                         + " installSet="
                         + System.getProperty("biggerboats.smokeInstallSet", "unknown")
-                        + " maxPassengers=" + BiggerBoatsGeometry.MAX_PASSENGERS
+                        + " maxPassengers=" + limit
                         + " injectedMods="
                         + System.getProperty("fabric.addMods", "unknown")
         );

@@ -1,5 +1,20 @@
 # TODO
 
+## Configurable passenger limit for 1.1.0
+
+- Issue #6 adds `config/bigger-boats.properties` on dedicated and integrated
+  server startup. `maxPassengers` accepts 1 through 8 and defaults to 4.
+  Missing or invalid values fall back to 4 without replacing existing files.
+- All four boat overlays read the server limit. Positions and optional client
+  rendering follow the live rider count, including five through eight seats.
+- Added config and geometry tests and made smoke checks capacity-aware.
+- Local `buildAllVersions` passed on 2026-12-16 for all eight profiles,
+  including 14 JUnit cases per profile and release metadata verification.
+- Next, exercise lower, default and higher limits with player riders on
+  packaged servers, including steering, overflow, spacing and seat reuse.
+- `1.0.2` is already published for 26.3 and 26.4. Keep that release intact.
+  Prepare `1.1.0` locally. NeoForge remains separate under issue #7.
+
 Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
 
 - Listing refresh: updated the canonical Modrinth copy and aligned the README lead. Sync the summary and description from `gradle/modrinth-project-pages.md`; verify both fields against the API after writing. No release or version metadata change.
@@ -99,7 +114,7 @@ a longer client tick window; verify exact candidates and both clean exits.
   - `1.0.1+mc26.1-26.1.2`: `ViIEU5Hi`
   - `1.0.1+mc26.2`: `7jcZxjqL`
   - `1.0.1+mc26.3-snapshot-1`: `gNaGk4dn`
-- Keep active release notes in `gradle/release-notes/1.0.1.md`.
+- Keep active release notes in `gradle/release-notes/1.1.0.md`.
 - Keep the previous `1.0.0` release notes in `gradle/release-notes/1.0.0.md`.
 - Keep public project-page copy in `gradle/modrinth-project-pages.md`.
 - After a successful real publish, tag the exact publish workflow commit.

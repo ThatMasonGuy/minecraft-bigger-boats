@@ -40,7 +40,8 @@ Both profiles passed packaged client and functional server checks.
 
 The server-side mod must:
 
-- allow up to four passengers on vanilla boats
+- load `config/bigger-boats.properties` on each dedicated or integrated server
+  start and enforce `maxPassengers` from 1 to 8, with 4 as the default
 - avoid adding new entities, items, recipes, or blocks
 - keep the first rider as the controlling passenger
 - run without loading client-only classes
@@ -54,8 +55,9 @@ mode.
 The client-side mod may:
 
 - preserve exact vanilla positions for one or two passengers
-- spread three or four passengers along the boat length
-- scale the rendered model length for three or four passengers
+- space three or more passengers along the boat length
+- scale the rendered model using the live passenger count, independently of
+  any local server configuration
 - shrink the rendered model when passengers leave
 
 The client-side mod must not be required for server join compatibility.

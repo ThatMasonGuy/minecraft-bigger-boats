@@ -15,26 +15,28 @@ final class BiggerBoatsServerFunctionalTest {
     }
 
     static void verify(MinecraftServer server) {
+        int limit = BiggerBoats.maxPassengers();
         Level world = server.overworld();
         Entity boat = createEntity(world, "OAK_BOAT");
         List<Entity> riders = new ArrayList<>();
         try {
             boat.setPos(0.5D, 256.0D, 0.5D);
             boat.setYRot(0.0F);
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i <= limit; i++) {
                 Entity rider = createEntity(world, "CHICKEN");
                 riders.add(rider);
                 rider.setPos(0.5D, 256.0D, 0.5D);
             }
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < limit; i++) {
                 // startRiding(Entity) uses the normal, non-forced capacity check.
                 require(riders.get(i).startRiding(boat), "Rider " + (i + 1) + " could not board");
                 require(boat.getPassengers().size() == i + 1, "Passenger count did not increase");
                 require(riders.get(i).getVehicle() == boat, "Rider vehicle link was not updated");
             }
-            require(boat.getPassengers().equals(riders.subList(0, 4)), "Passenger order changed");
-            require(!riders.get(4).startRiding(boat), "Fifth rider was accepted");
-            require(boat.getPassengers().size() == 4, "Capacity changed after fifth rider attempt");
+            require(boat.getPassengers().equals(riders.subList(0, limit)), "Passenger order changed");
+            Entity extra = riders.get(limit);
+            require(!extra.startRiding(boat), "Overflow rider was accepted");
+            require(boat.getPassengers().size() == limit, "Capacity changed after overflow attempt");
 
             // Invoke the REAL boat position logic, not BiggerBoatsGeometry directly.
             double previousZ = Double.POSITIVE_INFINITY;
@@ -45,13 +47,15 @@ final class BiggerBoatsServerFunctionalTest {
                 previousZ = rider.getZ();
             }
 
-            riders.get(3).stopRiding();
-            require(boat.getPassengers().size() == 3, "Dismount did not release a seat");
-            require(riders.get(3).getVehicle() == null, "Dismounted vehicle link remains");
-            require(riders.get(4).startRiding(boat), "Released seat could not be reused");
-            require(boat.getPassengers().size() == 4 && boat.getPassengers().get(3) == riders.get(4),
+            Entity departing = riders.get(limit - 1);
+            departing.stopRiding();
+            require(boat.getPassengers().size() == limit - 1, "Dismount did not release a seat");
+            require(departing.getVehicle() == null, "Dismounted vehicle link remains");
+            require(extra.startRiding(boat), "Released seat could not be reused");
+            require(boat.getPassengers().size() == limit && boat.getPassengers().get(limit - 1) == extra,
                     "Replacement passenger was not placed in the free seat");
-            System.out.println("BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=4 fifthRejected=true seatsSeparated=true remount=true");
+            System.out.println("BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=" + limit
+                    + " overflowRejected=true seatsSeparated=true remount=true");
         } finally {
             // Entities are deliberately never registered in the world's persistent entity store.
             for (Entity rider : riders) {

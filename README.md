@@ -1,13 +1,13 @@
 # Bigger Boats
 
-Fit up to four players in one vanilla Minecraft boat instead of two. Bigger
-Boats is a Fabric mod for multiplayer servers running Minecraft Java `1.20`
-and newer; choose the download for your exact version.
+Set how many riders fit in a vanilla Minecraft boat. Bigger Boats is a Fabric
+mod for Minecraft Java `1.20` and newer. Boats seat four by default. Starting
+with Bigger Boats `1.1.0`, you can choose a limit from one to eight.
 
 The mod is primarily server-side. Install it on a Fabric server and unmodded
 clients can still join and ride. Installing the same jar on the client improves
 the visual experience by spacing the extra passengers and stretching the boat
-model when a third or fourth passenger is aboard.
+model when three or more passengers are aboard.
 
 ## Downloads
 
@@ -20,7 +20,7 @@ Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26
 ### Server Only
 
 - Required for gameplay on multiplayer servers.
-- Raises the boat passenger limit from two to four.
+- The server sets the passenger limit for everyone.
 - Does not add recipes, items, blocks, or custom boat entities.
 - Vanilla clients can connect, but extra riders may overlap visually because the
   vanilla client still renders two-seat boat geometry.
@@ -28,15 +28,33 @@ Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26
 ### Optional Client
 
 - Keeps one- and two-passenger boats visually vanilla.
-- Adds cleaner seat spacing for three and four passengers.
-- Stretches the rendered boat length for three and four passengers.
+- Spaces three or more riders along the boat and stretches the model to fit.
 - Shrinks the rendered boat back to normal when passengers leave.
+
+## Configure the passenger limit
+
+Start the server once to create `config/bigger-boats.properties`. To seat six
+riders, change the line in that file to
+
+```properties
+maxPassengers=6
+```
+
+Use a whole number from **1 to 8**. The driver and any mobs aboard count
+toward the limit. Restart the server to apply changes. In single-player, open
+a world once to generate the file in your instance's `config` directory, then
+close and reopen the world after edits. The setting applies to every world
+hosted by that instance.
+
+If the file is missing, Bigger Boats creates it with `maxPassengers=4`. If the
+file cannot be read or the setting is missing or invalid, it logs a warning
+and uses four without overwriting your file. Players joining a server need no
+local configuration. The optional client mod follows the actual rider count.
 
 ## Behavior
 
 - Normal boats remain normal with one or two riders.
-- A third rider can enter an existing boat when the server has the mod.
-- A fourth rider can enter the same boat.
+- At the limit, another rider can board once someone gets out.
 - The first passenger remains the controlling passenger, matching vanilla boat
   behavior.
 - The implementation changes vanilla boat behavior in place; it does not create

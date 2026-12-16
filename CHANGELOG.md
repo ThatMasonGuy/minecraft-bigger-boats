@@ -1,6 +1,13 @@
 # Changelog
 ## Unreleased
 
+- Add server-configurable boat capacity for 1.1.0 (#6). Load
+  `config/bigger-boats.properties` on server start, validate `maxPassengers`
+  from 1 to 8 and fall back to 4 without overwriting invalid files.
+- Use the live rider count for seat offsets and optional rendering above
+  four riders. Let vanilla position one and two riders. Cover parsing,
+  fallback and geometry with tests and remove fixed limits from smoke checks.
+
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
 - Clarify Bigger Boats’s public feature summary and installation details in the canonical Modrinth copy and README.
