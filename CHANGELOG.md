@@ -1,6 +1,14 @@
 # Changelog
 ## Unreleased
 
+- Recover missing CurseForge files using the original validated artifacts
+  from a main release run. Require matching public Modrinth hashes and
+  reject changes to build inputs, failed validation jobs and unlisted files.
+
+- Serialize CurseForge's Fabric API project ID as an integer. Check the
+  type in the generated plan and the multipart request after the upload
+  API rejected the string in its example.
+
 - The live catalog showed that both base games and patches have duplicate
   names. Exclude the cross-version categories 1 and 615, then resolve each
   mod version and reject any remaining ambiguity.
