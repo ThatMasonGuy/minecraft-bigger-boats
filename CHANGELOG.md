@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Documented how to add the second loader to a guarded publishing
+  workflow, including profile filters, test scope and dependency checks.
+  Verified the live CurseForge catalog for both NeoForge ranges and
+  compared the combined plans to the successful 1.1.1 Fabric records.
+
 - Wired the two NeoForge profiles into the guarded Modrinth and CurseForge
   workflow for #7. Verify both kinds of TOML, per-game reports and exact jar
   hashes. Resolve the selected loaders and keep Fabric API on Fabric only.

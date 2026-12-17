@@ -1,10 +1,10 @@
 # Bigger Boats
 
-Set how many riders fit in a vanilla Minecraft boat. Bigger Boats is a Fabric
-mod for Minecraft Java `1.20` and newer. Boats seat four by default. Starting
+Set how many riders fit in a vanilla Minecraft boat. Bigger Boats targets
+Minecraft Java on Fabric and NeoForge. Boats seat four by default. Starting
 with Bigger Boats `1.1.0`, you can choose a limit from one to eight.
 
-The mod is primarily server-side. Install it on a Fabric server and unmodded
+The mod is primarily server-side. Install it on the server and unmodded
 clients can still join and ride. Installing the same jar on the client improves
 the visual experience by spacing the extra passengers and stretching the boat
 model when three or more passengers are aboard.
@@ -13,8 +13,11 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-Install the Bigger Boats jar for your Minecraft version with a matching
-[Fabric API](https://modrinth.com/mod/fabric-api) build.
+The public 1.1.1 release is for Fabric. The NeoForge builds are being
+validated for publication. Install only the jar for your loader and game.
+
+- **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.
+- **NeoForge** needs the matching NeoForge loader. No Fabric API is needed.
 
 ## Install Modes
 
@@ -72,9 +75,11 @@ Choose the Fabric jar that includes your Minecraft version.
   `26.2`, `26.3` and `26.4`. Snapshot users can still download the
   1.1.0 build for 26.3 Snapshot 1 from Modrinth.
 
-Minecraft's boat classes moved across these ranges, so Bigger Boats uses small
-compatibility overlays for the different package layouts. See
-`COMPATIBILITY.md` for details.
+NeoForge has two ranges, `1.20.2-1.21.1` and `1.21.2-26.4`. Several games
+use beta loader builds. On NeoForge 26.4.0.34-beta, vanilla clients may
+need to reconnect during login. We reproduced the issue on a server
+with an empty mods folder. See the [compatibility table](COMPATIBILITY.md)
+and [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
 
 ## Publishing
 
@@ -83,13 +88,9 @@ GitHub Actions workflow, both storefronts and partial upload recovery.
 
 ## Build
 
-Two local NeoForge candidates cover `1.20.2-1.21.1` and `1.21.2-26.4`.
-See the [porting and test guide](gradle/neoforge-porting.md) for build
-commands, beta runtimes and verification. They use the same passenger
-configuration and need no Fabric API. The 26.4 beta showed intermittent
-[vanilla login failures](gradle/smoke-tests.md#vanilla-multiplayer)
-even on a server with an empty mods folder. The commands below build
-the released Fabric profiles.
+The push and PR workflow builds six jars. Follow the
+[NeoForge build and test guide](gradle/neoforge-porting.md#produce-release-jars)
+to reproduce both NeoForge builds. The following commands build Fabric.
 
 ```powershell
 .\gradlew.bat build --no-daemon --console=plain
@@ -102,7 +103,7 @@ Focused profile build:
 .\gradlew.bat build "-Pminecraft_version_profile=1.21.11" --no-daemon --console=plain
 ```
 
-Full validation, including client and dedicated-server smoke launches:
+Run the full Fabric client and dedicated-server validation with
 
 ```powershell
 .\gradlew.bat ciValidation --no-daemon --console=plain

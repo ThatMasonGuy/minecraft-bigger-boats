@@ -10,9 +10,9 @@
   with the release filenames and embedded version. The combined offline
   rehearsal produced 12 plans with unchanged Fabric payloads.
 - The guarded workflow now selects both loaders, with loader-specific
-  dependencies and recovery. Next, verify the branch build, live catalog
-  resolution and both NeoForge profiles on the hosted dry run. Do not
-  treat the 1.1.1 rehearsal as a public release.
+  dependencies and recovery. The [hosted NeoForge rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+  on `ec7c24b` resolved the live catalog for all 23 games. The 1.1.1
+  rehearsal is separate from the published Fabric release.
 - Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs

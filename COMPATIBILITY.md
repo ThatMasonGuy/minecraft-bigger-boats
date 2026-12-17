@@ -1,6 +1,7 @@
 # Compatibility
 
-The four Fabric jars cover 25 stable Minecraft versions. Each packaged jar
+Four Fabric jars cover 25 stable Minecraft versions and two NeoForge jars
+cover 23 of those versions. Each packaged jar
 must pass both client and dedicated-server checks on every listed version.
 
 ## Supported Release Profiles
@@ -31,11 +32,12 @@ must pass both client and dedicated-server checks on every listed version.
   jar passed all six client and dedicated-server pairs in
   [run 49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259).
 
-## NeoForge candidates
+## NeoForge release profiles
 
 The [NeoForge profiles](modules/neoforge/profiles.json) have their own
-anchors and pins. Both jars are local candidates outside the public
-Fabric release workflow. Minecraft 1.20 and 1.20.1 remain Fabric-only.
+anchors and pins. The [guarded workflow](gradle/modrinth-publishing.md#choose-files-for-either-loader)
+uses the `neoforge-` prefix for these jars. Public 1.1.1 files are still
+Fabric-only. Minecraft 1.20 and 1.20.1 have no NeoForge profile.
 
 | Jar range | Anchor | Exact Minecraft versions |
 | --- | --- | --- |

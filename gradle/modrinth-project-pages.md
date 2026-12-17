@@ -3,6 +3,12 @@
 Maintain the summary and description here before syncing the live listing. Use
 only the contents of those sections, not the live update record.
 
+The copy below describes the published Fabric files. Before the first
+NeoForge release, update the summary, opening paragraph and install note
+together. Identify the two loader downloads, keep Fabric API specific to
+Fabric and include any remaining vanilla login caveat. The [file workflow](modrinth-publishing.md)
+does not sync the project page.
+
 ## Bigger Boats
 
 - Modrinth project name: `Bigger Boats`

@@ -1,10 +1,10 @@
 # Adding NeoForge alongside Fabric
 
 Use this guide with [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7).
-Start with the [candidate matrix](#the-candidate-build) for the current
-ranges and the [installed test procedure](#test-installed-neoforge-clients-and-servers)
-for reproduction. The original 1.21.1 experiment is retained below.
-The released Fabric profiles remain independent.
+Start with the [build matrix](#build-matrix) for the current ranges,
+the [release checks](#verify-the-exact-release-file) to verify a jar and
+the [release workflow](modrinth-publishing.md) to rehearse both stores.
+The original 1.21.1 experiment is retained below.
 
 ## Start with a behavior that can fail
 
@@ -50,7 +50,7 @@ The first command covers the released profiles. The second checks the
 packaged Fabric jar on the same game version as the prototype. See the
 [smoke guide](smoke-tests.md) for what each marker proves.
 
-## The candidate build
+## Build matrix
 
 | Minecraft | Anchor | Mod bytecode | Runtime JDK | Boat API |
 | --- | --- | --- | --- | --- |
@@ -106,10 +106,12 @@ in `build/smoke-logs/neoforge-<range>/`. A failed launch leaves the
 individual logs and a private report under `build/neo-matrix/smoke-*/`.
 The release artifact must exclude worlds, libraries and the test mod.
 
+### Choose runtime pins
+
 The [NeoForge catalog](https://maven.neoforged.net/releases/net/neoforged/neoforge/)
 starts this loader family at Minecraft 1.20.2. Select the latest stable
-build for each exact game. If only beta builds exist, record the pin
-as a candidate, even when it uses the same bytes as a stable runtime.
+build for each exact game. When only beta builds exist, record the
+exact pin, verify it on both sides and document its limitations.
 See [NeoForge versioning](https://docs.neoforged.net/docs/gettingstarted/versioning/).
 
 The Java 21 toolchain resolves 1.21.1's Java 21 dependencies while
@@ -448,8 +450,26 @@ of occupied boats in a world remains separate.
 | What actually ran? | Record the game, loader, JDK, jar digest, mod list, positive and negative assertions, and what the test could not observe. |
 | Can one jar cover more versions? | Copy that jar unchanged into each exact runtime. Check metadata, method targets, client startup, dedicated startup and gameplay before claiming compatibility. |
 
-Keep test-only classes out of the public jar. Retain the existing
-loader's regression checks. Treat publishing as a later step with distinct
-loader metadata, validated artifacts and dependencies for each store.
-See the [compatibility playbook](compatibility-release-playbook.md) for
-the release workflow.
+### Add the second loader to an existing publisher
+
+1. Keep the original loader's selectors stable. Give the new loader a
+   distinct prefix in job names, validation artifacts, receipts and
+   recovery filters. Here `neoforge-1.21.2-26.4` identifies the workflow
+   selection and `1.21.2-26.4` identifies the standalone build.
+2. Pass the existing release version into the second build. Keep
+   [test probes](../modules/neoforge/src/installedTest) outside the jar.
+   Produce the store plan only after testing the same file on every pin.
+3. In [the publisher](../scripts/publish.py), compare the downloaded
+   file, its embedded metadata, the logs, the exact profile and the plan
+   before making any upload request. Check all selected files before
+   starting the first upload. Never rebuild in the job that holds tokens.
+4. Check [Modrinth version metadata](https://docs.modrinth.com/api/operations/createversion/)
+   and the [CurseForge upload API](https://support.curseforge.com/support/solutions/articles/9000197321-curseforge-upload-api).
+   Send `neoforge` on Modrinth and resolve `NeoForge` in CurseForge's
+   current catalog. Audit dependencies from the actual mod. Here the
+   NeoForge file has no required external mod.
+5. Exercise a mixed selection, a loader-only dry run and a missing-store
+   recovery. Check the two plans' SHA-512 values against the archived
+   file. Inspect the changelog as well as tags for old installation advice.
+   See the [selector table](modrinth-publishing.md#choose-files-for-either-loader)
+   and [recovery steps](modrinth-publishing.md#recovery).

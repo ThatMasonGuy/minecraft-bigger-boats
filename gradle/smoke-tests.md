@@ -65,8 +65,11 @@ the next loader update using the [26.4 diagnostic](neoforge-porting.md#diagnose-
 
 ## Live Gates
 
-`ciValidation` and `publishValidation` run both client and dedicated-server
-launch smoke tasks for every supported profile/game-version pair.
+The root `ciValidation` and `publishValidation` tasks run Fabric client
+and dedicated-server checks. The joint workflow also runs
+[NeoForge release checks](#neoforge-release-checks) when selected.
+An unfiltered run covers 25 Fabric and 23 NeoForge game versions on
+each side, for 96 launches.
 
 Client pass marker:
 

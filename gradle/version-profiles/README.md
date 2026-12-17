@@ -1,12 +1,15 @@
 # Minecraft Version Profiles
 
-Four release profiles cover 25 stable Minecraft versions. The exact
+Four Fabric release profiles cover 25 stable Minecraft versions. The exact
 runtime profiles keep each game's Fabric Loader, API and Java settings.
 
 Use [NeoForge profiles](../../modules/neoforge/profiles.json) and
-[`-Pneo_profile`](../neoforge-porting.md#the-candidate-build) for the
-two NeoForge candidates. The properties in this directory are for
-Fabric. Each loader has its own bytecode targets and compatibility ranges.
+[`-Pneo_profile`](../neoforge-porting.md#produce-release-jars) for the
+two NeoForge builds. The properties in this directory are for Fabric.
+Keep experimental NeoForge ranges out of the workflow by leaving
+`release` unset or false. The [store selector](../modrinth-publishing.md#choose-files-for-either-loader)
+adds `neoforge-` to the range. Gradle and the installed launcher take
+the range alone.
 
 ## Goal
 
