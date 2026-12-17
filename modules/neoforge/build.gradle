@@ -1,3 +1,5 @@
+import org.gradle.api.attributes.java.TargetJvmVersion
+
 plugins {
     id 'java'
     id 'net.neoforged.moddev' version '2.0.150'
@@ -8,13 +10,29 @@ def repo = file('../..')
 def shared = new Properties()
 new File(repo, 'gradle.properties').withInputStream { shared.load(it) }
 group = shared.maven_group
-version = "${shared.mod_version}-prototype"
-base.archivesName = "${shared.archives_base_name}-neoforge-mc${minecraft_version}"
+def profiles = new groovy.json.JsonSlurper().parse(file('profiles.json'))
+def profile = profiles[neo_profile]
+if (!profile || !profile.runtimes[profile.anchor]) {
+    throw new GradleException("Unknown or incomplete NeoForge profile ${neo_profile}. Choose from ${profiles.keySet()}")
+}
+def anchor = profile.anchor
+def compat = profile.compat
+def legacyGames = ['1.20.2', '1.20.3', '1.20.4']
+def oldToml = profile.runtimes.keySet().intersect(legacyGames)
+def newToml = profile.runtimes.keySet() - oldToml
+version = "${shared.mod_version}-candidate"
+base.archivesName = "${shared.archives_base_name}-neoforge-mc${neo_profile}"
+layout.buildDirectory = layout.projectDirectory.dir("build/${neo_profile}")
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Compile against the anchor JDK. Keep production bytecode usable on the oldest runtime.
+def anchorJava = anchor.startsWith('26.') ? 25 : 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(anchorJava)
+configurations.compileClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
+configurations.runtimeClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
+compileJava.options.release = profile.java
 
 neoForge {
-    version = project.neoforge_version
+    version = profile.runtimes[anchor]
 }
 
 repositories {
@@ -25,8 +43,8 @@ sourceSets {
     main {
         java {
             srcDir "${repo}/src/common/java"
-            srcDir "${repo}/src/compat/${compat_group}/main/java"
-            srcDir "${repo}/src/compat/${compat_group}/client/java"
+            srcDir "${repo}/src/compat/${compat}/main/java"
+            srcDir "${repo}/src/compat/${compat}/client/java"
             exclude '**/BoatSmokeEntities.java'
         }
     }
@@ -47,6 +65,7 @@ tasks.register('rideTestJar', Jar) {
     from sourceSets.rideTest.output
     destinationDirectory = layout.buildDirectory.dir('probes')
     archiveFileName = 'bigger-boats-ride-test.jar'
+    onlyIf { anchor == '1.21.1' }
 }
 
 dependencies {
@@ -61,16 +80,36 @@ test {
     workingDir temporaryDir
 }
 
+// Maven unions keep intervening snapshots and untested patches out of the game predicate.
+def tokensFor = { games, legacy ->
+    [version: project.version,
+     loader_range: legacy ? '[1,3)' : '[3,)',
+     required: legacy ? 'mandatory=true\ntype="required"' : 'type="required"',
+     minecraft_range: games.collect { "[${it}]" }.join(','),
+     neoforge_range: games.collect { game ->
+         def pin = profile.runtimes[game]
+         def parts = pin.tokenize('.').dropRight(1)
+         parts[-1] = (parts.last().toInteger() + 1).toString()
+         "[${pin},${parts.join('.')})"
+     }.join(',')]
+}
+def modern = tokensFor(newToml, false)
+def legacy = tokensFor(oldToml, true)
 processResources {
-    def tokens = [version: project.version, minecraft_version: minecraft_version,
-                  neoforge_version: neoforge_version, mixin_compatibility_level: 'JAVA_21']
-    inputs.properties(tokens)
+    inputs.file('profiles.json')
+    inputs.property('modVersion', project.version)
     from("${repo}/src/main/resources") {
         include 'bigger-boats*.mixins.json', 'assets/bigger-boats/icon.jpg'
     }
-    filesMatching(['META-INF/neoforge.mods.toml', '*.mixins.json']) {
-        expand(tokens)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(modern) }
+    if (oldToml) {
+        from('src/main/resources/META-INF/neoforge.mods.toml') {
+            into 'META-INF'
+            rename { 'mods.toml' }
+            expand(legacy)
+        }
     }
+    filesMatching('*.mixins.json') { expand(mixin_compatibility_level: "JAVA_${profile.java}") }
 }
 
 jar {
@@ -79,23 +118,24 @@ jar {
     }
 }
 
-def prototype = tasks.named('jar', Jar).flatMap { it.archiveFile }
-def verifyPrototypeJar = tasks.register('verifyPrototypeJar') {
+def packaged = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def verifyNeoJar = tasks.register('verifyNeoJar') {
     group = 'verification'
     description = 'Check the standalone NeoForge jar before multiplayer testing.'
-    inputs.file(prototype)
+    inputs.file(packaged)
     doLast {
-        def artifact = prototype.get().asFile
+        def artifact = packaged.get().asFile
         new java.util.zip.ZipFile(artifact).withCloseable { zip ->
             def entries = zip.entries()*.name
             def packagePath = 'tempeststudios/biggerboats/'
             def metadata = ['META-INF/neoforge.mods.toml', 'bigger-boats.mixins.json',
                             'bigger-boats.client.mixins.json']
+            if (oldToml) metadata.add('META-INF/mods.toml')
             def classes = ['BiggerBoatsNeoForge', 'BiggerBoats', 'BiggerBoatsConfig', 'BiggerBoatsGeometry',
                            'mixin/BoatCapacityMixin', 'mixin/BiggerBoatsRendererMixin']
             def required = metadata + ['assets/bigger-boats/icon.jpg', 'LICENSE', 'LICENSE-GPL-3.0'] +
                     classes.collect { packagePath + it + '.class' }
-            def forbidden = entries.findAll { it == 'fabric.mod.json' || (it.endsWith('.class') && !(it in required)) }
+            def forbidden = entries.findAll { !it.endsWith('/') && it != 'META-INF/MANIFEST.MF' && !(it in required) }
             if (!entries.containsAll(required) || forbidden) {
                 throw new GradleException("Invalid NeoForge jar. Missing ${required - entries}, unexpected ${forbidden}")
             }
@@ -104,18 +144,28 @@ def verifyPrototypeJar = tasks.register('verifyPrototypeJar') {
                 if (content.contains('${')) {
                     throw new GradleException("Unexpanded placeholder in ${path}")
                 }
+                if (path.endsWith('.toml')) {
+                    def fields = path == 'META-INF/mods.toml' ? legacy : modern
+                    if (![fields.minecraft_range, fields.neoforge_range, fields.loader_range,
+                          'modId="biggerboats"', "version=\"${project.version}\"",
+                          'bigger-boats.mixins.json', 'bigger-boats.client.mixins.json'].every { content.contains(it) }) {
+                        throw new GradleException("Incorrect loader or game metadata in ${path}")
+                    }
+                } else if (!content.contains("JAVA_${profile.java}")) {
+                    throw new GradleException("Incorrect Mixin level in ${path}")
+                }
             }
         }
         logger.lifecycle("Verified NeoForge jar ${artifact.name}")
     }
 }
-tasks.named('check') { dependsOn verifyPrototypeJar }
+tasks.named('check') { dependsOn verifyNeoJar }
 
 def smokeDir = layout.buildDirectory.dir('smoke-client')
 def smokeMarker = smokeDir.map { it.file('client-passed.txt') }
 def stageClientJar = tasks.register('stageClientJar', Sync) {
-    dependsOn verifyPrototypeJar
-    from prototype
+    dependsOn verifyNeoJar
+    from packaged
     into smokeDir.map { it.dir('mods') }
 }
 
@@ -131,7 +181,7 @@ neoForge {
             client()
             sourceSet = sourceSets.clientSmoke
             gameDirectory = smokeDir
-            systemProperty 'biggerboats.smokeJar', prototype.get().asFile.absolutePath
+            systemProperty 'biggerboats.smokeJar', packaged.get().asFile.absolutePath
             programArguments.addAll '--width', '640', '--height', '360'
         }
     }

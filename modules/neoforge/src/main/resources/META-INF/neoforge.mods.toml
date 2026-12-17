@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[4,5)"
+loaderVersion="${loader_range}"
 license="LGPL-3.0-or-later"
 
 [[mods]]
@@ -19,14 +19,14 @@ config="bigger-boats.client.mixins.json"
 
 [[dependencies.biggerboats]]
 modId="neoforge"
-type="required"
-versionRange="[${neoforge_version}]"
+${required}
+versionRange="${neoforge_range}"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.biggerboats]]
 modId="minecraft"
-type="required"
-versionRange="[${minecraft_version}]"
+${required}
+versionRange="${minecraft_range}"
 ordering="NONE"
 side="BOTH"

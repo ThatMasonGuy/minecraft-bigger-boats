@@ -49,6 +49,34 @@ The first command covers the released profiles. The second checks the
 packaged Fabric jar on the same game version as the prototype. See the
 [smoke guide](smoke-tests.md) for what each marker proves.
 
+## The candidate build
+
+The [profile list](../modules/neoforge/profiles.json) records the compile
+anchor, class file target, source group and exact NeoForge runtime pins.
+Use `-Pneo_profile` to select one profile. Quote the whole argument in
+PowerShell. The default remains the 1.21.1 anchor. Each profile writes to
+`modules/neoforge/build/<profile>/`. The `-candidate` suffix keeps these
+unpublished files distinct from release downloads.
+
+The [NeoForge catalog](https://maven.neoforged.net/releases/net/neoforged/neoforge/)
+starts this loader family at Minecraft 1.20.2. Select the latest stable
+build for each exact game. If only beta builds exist, record the pin
+as a candidate, even when it uses the same bytes as a stable runtime.
+See [NeoForge versioning](https://docs.neoforged.net/docs/gettingstarted/versioning/).
+
+The Java 21 toolchain resolves 1.21.1's Java 21 dependencies while
+`compileJava.options.release = 17` keeps the mod usable on Java 17.
+Tell Gradle to resolve the compile and runtime classpaths for the anchor
+JDK to avoid rejecting NeoForge's Java 21 components. Keep the mixin
+level in sync with the bytecode target.
+
+Through 1.20.4 the loader reads [mods.toml](https://docs.neoforged.net/docs/1.20.4/gettingstarted/modfiles/).
+Newer loaders use `neoforge.mods.toml`. Generate both from a single
+template for a jar spanning the change. Each file lists only its own
+games as a Maven union of exact versions. For each game, the tested
+NeoForge build sets the lower bound and the next version line is excluded.
+Only the pins have been exercised. Keep snapshots out of the game list.
+
 ## Add a second build without changing the release matrix
 
 The [NeoForge build](../modules/neoforge/build.gradle) uses the repository
@@ -56,8 +84,7 @@ wrapper with its own settings. Gradle's `-p` selects the project before
 plugin resolution. This keeps ModDevGradle away from Loom and lets
 Fabric-only CI run without downloading NeoForge. The separate build reads
 the existing group, artifact base name and version from the root properties.
-Its `-prototype` suffix and separate output directory keep the jar out of
-the public release process.
+The original prototype used a single exact game and loader pin.
 
 | Input | Choice for the first prototype |
 | --- | --- |
@@ -83,7 +110,7 @@ From the repository root, run
 ```
 
 The build runs the shared JUnit tests and checks the actual contents of
-`modules/neoforge/build/libs/`. The prototype contains exactly the shared
+`modules/neoforge/build/<profile>/libs/`. The jar contains exactly the shared
 classes, one NeoForge entry point and two mixins. A Fabric entry point,
 test class, missing resource or unresolved metadata token fails the check.
 Standalone JUnit does not inherit the game runtime's SLF4J provider. Keep
@@ -138,9 +165,9 @@ own processes on exit.
 
 ### What the test measures
 
-- The server loads the packaged prototype from `build/libs` in the
+- The server loads the packaged candidate from `build/<profile>/libs` in the
   NeoForge module. A separate [test mod](../modules/neoforge/src/rideTest)
-  from `build/probes` needs an explicit JVM flag and a loopback server.
+  from `build/<profile>/probes` needs an explicit JVM flag and a loopback server.
   It waits for seven named connections and places a vanilla boat on water.
 - The test supplies the right-click requests to the normal server packet
   handler. It checks reach and leaves the vanilla capacity check in place.
@@ -210,7 +237,7 @@ Run from the repository root in a graphics session.
 The [ModDevGradle](https://github.com/neoforged/ModDevGradle) run uses
 `clientSmoke` as its development source set. Only the [test probe](../modules/neoforge/src/clientSmoke)
 loads from loose classes. `stageClientJar` copies the verified prototype
-into `modules/neoforge/build/smoke-client/mods/`. Keep that directory
+into `modules/neoforge/build/<profile>/smoke-client/mods/`. Keep that directory
 disposable. The task replaces its contents and writes test options.
 
 After 120 ticks at the title screen the probe asks NeoForge which file
@@ -219,7 +246,7 @@ build output. It looks for the injected stretch handler in `BoatRenderer`
 and exercises the length and seat calculations through eight passengers.
 On success it writes `client-passed.txt` and quits. The task clears stale
 markers, times out after three minutes and requires a fresh
-`BIGGERBOATS_NEOFORGE_CLIENT_PASS`. Check `build/smoke-client/logs/latest.log`
+`BIGGERBOATS_NEOFORGE_CLIENT_PASS`. Check `build/<profile>/smoke-client/logs/latest.log`
 in the module if startup fails.
 
 On 2026-12-17 this passed with the same jar as the multiplayer test.

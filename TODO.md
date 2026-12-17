@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- Issue #7 now has [NeoForge candidate profiles](modules/neoforge/profiles.json).
+  Build one jar per anchor. Keep the existing Fabric upload plan separate.
+  The Java 17 candidate passed the packaged 1.21.1 client and seven-client
+  ride test. Next, validate it on installed releases and probe how far the
+  render-state jar can stretch.
+
+## Original 1.21.1 prototype
+
 - Issue #7 starts with a local NeoForge 1.21.1 prototype. The standalone
   build uses the shared server configuration, geometry and 1.20–1.21.1
   mixins. The installed NeoForge 21.1.268 server generated the four-seat
@@ -12,11 +20,6 @@
   and geometry through eight riders. Scope remains 1.21.1 only.
   The launcher accepts both observed asset index revisions while
   checking the client and library hashes.
-- The next phase of #7 is to test the closest compatible NeoForge
-  runtimes before choosing release ranges. The prototype uses exact
-  dependency metadata. Keep the public matrix Fabric-only until the
-  additional runtime and publishing checks are in place.
-  Follow the [porting guide](gradle/neoforge-porting.md).
 - All four Fabric builds and the 1.21.1 packaged client and six-rider
   server checks passed locally on 2026-12-17 after the extraction.
 

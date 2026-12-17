@@ -17,6 +17,7 @@ MODULE = Path(__file__).resolve().parent
 WORK = MODULE.parents[1] / "build/neo1211"
 MC = "1.21.1"
 NEOFORGE = "21.1.268"
+PROFILE = "1.20.2-1.21.1"
 LAUNCH_SHA256 = "8942e7efa0785fd42a821d673eec46ce824fa608de9aad70c2ecac88621c1dab"
 HOST = "127.0.0.1"
 WINDOWS = sys.platform == "win32"
@@ -72,10 +73,11 @@ def stage_server(server, install, port):
     shutil.copyfile(install / "eula.txt", server / "eula.txt")
     mods = server / "mods"
     mods.mkdir()
-    jars = list((MODULE / "build/libs").glob(f"bigger-boats-neoforge-mc{MC}-*-prototype.jar"))
+    output = MODULE / "build" / PROFILE
+    jars = list((output / "libs").glob(f"bigger-boats-neoforge-mc{PROFILE}-*-candidate.jar"))
     if len(jars) != 1:
-        raise RuntimeError("Expected one prototype jar. Run clean build rideTestJar first.")
-    for jar in [jars[0], MODULE / "build/probes/bigger-boats-ride-test.jar"]:
+        raise RuntimeError("Expected one candidate jar. Run clean build rideTestJar first.")
+    for jar in [jars[0], output / "probes/bigger-boats-ride-test.jar"]:
         staged = shutil.copy(jar, mods)
         print(f"{jar.name} sha256={hashlib.sha256(Path(staged).read_bytes()).hexdigest()}", flush=True)
     (server / "config").mkdir()

@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added separate NeoForge anchor and runtime profiles for #7. Generate
+  both loader metadata formats where needed, compile the 1.21.1 anchor
+  to Java 17 bytecode and isolate each profile's outputs. The first
+  candidate passed the seven-client ride test again.
+
 - Made the seven-client launcher tolerate Mojang asset index revisions
   while pinning the executable inputs. Verified both cached manifests and
   rejection of altered launch data (#7).
