@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Verified both NeoForge profiles on GitHub Actions for #7. Dry run
+  [50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+  passed 46 launches. Checked the downloaded jars and both stores'
+  plans against the live CurseForge IDs and local hashes. No uploads.
+
 - Documented how to add the second loader to a guarded publishing
   workflow, including profile filters, test scope and dependency checks.
   Verified the live CurseForge catalog for both NeoForge ranges and

@@ -12,6 +12,24 @@ Each report binds the jar and test mod hashes to a client and a server
 result for each exact Minecraft and NeoForge pair. The separate
 [vanilla multiplayer test](#vanilla-multiplayer) remains a diagnostic.
 
+### Release build evidence
+
+On 2026-12-18 in Brisbane, [Actions dry run 50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+verified both release builds at `ec7c24b` on Ubuntu 24.04. Downloaded
+both artifacts and checked the 46 console logs against the reports.
+The files matched the local Windows builds and the [push build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186383752)
+byte for byte.
+
+| Workflow selector | Clients | Servers | Release jar SHA-256 |
+| --- | --- | --- | --- |
+| `neoforge-1.20.2-1.21.1` | 7/7 | 7/7 | `e5e4abd049f2f7fe4178c2897eb21936ede6993720673672e957c8ccafe40feb` |
+| `neoforge-1.21.2-26.4` | 16/16 | 16/16 | `d8cec0e8f804c5f5fc85c11e337458211e32ac53d7ffbc0792641f638f2f99c7` |
+
+The workers checked geometry through eight riders and six-player
+boarding, overflow rejection, spacing, driver control and remounting.
+This run did not repeat the seven-client test or publish any files.
+See [store plan verification](modrinth-publishing.md#neoforge-dry-run).
+
 ## NeoForge candidates
 
 On 2026-12-17 both local candidates passed the [installed checks](neoforge-porting.md#test-installed-neoforge-clients-and-servers)

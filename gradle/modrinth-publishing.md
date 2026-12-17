@@ -126,6 +126,26 @@ even though the upload documentation shows one.
   `publishModrinth` Gradle tasks handle Fabric on Modrinth only.
   Use the workflow for NeoForge and joint releases.
 
+## NeoForge dry run
+
+[Run 50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+on `ec7c24bba316dbda1ef0abe9244b85b651ac68b3` passed with both NeoForge
+selectors, `destination=both`, `dry_run=true`, `version_type=release`
+and `requested_status=listed`. It kept `mod_version=1.1.1` for testing.
+The [installed checks](smoke-tests.md#release-build-evidence) include
+26.4 with the documented login caveat.
+
+The live CurseForge catalog returned `10150` for NeoForge, `9638` for
+Client and `9639` for Server. Keep resolving these IDs per dispatch.
+Downloaded `release-report-1` and both validated artifacts. Each pair
+of plans matched the jar SHA-512, exact game list, loader and notes.
+Neither included a Fabric API dependency. There were no upload receipts.
+
+The separate six-profile local rehearsal combined these two builds with
+the archived Fabric files from [run 49736330522](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49736330522).
+All eight Fabric plans matched the Modrinth plans and corrected CurseForge
+release records. No store received a file in either rehearsal.
+
 ## Publish History
 
 ### 1.1.1 on 2026-12-16

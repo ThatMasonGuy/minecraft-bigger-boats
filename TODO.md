@@ -11,8 +11,9 @@
   rehearsal produced 12 plans with unchanged Fabric payloads.
 - The guarded workflow now selects both loaders, with loader-specific
   dependencies and recovery. The [hosted NeoForge rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
-  on `ec7c24b` resolved the live catalog for all 23 games. The 1.1.1
-  rehearsal is separate from the published Fabric release.
+  on `ec7c24b` passed all 23 installed client/server pairs and generated
+  [four verified store plans](gradle/modrinth-publishing.md#neoforge-dry-run).
+  No upload was requested. The public 1.1.1 release remains Fabric-only.
 - Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs
@@ -25,8 +26,10 @@
   1.21.8 and 26.3. On 26.4.0.34-beta the same test completed only after
   one reconnect. Login failures also occurred with an empty mods folder.
   See the [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
-- Next, retest vanilla logins when a new NeoForge 26.4 build is available.
-  Keep the nine beta pins and visual test limits visible in release guidance.
+- For the next joint release, choose a new version, write shared installation
+  notes and dry-run all six selectors. Retest vanilla logins when a new
+  NeoForge 26.4 build is available. Keep the beta pins and visual test
+  limits visible in release guidance.
 
 ## Original 1.21.1 prototype
 
