@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added a release mode to the installed NeoForge tests for #7. Check
+  the release file, probe and all staged copies. Export logs and a
+  complete report only after both sides pass on each pinned game.
+  Added offline tests for partial runs, stale results and changed bytes.
+
 - Added both NeoForge profiles to the fast Actions build for #7. An
   explicit release flag selects the shared mod version and isolated
   output folders. Candidate builds and test mods stay out of the

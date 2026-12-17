@@ -88,10 +88,13 @@ def prepare(games, jobs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--games", nargs="+", help="Subset of exact Minecraft labels")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--games", nargs="+", help="Subset of exact Minecraft labels")
+    selection.add_argument("--profile", choices=PROFILES, help="Prepare only the selected anchor's runtimes")
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
-    pins = {mc: nf for profile in PROFILES.values() for mc, nf in profile["runtimes"].items()}
+    profiles = [PROFILES[args.profile]] if args.profile else PROFILES.values()
+    pins = {mc: nf for profile in profiles for mc, nf in profile["runtimes"].items()}
     if args.games and set(args.games) - pins.keys():
         parser.error("Unknown game. Choose a version from profiles.json")
     prepare({mc: pins[mc] for mc in args.games or pins}, args.jobs)

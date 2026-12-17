@@ -1,4 +1,4 @@
-"""Launch official NeoForge installations with a packaged candidate and a separate assertion mod."""
+"""Launch installed NeoForge with a packaged mod and a separate test probe."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -95,15 +95,15 @@ generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":
     return [f"@libraries/net/neoforged/neoforge/{nf}/{args}", "nogui"]
 
 
-def launch(game, side, profile, jar, probe, eula, run, digest):
+def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest):
     nf = profile["runtimes"][game]
     install = WORK / "installed" / game
     folder = run / game / side
     mods = folder / "mods"
     mods.mkdir(parents=True)
     staged = Path(shutil.copy(jar, mods))
-    shutil.copy(probe, mods)
-    if sha(staged) != digest:
+    staged_probe = Path(shutil.copy(probe, mods))
+    if sha(staged) != digest or sha(staged_probe) != probe_digest:
         raise RuntimeError("Artifact changed while staging")
     renderer = "AbstractBoatRenderer" if profile["compat"] == "renderState" else "BoatRenderer"
     args = (server_args(folder, install, nf, eula) if side == "server"
@@ -118,14 +118,18 @@ def launch(game, side, profile, jar, probe, eula, run, digest):
                                 timeout=180, env=env)
     text = log.read_text(errors="replace")
     marker = f"BIGGERBOATS_NEOFORGE_{side.upper()}_PASS"
-    passed = result.returncode == 0 and marker in text and sha(staged) == digest
+    passed = (result.returncode == 0 and marker in text and sha(staged) == digest
+              and sha(staged_probe) == probe_digest)
     if side == "server":
         passed &= ("Bigger Boats server started with maxPassengers=6." in text
-                   and "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=6" in text)
+                   and "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=6 overflowRejected=true "
+                       "seatsSeparated=true driverVerified=true remount=true" in text)
+    else:
+        passed &= f"{marker} renderer={renderer} geometryThrough=8" in text
     for line in text.splitlines():
         if "Error loading class:" in line and "AbstractBoat" in line:
             passed = False
-        if "bigger-boats" in line.lower() and any(key in line for key in
+        if "biggerboats" in line.lower().replace("-", "") and any(key in line for key in
                 ["@Mixin target", "Mixin apply failed", "Mixin apply for mod biggerboats failed",
                  "InvalidMixinException", "InjectionError", "Failed to select mixin config"]):
             passed = False
@@ -137,6 +141,8 @@ def launch(game, side, profile, jar, probe, eula, run, digest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("--release", action="store_true",
+                        help="Test the complete release profile and export its report and console logs")
     parser.add_argument("--games", nargs="+", help="Subset of exact game labels")
     parser.add_argument("--side", choices=["server", "client", "both"], default="both")
     parser.add_argument("--eula", type=Path, default=ROOT / "build/neo1211/server/eula.txt")
@@ -147,9 +153,22 @@ def main():
     if set(games) - profile["runtimes"].keys() or len(set(games)) != len(games):
         parser.error("Expected distinct game labels from the selected profile")
     output = MODULE / "build" / args.profile
-    [jar] = (output / "libs").glob(f"bigger-boats-neoforge-mc{args.profile}-*-candidate.jar")
+    if args.release:
+        if profile.get("release") is not True or args.games or args.side != "both":
+            parser.error("Release smoke requires an enabled profile, all games and both sides")
+        key = f"neoforge-{args.profile}"
+        directory = ROOT / "build/release" / key
+        [jar] = directory.glob("*.jar")
+        if not jar.name.startswith(f"bigger-boats-neoforge-mc{args.profile}-") or jar.name.endswith("-candidate.jar"):
+            parser.error(f"Expected the NeoForge release jar in {directory}")
+        evidence = ROOT / "build/smoke-logs" / key
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / "report.json").unlink(missing_ok=True)
+    else:
+        [jar] = (output / "libs").glob(f"bigger-boats-neoforge-mc{args.profile}-*-candidate.jar")
     digest = sha(jar)
     probe = output / "probes/bigger-boats-installed-test.jar"
+    probe_digest = sha(probe)
     sides = ["server", "client"] if args.side == "both" else [args.side]
     run = Path(tempfile.mkdtemp(prefix="smoke-", dir=WORK))
     print(run, jar.name, digest, flush=True)
@@ -157,19 +176,24 @@ def main():
     def check(pair):
         game, side = pair
         try:
-            ok = launch(game, side, profile, jar, probe, args.eula, run, digest)
+            ok = launch(game, side, profile, jar, probe, args.eula, run, digest, probe_digest)
         except (OSError, subprocess.TimeoutExpired, RuntimeError) as exc:
             print(game, side, str(exc)[:300], flush=True)
             ok = False
+        log = run / game / side / "console.log"
+        if args.release and log.exists():
+            shutil.copyfile(log, evidence / f"{game}-{side}.log")
         print(time.strftime("%H:%M:%S"), game, side, "PASS" if ok else "FAIL", flush=True)
         return {"minecraft": game, "neoforge": profile["runtimes"][game], "side": side, "passed": ok}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(check, [(game, side) for game in games for side in sides]))
-    report = {"profile": args.profile, "sha256": digest, "probe_sha256": sha(probe), "checks": results}
+    report = {"profile": args.profile, "sha256": digest, "probe_sha256": probe_digest, "checks": results}
     (run / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-    if not all(item["passed"] for item in results):
+    if sha(jar) != digest or sha(probe) != probe_digest or not all(item["passed"] for item in results):
         raise SystemExit(1)
+    if args.release:
+        shutil.copyfile(run / "report.json", evidence / "report.json")
 
 
 if __name__ == "__main__":

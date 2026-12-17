@@ -5,8 +5,9 @@
 - Issue #7 now builds four Fabric and two [NeoForge profiles](modules/neoforge/profiles.json)
   on push and pull request. NeoForge release builds use the shared version
   and separate output folders. Local development still defaults to candidate
-  builds. Next, run the installed probes against the actual release files
-  and add both profiles to the guarded publishing workflow.
+  builds. The release launcher now exports per-game logs and a complete
+  client/server report for each exact jar. Next, validate those reports
+  and the loader metadata in the guarded publishing workflow.
 - Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs

@@ -4,12 +4,20 @@ The supported Fabric matrix covers 25 stable Minecraft versions across four jars
 All six stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
+## NeoForge release checks
+
+The two [enabled profiles](../modules/neoforge/profiles.json) require
+14 and 32 installed launches respectively. Follow the [release commands](neoforge-porting.md#verify-the-exact-release-file).
+Each report binds the jar and test mod hashes to a client and a server
+result for each exact Minecraft and NeoForge pair. The separate
+[vanilla multiplayer test](#vanilla-multiplayer) remains a diagnostic.
+
 ## NeoForge candidates
 
 On 2026-12-17 both local candidates passed the [installed checks](neoforge-porting.md#test-installed-neoforge-clients-and-servers)
 with the [exact NeoForge pins](../modules/neoforge/profiles.json). These
-hashes identify the local test jars. The Fabric release gates below
-do not build or upload either file.
+hashes identify the original local test jars. The release builds have
+different embedded versions and require new results for their own hashes.
 
 | Minecraft range | Clients | Servers | Candidate SHA-256 |
 | --- | --- | --- | --- |
@@ -52,8 +60,8 @@ clients. Three disconnected during configuration with a NeoForge
 mods directory** on 26.4.0.34-beta also admitted four and rejected three.
 In the diagnostic run, BoatTest2 reconnected before boarding. All ride
 assertions passed, and the launcher returned 2 to flag the failed login.
-Keep this version a candidate pending a reliable first login. See the
-[26.4 diagnostic](neoforge-porting.md#diagnose-264-logins).
+Include 26.4 in the installed release checks. Retest vanilla login on
+the next loader update using the [26.4 diagnostic](neoforge-porting.md#diagnose-264-logins).
 
 ## Live Gates
 

@@ -83,6 +83,29 @@ TOML formats. Its only installable output goes directly to
 `build/<range>/probes/`. Never rename a candidate to remove its suffix.
 The embedded version and the file digest would still identify a candidate.
 
+### Verify the exact release file
+
+After the release builds, run these commands from the root. Use the JDK,
+graphics and EULA setup from the [installed test procedure](#test-installed-neoforge-clients-and-servers).
+
+```powershell
+python -B modules/neoforge/prepare.py --profile 1.20.2-1.21.1 --jobs 2
+python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --release --jobs 2
+python -B modules/neoforge/prepare.py --profile 1.21.2-26.4 --jobs 2
+python -B modules/neoforge/smoke.py 1.21.2-26.4 --release --jobs 2
+```
+
+Each worker needs one jar in its own release directory. Use a fresh
+checkout or move older outputs out of that directory before testing.
+`--release` ignores candidate outputs and rejects a game subset or
+single side. Preparation may be limited to the worker's profile.
+The launcher hashes both jars before and after the tests, verifies
+each staged copy and requires the six-rider server and client geometry
+markers. Only a complete run exports `report.json` alongside the logs
+in `build/smoke-logs/neoforge-<range>/`. A failed launch leaves the
+individual logs and a private report under `build/neo-matrix/smoke-*/`.
+The release artifact must exclude worlds, libraries and the test mod.
+
 The [NeoForge catalog](https://maven.neoforged.net/releases/net/neoforged/neoforge/)
 starts this loader family at Minecraft 1.20.2. Select the latest stable
 build for each exact game. If only beta builds exist, record the pin
