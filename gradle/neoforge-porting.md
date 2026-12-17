@@ -132,6 +132,53 @@ the logging test dependency scoped to `testRuntimeOnly`.
    and the file is unchanged. Check the log for missing mixin targets and
    client class errors even if the server appears to start.
 
+## Test installed NeoForge clients and servers
+
+Use [prepare.py](../modules/neoforge/prepare.py) for stock installations
+and [smoke.py](../modules/neoforge/smoke.py) for the probes. Set
+`JAVA_HOME_17_X64`, `JAVA_HOME_21_X64` and `JAVA_HOME_25_X64`. Use
+Python 3.11+, an x64 graphics session and a filesystem supporting hard
+links. Windows was used for these tests. The scripts run from the root.
+
+```powershell
+python -B modules/neoforge/prepare.py --jobs 2
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" --no-daemon --console=plain
+python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --jobs 2
+```
+
+- Both scripts accept `--games 1.20.2 1.21.1` for focused runs. Smoke
+  also accepts `--side client` or `--side server`. By default it runs
+  both sides and copies the accepted EULA from `build/neo1211/server/eula.txt`.
+  Use `--eula <path>` for another test server. The scripts never change the
+  user's launcher profile or accept the EULA.
+- The installer and game files live under `build/neo-matrix/`. Allow
+  several GB of disk and a network connection on first use. Preparation
+  checks the official installer SHA-256 and Mojang download hashes.
+  It also works on 20.2.93, 20.3.8-beta and 20.5.21-beta where the
+  Gradle module metadata needed by ModDevGradle is missing.
+- Each smoke run creates fresh directories. The client inherits game
+  libraries, with NeoForge's replacements taking precedence. Pass the
+  actual vanilla jar basename to the old bootstrap launcher's ignore list.
+  Using the loader ID there loads two copies of Minecraft. Offline test
+  identities can generate unrelated Realms authentication messages.
+- The probe in `build/<profile>/probes/` is never part of the mod jar.
+  Its title-screen check verifies the injected renderer and geometry
+  through eight. Its loopback server runs the shared six-rider assertions
+  against temporary survival players. Some NeoForge `FakePlayer` versions
+  override `startRiding` and refuse even the first seat. Use the vanilla
+  test fixtures and preserve the normal capacity check.
+- Require exit zero and both sides for every label in one profile's
+  `smoke-*/report.json`. Inspect the side's `console.log` for startup
+  errors. Check the loader, test and mod hashes before comparing results.
+  The installed tests use temporary players. The separate check below
+  measures passenger synchronization with actual vanilla clients.
+
+On 2026-12-17 one candidate passed all 14 installed launches on
+1.20.2–1.21.1 with SHA-256
+`a1c90b8be2cf75a52b6dfa9348ad22a54f0aab1bfcd1c2416482679be2c80f66`.
+The first two clients required `pack.mcmeta` for both the mod and probe.
+Without it they showed loading warnings and never reached the title screen.
+
 ## Run the seven-client test
 
 Use the repository root for these commands. The first run needs Python

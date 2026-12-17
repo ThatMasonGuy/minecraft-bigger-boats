@@ -4,9 +4,9 @@
 
 - Issue #7 now has [NeoForge candidate profiles](modules/neoforge/profiles.json).
   Build one jar per anchor. Keep the existing Fabric upload plan separate.
-  The Java 17 candidate passed the packaged 1.21.1 client and seven-client
-  ride test. Next, validate it on installed releases and probe how far the
-  render-state jar can stretch.
+  The Java 17 jar passed all seven installed clients and seven servers
+  from 1.20.2 through 1.21.1. The next jar passed both endpoints of
+  1.21.2–1.21.8. Next, test the package and renderer changes through 26.4.
 
 ## Original 1.21.1 prototype
 

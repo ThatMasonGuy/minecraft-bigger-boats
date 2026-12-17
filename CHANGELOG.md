@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added installer-based NeoForge smoke tests with a separate test mod
+  and the same survival-player fixtures as Fabric. Included the legacy
+  pack metadata needed by 1.20.2 and 1.20.3, declared the minimum Mixin
+  version and passed every installed client and server through 1.21.1.
+
 - Added separate NeoForge anchor and runtime profiles for #7. Generate
   both loader metadata formats where needed, compile the 1.21.1 anchor
   to Java 17 bytecode and isolate each profile's outputs. The first
