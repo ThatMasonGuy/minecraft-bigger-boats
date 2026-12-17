@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added an isolated ModDevGradle build for Minecraft 1.21.1 on NeoForge
+  21.1.268 (#7). Reused the capacity and renderer mixins, checked the
+  packaged jar and tested dedicated-server startup and configuration
+  reload. This prototype is outside the publishing workflow.
+
 - Isolated the loader-independent server startup, configuration and
   geometry for #7. Fabric delegates from its own initializer. Added a test
   for reloading the shared config path on successive server starts.

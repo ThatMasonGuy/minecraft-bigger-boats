@@ -2,10 +2,11 @@
 
 ## Current checkpoint
 
-- Issue #7 starts with a local NeoForge 1.21.1 prototype. The first
-  checkpoint separates server configuration and geometry from Fabric.
-  Next, package the NeoForge adapter and prove six connected vanilla
-  players can ride together before extending the version matrix.
+- Issue #7 starts with a local NeoForge 1.21.1 prototype. The standalone
+  build uses the shared server configuration, geometry and 1.20–1.21.1
+  mixins. The installed NeoForge 21.1.268 server generated the four-seat
+  default and reloaded six on restart with only the prototype jar.
+  Next, prove six connected vanilla players can ride together.
   Follow the [porting guide](gradle/neoforge-porting.md).
 - All four Fabric builds and the 1.21.1 packaged client and six-rider
   server checks passed locally on 2026-12-17 after the extraction.

@@ -31,6 +31,14 @@ must pass both client and dedicated-server checks on every listed version.
   jar passed all six client and dedicated-server pairs in
   [run 49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259).
 
+## NeoForge prototype
+
+The [NeoForge 1.21.1 build](gradle/neoforge-porting.md) is a local
+prototype with a separate jar. It compiles the `1.20-1.21.1` vanilla
+mixins against NeoForge 21.1.268 using Java 21. The overlay's directory
+name describes source reuse. The NeoForge metadata only allows 1.21.1.
+No other NeoForge versions or publishing profiles are enabled.
+
 ## Server-Only Contract
 
 The server-side mod must:

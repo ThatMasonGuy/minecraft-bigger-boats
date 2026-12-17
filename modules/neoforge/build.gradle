@@ -1,0 +1,96 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+// Keep Loom out of this build. Only read the shared project identity.
+def repo = file('../..')
+def shared = new Properties()
+new File(repo, 'gradle.properties').withInputStream { shared.load(it) }
+group = shared.maven_group
+version = "${shared.mod_version}-prototype"
+base.archivesName = "${shared.archives_base_name}-neoforge-mc${minecraft_version}"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neoforge_version
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "${repo}/src/common/java"
+            srcDir "${repo}/src/compat/${compat_group}/main/java"
+            srcDir "${repo}/src/compat/${compat_group}/client/java"
+            exclude '**/BoatSmokeEntities.java'
+        }
+    }
+    test.java.srcDir "${repo}/src/test/java"
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
+    // Standalone JUnit runs outside the game's logging classpath.
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+    workingDir temporaryDir
+}
+
+processResources {
+    def tokens = [version: project.version, minecraft_version: minecraft_version,
+                  neoforge_version: neoforge_version, mixin_compatibility_level: 'JAVA_21']
+    inputs.properties(tokens)
+    from("${repo}/src/main/resources") {
+        include 'bigger-boats*.mixins.json', 'assets/bigger-boats/icon.jpg'
+    }
+    filesMatching(['META-INF/neoforge.mods.toml', '*.mixins.json']) {
+        expand(tokens)
+    }
+}
+
+jar {
+    from(repo) {
+        include 'LICENSE', 'LICENSE-GPL-3.0'
+    }
+}
+
+def prototype = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def verifyPrototypeJar = tasks.register('verifyPrototypeJar') {
+    group = 'verification'
+    description = 'Check the standalone NeoForge jar before multiplayer testing.'
+    inputs.file(prototype)
+    doLast {
+        def artifact = prototype.get().asFile
+        new java.util.zip.ZipFile(artifact).withCloseable { zip ->
+            def entries = zip.entries()*.name
+            def packagePath = 'tempeststudios/biggerboats/'
+            def metadata = ['META-INF/neoforge.mods.toml', 'bigger-boats.mixins.json',
+                            'bigger-boats.client.mixins.json']
+            def classes = ['BiggerBoatsNeoForge', 'BiggerBoats', 'BiggerBoatsConfig', 'BiggerBoatsGeometry',
+                           'mixin/BoatCapacityMixin', 'mixin/BiggerBoatsRendererMixin']
+            def required = metadata + ['assets/bigger-boats/icon.jpg', 'LICENSE', 'LICENSE-GPL-3.0'] +
+                    classes.collect { packagePath + it + '.class' }
+            def forbidden = entries.findAll { it == 'fabric.mod.json' || (it.endsWith('.class') && !(it in required)) }
+            if (!entries.containsAll(required) || forbidden) {
+                throw new GradleException("Invalid NeoForge jar. Missing ${required - entries}, unexpected ${forbidden}")
+            }
+            metadata.each { path ->
+                def content = zip.getInputStream(zip.getEntry(path)).withCloseable { it.getText('UTF-8') }
+                if (content.contains('${')) {
+                    throw new GradleException("Unexpanded placeholder in ${path}")
+                }
+            }
+        }
+        logger.lifecycle("Verified NeoForge jar ${artifact.name}")
+    }
+}
+tasks.named('check') { dependsOn verifyPrototypeJar }

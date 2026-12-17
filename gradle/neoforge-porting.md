@@ -48,3 +48,59 @@ Run from the repository root with JDKs 17, 21 and 25 available.
 The first command covers the released profiles. The second checks the
 packaged Fabric jar on the same game version as the prototype. See the
 [smoke guide](smoke-tests.md) for what each marker proves.
+
+## Add a second build without changing the release matrix
+
+The [NeoForge build](../modules/neoforge/build.gradle) uses the repository
+wrapper with its own settings. Gradle's `-p` selects the project before
+plugin resolution. This keeps ModDevGradle away from Loom and lets
+Fabric-only CI run without downloading NeoForge. The separate build reads
+the existing group, artifact base name and version from the root properties.
+Its `-prototype` suffix and separate output directory keep the jar out of
+the public release process.
+
+| Input | Choice for the first prototype |
+| --- | --- |
+| Tooling | Java 21, ModDevGradle 2.0.150, NeoForge 21.1.268 |
+| Supported by the prototype metadata | Minecraft 1.21.1 and the exact NeoForge build above |
+| Entry point | `@Mod("biggerboats")` in `BiggerBoatsNeoForge` |
+| Server lifecycle | `ServerStartingEvent` on `NeoForge.EVENT_BUS` with `FMLPaths.CONFIGDIR.get()` |
+| Shared configuration | `config/bigger-boats.properties` on both loaders |
+| Resources | [NeoForge TOML](../modules/neoforge/src/main/resources/META-INF/neoforge.mods.toml), the two existing mixin configs and the icon |
+
+Use the [1.21.1 MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle)
+and [mod file reference](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/)
+for loader details. NeoForge IDs cannot contain hyphens. Keep existing
+config filenames independent of the new loader ID. For mods with saved
+registries, audit resource namespaces before choosing a different ID.
+Both mixin configs are registered via `[[mixins]]`. Only the `client` list
+references the renderer so dedicated servers can load the same jar.
+
+From the repository root, run
+
+```powershell
+.\gradlew.bat -p modules/neoforge clean build --no-daemon --console=plain
+```
+
+The build runs the shared JUnit tests and checks the actual contents of
+`modules/neoforge/build/libs/`. The prototype contains exactly the shared
+classes, one NeoForge entry point and two mixins. A Fabric entry point,
+test class, missing resource or unresolved metadata token fails the check.
+Standalone JUnit does not inherit the game runtime's SLF4J provider. Keep
+the logging test dependency scoped to `testRuntimeOnly`.
+
+## Check the installed server first
+
+1. In an empty disposable directory, use Java 21 and the
+   [official installer](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/).
+   Verify the installer checksum from that directory and run
+   `java -jar neoforge-21.1.268-installer.jar --installServer`. Follow the
+   [server setup](https://docs.neoforged.net/user/docs/server/) for the EULA.
+2. Copy only the prototype jar into `mods/`. Set `server-ip=127.0.0.1` before
+   starting the server. Use a fresh world. Never test in a live instance.
+3. Start with `run.bat nogui` on Windows or `./run.sh nogui` on Linux.
+   Wait for `Done`, confirm the startup log reports `maxPassengers=4` and
+   check that the file was generated. Send `stop` and wait for shutdown.
+4. Set `maxPassengers=6` and restart. Confirm the startup log reports six
+   and the file is unchanged. Check the log for missing mixin targets and
+   client class errors even if the server appears to start.
