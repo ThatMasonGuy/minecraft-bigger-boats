@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tempeststudios.biggerboats.mixin",
+  "plugin": "tempeststudios.biggerboats.BoatTargets",
+  "compatibilityLevel": "${mixin_compatibility_level}",
+  "mixins": ["BoatCapacityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

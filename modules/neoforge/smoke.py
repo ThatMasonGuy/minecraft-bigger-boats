@@ -105,7 +105,7 @@ def launch(game, side, profile, jar, probe, eula, run, digest):
     shutil.copy(probe, mods)
     if sha(staged) != digest:
         raise RuntimeError("Artifact changed while staging")
-    renderer = "BoatRenderer" if profile["java"] == 17 else "AbstractBoatRenderer"
+    renderer = "AbstractBoatRenderer" if profile["compat"] == "renderState" else "BoatRenderer"
     args = (server_args(folder, install, nf, eula) if side == "server"
             else client_args(folder, install, game, nf))
     log = folder / "console.log"
@@ -123,9 +123,14 @@ def launch(game, side, profile, jar, probe, eula, run, digest):
         passed &= ("Bigger Boats server started with maxPassengers=6." in text
                    and "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=6" in text)
     for line in text.splitlines():
-        if "bigger-boats" in line.lower() and any(key in line for key in
-                ["@Mixin target", "Mixin apply failed", "InvalidMixinException", "InjectionError"]):
+        if "Error loading class:" in line and "AbstractBoat" in line:
             passed = False
+        if "bigger-boats" in line.lower() and any(key in line for key in
+                ["@Mixin target", "Mixin apply failed", "Mixin apply for mod biggerboats failed",
+                 "InvalidMixinException", "InjectionError", "Failed to select mixin config"]):
+            passed = False
+    if not passed:
+        print(game, side, f"exit={result.returncode} marker={marker in text} log={log}", flush=True)
     return passed
 
 

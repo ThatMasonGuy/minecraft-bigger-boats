@@ -17,6 +17,7 @@ if (!profile || !profile.runtimes[profile.anchor]) {
 }
 def anchor = profile.anchor
 def compat = profile.compat
+def renderState = compat == 'renderState'
 def legacyGames = ['1.20.2', '1.20.3', '1.20.4']
 def oldToml = profile.runtimes.keySet().intersect(legacyGames)
 def newToml = profile.runtimes.keySet() - oldToml
@@ -43,13 +44,21 @@ sourceSets {
     main {
         java {
             srcDir "${repo}/src/common/java"
-            srcDir "${repo}/src/compat/${compat}/main/java"
-            srcDir "${repo}/src/compat/${compat}/client/java"
+            if (renderState) {
+                srcDir 'src/renderState/java'
+            } else {
+                srcDir "${repo}/src/compat/${compat}/main/java"
+                srcDir "${repo}/src/compat/${compat}/client/java"
+            }
             exclude '**/BoatSmokeEntities.java'
         }
     }
     test.java.srcDir "${repo}/src/test/java"
     rideTest {
+        if (anchor != '1.21.1') {
+            java.setSrcDirs([])
+            resources.setSrcDirs([])
+        }
         compileClasspath += sourceSets.main.compileClasspath
     }
     clientSmoke {
@@ -103,7 +112,9 @@ processResources {
     inputs.property('modVersion', project.version)
     from("${repo}/src/main/resources") {
         include 'bigger-boats*.mixins.json', 'assets/bigger-boats/icon.jpg'
+        if (renderState) exclude 'bigger-boats.mixins.json'
     }
+    if (renderState) from('src/renderState/resources')
     filesMatching('META-INF/neoforge.mods.toml') { expand(modern) }
     if (oldToml) {
         // Early NeoForge clients report a loading issue if a mod has no pack metadata.
@@ -138,12 +149,22 @@ def verifyNeoJar = tasks.register('verifyNeoJar') {
             if (oldToml) metadata.add('META-INF/mods.toml')
             def classes = ['BiggerBoatsNeoForge', 'BiggerBoats', 'BiggerBoatsConfig', 'BiggerBoatsGeometry',
                            'mixin/BoatCapacityMixin', 'mixin/BiggerBoatsRendererMixin']
+            if (renderState) classes.add('BoatTargets')
             def required = metadata + ['assets/bigger-boats/icon.jpg', 'LICENSE', 'LICENSE-GPL-3.0'] +
                     classes.collect { packagePath + it + '.class' }
             if (oldToml) required.add('pack.mcmeta')
             def forbidden = entries.findAll { !it.endsWith('/') && it != 'META-INF/MANIFEST.MF' && !(it in required) }
             if (!entries.containsAll(required) || forbidden) {
                 throw new GradleException("Invalid NeoForge jar. Missing ${required - entries}, unexpected ${forbidden}")
+            }
+            classes.each { name ->
+                def path = packagePath + name + '.class'
+                new DataInputStream(zip.getInputStream(zip.getEntry(path))).withCloseable { input ->
+                    input.skipNBytes(6)
+                    if (input.readUnsignedShort() != 44 + profile.java) {
+                        throw new GradleException("Expected Java ${profile.java} bytecode in ${path}")
+                    }
+                }
             }
             metadata.each { path ->
                 def content = zip.getInputStream(zip.getEntry(path)).withCloseable { it.getText('UTF-8') }
@@ -170,7 +191,11 @@ tasks.named('check') { dependsOn verifyNeoJar }
 // The probe is a separate module. Relocate the shared assertions to avoid a split package.
 def testAssertions = tasks.register('stageAssertions', Sync) {
     from("${repo}/src/main/java/tempeststudios/biggerboats/BiggerBoatsServerFunctionalTest.java")
-    from("${repo}/src/compat/${compat}/main/java/tempeststudios/biggerboats/BoatSmokeEntities.java")
+    if (renderState) {
+        from('src/renderStateTest/java')
+    } else {
+        from("${repo}/src/compat/${compat}/main/java/tempeststudios/biggerboats/BoatSmokeEntities.java")
+    }
     into layout.buildDirectory.dir('generated/installedTest')
     filter { line -> line == 'package tempeststudios.biggerboats;' ?
             'package tempeststudios.biggerboats.installed;\nimport tempeststudios.biggerboats.BiggerBoats;' : line }
@@ -220,6 +245,7 @@ neoForge {
             sourceSet = sourceSets.clientSmoke
             gameDirectory = smokeDir
             systemProperty 'biggerboats.smokeJar', packaged.get().asFile.absolutePath
+            systemProperty 'biggerboats.renderer', renderState ? 'AbstractBoatRenderer' : 'BoatRenderer'
             programArguments.addAll '--width', '640', '--height', '360'
         }
     }

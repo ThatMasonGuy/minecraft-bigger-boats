@@ -18,8 +18,8 @@ Read these files before making changes:
    description-page source copy.
 9. `gradle/compatibility-release-playbook.md` for the portable strategy borrowed
    from Inventory Sort and adapted to this simpler single-mod repo.
-10. [NeoForge porting guide](gradle/neoforge-porting.md) for the 1.21.1
-    prototype, shared sources and reusable multiplayer test procedure.
+10. [NeoForge porting guide](gradle/neoforge-porting.md) for the candidate
+    builds, installed runtime matrix and reusable multiplayer test procedure.
 
 After reading the docs, run `git status --short` before editing. Preserve any
 unrelated user changes.
@@ -114,6 +114,10 @@ Examples of major boundaries for this project:
 
 - Keep Bigger Boats as a small server-side-first Fabric mod with one public jar
   per release compatibility profile.
+- Keep local NeoForge candidates in `modules/neoforge/profiles.json` separate
+  from the Fabric release profiles. Test the same jar on each listed
+  NeoForge client and dedicated server. Document beta-only runtimes and
+  distinguish the installed tests from the 1.21.1 vanilla multiplayer test.
 - Preserve server-side gameplay support while keeping client installation
   optional and visual-only.
 - Do not add new entities, items, recipes, blocks, or data files unless the

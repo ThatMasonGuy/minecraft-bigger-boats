@@ -2,11 +2,18 @@
 
 ## Current checkpoint
 
-- Issue #7 now has [NeoForge candidate profiles](modules/neoforge/profiles.json).
-  Build one jar per anchor. Keep the existing Fabric upload plan separate.
-  The Java 17 jar passed all seven installed clients and seven servers
-  from 1.20.2 through 1.21.1. The next jar passed both endpoints of
-  1.21.2–1.21.8. Next, test the package and renderer changes through 26.4.
+- Issue #7 has two local [NeoForge candidates](modules/neoforge/profiles.json).
+  The same Java 17 jar passed all seven installed clients and servers
+  from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs
+  from 1.21.2 through 26.4. The old jar failed the 1.21.2 capacity hook.
+  See the [checks and hashes](gradle/smoke-tests.md#neoforge-candidates).
+- Both anchors passed the shared tests and packaged client probe.
+  Seven stock clients repeated the six-rider test on 1.21.1 with the
+  first candidate. All four Fabric builds and the focused 1.21.1
+  client and six-rider server checks passed.
+- Before promoting NeoForge, review the nine beta pins, test multiplayer
+  with stock clients on the newer boat API and review occupied boats
+  visually. The release workflows and both storefronts remain Fabric-only.
 
 ## Original 1.21.1 prototype
 
@@ -17,7 +24,7 @@
   Three local seven-client tests passed. Six stock clients rode together,
   the seventh was blocked, and a seat opened when the driver exited.
   The optional client loaded that packaged jar and verified the renderer
-  and geometry through eight riders. Scope remains 1.21.1 only.
+  and geometry through eight riders. This first experiment covered 1.21.1.
   The launcher accepts both observed asset index revisions while
   checking the client and library hashes.
 - All four Fabric builds and the 1.21.1 packaged client and six-rider

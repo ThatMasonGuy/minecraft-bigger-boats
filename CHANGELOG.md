@@ -1,6 +1,12 @@
 # Changelog
 ## Unreleased
 
+- Covered NeoForge 1.21.2 through 26.4 with a single 1.21.8 build for
+  #7. Select the installed AbstractBoat package, preserve vanilla riding
+  height and handle the three renderer signatures in one mixin. Verified
+  the two candidates on 23 installed clients and 23 dedicated servers.
+  Documented the failed 1.21.2 boundary check and the nine beta pins.
+
 - Added installer-based NeoForge smoke tests with a separate test mod
   and the same survival-player fixtures as Fabric. Included the legacy
   pack metadata needed by 1.20.2 and 1.20.3, declared the minimum Mixin

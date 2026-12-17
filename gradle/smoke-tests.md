@@ -1,14 +1,40 @@
 # Smoke Tests
 
-The supported matrix covers 25 stable Minecraft versions across four jars.
+The supported Fabric matrix covers 25 stable Minecraft versions across four jars.
 All six stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
-For NeoForge 1.21.1, use the [seven-client test](neoforge-porting.md#run-the-seven-client-test)
-and [optional client check](neoforge-porting.md#verify-the-optional-neoforge-client).
-They check actual vanilla client replies at six seats and after driver
-transfer, then verify the packaged client renderer. Both prototype checks
-run outside the Fabric release matrix.
+## NeoForge candidates
+
+On 2026-12-17 both local candidates passed the [installed checks](neoforge-porting.md#test-installed-neoforge-clients-and-servers)
+with the [exact NeoForge pins](../modules/neoforge/profiles.json). These
+hashes identify the local test jars. The Fabric release gates below
+do not build or upload either file.
+
+| Minecraft range | Clients | Servers | Candidate SHA-256 |
+| --- | --- | --- | --- |
+| 1.20.2–1.21.1 | 7/7 | 7/7 | `a1c90b8be2cf75a52b6dfa9348ad22a54f0aab1bfcd1c2416482679be2c80f66` |
+| 1.21.2–26.4 | 16/16 | 16/16 | `3c2d762109bea735ceb7886b3687aca249f3891c5f6fe4c104cdae8e828c2a12` |
+
+| NeoForge channel at test time | Minecraft versions |
+| --- | --- |
+| Stable (14) | 1.20.2, 1.20.4, 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 |
+| Beta only (9) | 1.20.3, 1.20.5, 1.21.2, 1.21.6, 1.21.7, 1.21.9, 26.1, 26.1.1, 26.4 |
+
+- Each client reached the title screen, detected the injected renderer
+  and checked geometry through eight passengers. Each dedicated server
+  used temporary survival players to verify six seats, overflow rejection,
+  spacing, driver identity and remounting. Each side loaded the candidate
+  and a separate test mod. Both had to exit cleanly within three minutes.
+- Widening only the old jar's metadata on a disposable copy failed on
+  1.21.2. Mixin could no longer find `Boat.getMaxPassengers`. See the
+  [split procedure](neoforge-porting.md#how-to-test-a-proposed-split).
+- On **1.21.1 only**, the first candidate also passed the
+  [seven-client test](neoforge-porting.md#run-the-seven-client-test).
+  The server supplied interactions. Six stock clients stayed aboard
+  for 100 ticks, the seventh took the vacated seat and the new driver
+  sent 98 vehicle packets over the next 100 ticks. This check does
+  not cover manual steering or the appearance of occupied boats.
 
 ## Live Gates
 

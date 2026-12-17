@@ -1,9 +1,10 @@
 # Adding NeoForge alongside Fabric
 
 Use this guide with [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7).
-The first target is Java 21 and Minecraft 1.21.1. The released Fabric
-profiles remain independent. Keep new targets outside the upload matrix
-until their packaged jars pass the required tests.
+Start with the [candidate matrix](#the-candidate-build) for the current
+ranges and the [installed test procedure](#test-installed-neoforge-clients-and-servers)
+for reproduction. The original 1.21.1 experiment is retained below.
+The released Fabric profiles remain independent.
 
 ## Start with a behavior that can fail
 
@@ -51,6 +52,11 @@ packaged Fabric jar on the same game version as the prototype. See the
 
 ## The candidate build
 
+| Minecraft | Anchor | Mod bytecode | Runtime JDK | Boat API |
+| --- | --- | --- | --- | --- |
+| 1.20.2–1.21.1 | 1.21.1 | 17 | 17 through 1.20.4, then 21 | Direct boat and renderer |
+| 1.21.2–26.4 | 1.21.8 | 21 | 21 through 1.21.11, then 25 | Abstract boat and render state |
+
 The [profile list](../modules/neoforge/profiles.json) records the compile
 anchor, class file target, source group and exact NeoForge runtime pins.
 Use `-Pneo_profile` to select one profile. Quote the whole argument in
@@ -76,6 +82,43 @@ template for a jar spanning the change. Each file lists only its own
 games as a Maven union of exact versions. For each game, the tested
 NeoForge build sets the lower bound and the next version line is excluded.
 Only the pins have been exercised. Keep snapshots out of the game list.
+
+## How to test a proposed split
+
+1. Inspect the installed classes, including parameter types, return types
+   and the owner of each injected method. Compare named classes on
+   NeoForge. The Fabric intermediary names can hide package moves.
+2. In a disposable copy only, widen the dependency metadata to admit
+   the adjacent game. Keep all class bytes intact. Run the installed
+   test with the probe for the target game. Never publish this copy.
+3. Record the first failure. Here the 1.21.1 jar on a 1.21.2 server
+   failed to find `getMaxPassengers` on `Boat`. The method moved to
+   `AbstractBoat`. The direct renderer and passenger positioning hook
+   also changed. Keep the two distinct vanilla APIs in separate builds.
+4. Where the behavior is unchanged, isolate the exact API differences.
+   A version change alone cannot establish a new build boundary.
+   Repeat the entire group with the final bytes after any change.
+
+### One render-state jar
+
+The [NeoForge render-state sources](../modules/neoforge/src/renderState)
+share configuration and seat math with Fabric. The server keeps vanilla's
+returned attachment height and changes only the horizontal offsets.
+Three changes affect the mod itself. A fourth affects only the test.
+
+| First game | Change | Compatibility check |
+| --- | --- | --- |
+| 1.21.9 | The renderer switched from `render` to `submit` | Target the two named descriptors and capture the state and pose stack with the bundled MixinExtras `@Local(argsOnly = true)`. |
+| 1.21.11 | `AbstractBoat` moved to `vehicle.boat` | `BoatTargets` checks for exactly one class through Mixin's bytecode provider before selecting its target. The handler uses the common `Entity` API. |
+| 26.1 | `CameraRenderState` moved to `state.level` | Include the new submit descriptor. Require exactly one stretch injection, without linking the camera type to the handler. |
+| 26.2 | The oak boat constant moved to `EntityTypes` | The installed test looks up the oak boat in the registry by description ID. No change to gameplay code. |
+
+Listing two targets under `@Pseudo` alone logged a missing class on
+every startup. The plugin filters out the absent class before resolution.
+Use `getClassNode(name)`. Asking for untransformed bytecode with
+`getClassNode(name, false)` made ModLauncher skip the mixin configuration.
+In that negative test the server exited zero, but the third rider failed
+to board. Always check the functional marker and the loader log.
 
 ## Add a second build without changing the release matrix
 
@@ -110,8 +153,9 @@ From the repository root, run
 ```
 
 The build runs the shared JUnit tests and checks the actual contents of
-`modules/neoforge/build/<profile>/libs/`. The jar contains exactly the shared
-classes, one NeoForge entry point and two mixins. A Fabric entry point,
+`modules/neoforge/build/<profile>/libs/`. Each jar contains shared classes,
+one NeoForge entry point and two mixins. Only the second profile also
+includes the `BoatTargets` mixin plugin. A Fabric entry point,
 test class, missing resource or unresolved metadata token fails the check.
 Standalone JUnit does not inherit the game runtime's SLF4J provider. Keep
 the logging test dependency scoped to `testRuntimeOnly`.
@@ -142,10 +186,14 @@ links. Windows was used for these tests. The scripts run from the root.
 
 ```powershell
 python -B modules/neoforge/prepare.py --jobs 2
-.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" --project-cache-dir modules/neoforge/.gradle/early --no-daemon --console=plain
 python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --jobs 2
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4" --project-cache-dir modules/neoforge/.gradle/modern --no-daemon --console=plain
+python -B modules/neoforge/smoke.py 1.21.2-26.4 --jobs 2
 ```
 
+- Keep the Gradle project caches separate so switching profiles preserves
+  the other anchor's task history. Stop at the first failing command.
 - Both scripts accept `--games 1.20.2 1.21.1` for focused runs. Smoke
   also accepts `--side client` or `--side server`. By default it runs
   both sides and copies the accepted EULA from `build/neo1211/server/eula.txt`.
@@ -173,11 +221,10 @@ python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --jobs 2
   The installed tests use temporary players. The separate check below
   measures passenger synchronization with actual vanilla clients.
 
-On 2026-12-17 one candidate passed all 14 installed launches on
-1.20.2–1.21.1 with SHA-256
-`a1c90b8be2cf75a52b6dfa9348ad22a54f0aab1bfcd1c2416482679be2c80f66`.
 The first two clients required `pack.mcmeta` for both the mod and probe.
 Without it they showed loading warnings and never reached the title screen.
+The [smoke evidence](smoke-tests.md#neoforge-candidates) records the
+final hashes, runtime pins and observed limits.
 
 ## Run the seven-client test
 
@@ -252,7 +299,7 @@ version's official manifest before updating the digest. Also revisit
 native-library rules, the local cache layout, protocol packet handlers
 and game settings. An asset refresh alone can leave the game code unchanged.
 
-### Recorded result on 2026-12-17
+### Original 1.21.1 prototype result on 2026-12-17
 
 Three local runs passed with the same Bigger Boats jar for Minecraft 1.21.1,
 NeoForge 21.1.268 and Java 21. The final two runs staggered attempts five
@@ -289,8 +336,9 @@ disposable. The task replaces its contents and writes test options.
 
 After 120 ticks at the title screen the probe asks NeoForge which file
 provided `biggerboats`, checks the path and compares its bytes with the
-build output. It looks for the injected stretch handler in `BoatRenderer`
-and exercises the length and seat calculations through eight passengers.
+build output. It looks for the injected stretch handler in the anchor's
+`BoatRenderer` or `AbstractBoatRenderer` and exercises the length and
+seat calculations through eight passengers.
 On success it writes `client-passed.txt` and quits. The task clears stale
 markers, times out after three minutes and requires a fresh
 `BIGGERBOATS_NEOFORGE_CLIENT_PASS`. Check `build/<profile>/smoke-client/logs/latest.log`

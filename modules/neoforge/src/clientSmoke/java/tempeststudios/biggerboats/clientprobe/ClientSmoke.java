@@ -8,7 +8,6 @@ import java.util.Arrays;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
@@ -36,9 +35,10 @@ public final class ClientSmoke {
                 throw new IllegalStateException("Expected the staged Bigger Boats jar, got " + loaded);
             }
             // Mixin prefixes the handler name when it copies it into the target.
-            if (Arrays.stream(BoatRenderer.class.getDeclaredMethods())
+            var renderer = Class.forName("net.minecraft.client.renderer.entity." + System.getProperty("biggerboats.renderer"));
+            if (Arrays.stream(renderer.getDeclaredMethods())
                     .noneMatch(method -> method.getName().contains("biggerboats$stretchBoat"))) {
-                throw new IllegalStateException("BoatRenderer is missing the Bigger Boats handler");
+                throw new IllegalStateException(renderer.getName() + " is missing the Bigger Boats handler");
             }
             for (int count = 3; count <= 8; count++) {
                 if (BiggerBoatsGeometry.boatLengthScale(count) <= BiggerBoatsGeometry.boatLengthScale(count - 1)
@@ -47,8 +47,10 @@ public final class ClientSmoke {
                 }
             }
             Files.writeString(Path.of("client-passed.txt"),
-                    "BIGGERBOATS_NEOFORGE_CLIENT_PASS renderer=BoatRenderer geometryThrough=8 jar=" + loaded);
+                    "BIGGERBOATS_NEOFORGE_CLIENT_PASS renderer=" + renderer.getSimpleName() + " geometryThrough=8 jar=" + loaded);
             client.stop();
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException(e);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

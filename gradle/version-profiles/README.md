@@ -3,6 +3,11 @@
 Four release profiles cover 25 stable Minecraft versions. The exact
 runtime profiles keep each game's Fabric Loader, API and Java settings.
 
+Use [NeoForge profiles](../../modules/neoforge/profiles.json) and
+[`-Pneo_profile`](../neoforge-porting.md#the-candidate-build) for the
+two NeoForge candidates. The properties in this directory are for
+Fabric. Each loader has its own bytecode targets and compatibility ranges.
+
 ## Goal
 
 Build profiles keep one source tree while letting Gradle swap Minecraft,

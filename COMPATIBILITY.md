@@ -31,16 +31,23 @@ must pass both client and dedicated-server checks on every listed version.
   jar passed all six client and dedicated-server pairs in
   [run 49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259).
 
-## NeoForge prototype
+## NeoForge candidates
 
-The [NeoForge 1.21.1 build](gradle/neoforge-porting.md) is a local
-prototype with a separate jar. It compiles the `1.20-1.21.1` vanilla
-mixins against NeoForge 21.1.268 using Java 21. The overlay's directory
-name describes source reuse. The NeoForge metadata only allows 1.21.1.
-With seven stock clients connected, six rode together. The seventh could
-board after the driver left and control passed to the second player.
-See the [test evidence](gradle/neoforge-porting.md#recorded-result-on-2026-12-17).
-No other NeoForge versions or publishing profiles are enabled.
+The [NeoForge profiles](modules/neoforge/profiles.json) have their own
+anchors and pins. Both jars are local candidates outside the public
+Fabric release workflow. Minecraft 1.20 and 1.20.1 remain Fabric-only.
+
+| Jar range | Anchor | Exact Minecraft versions |
+| --- | --- | --- |
+| `1.20.2-1.21.1` | 1.21.1 | 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1 |
+| `1.21.2-26.4` | 1.21.8 | 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+
+The first jar uses the shared direct boat mixins. On 1.21.2 the old
+capacity injection failed on `Boat`. The second jar selects the installed
+`AbstractBoat` package and accepts exactly one of the three known
+render-state descriptors. See the [porting guide](gradle/neoforge-porting.md)
+for the negative probe and the [runtime checks](gradle/smoke-tests.md#neoforge-candidates)
+for beta-only pins and test scope.
 
 ## Server-Only Contract
 
