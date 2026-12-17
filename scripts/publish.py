@@ -3,11 +3,16 @@
 import argparse
 import hashlib
 import http.client
+import io
 import json
 import os
 import secrets
 import subprocess
+import tomllib
+import zipfile
 from pathlib import Path
+
+LOADERS = {"fabric": "Fabric", "neoforge": "NeoForge"}
 
 
 def properties(path):
@@ -18,11 +23,21 @@ def properties(path):
 
 
 def profiles(config, selected):
-    supported = config["supported_minecraft_version_profiles"].split(",")
-    names = [s.strip() for s in selected.split(",")] if selected.strip() else supported
-    if len(names) != len(set(names)) or not set(names) <= set(supported):
-        raise ValueError(f"Select each supported profile at most once from {supported}")
-    return {name: properties(f"gradle/version-profiles/{name}.properties") for name in names}
+    supported = {}
+    for name in config["supported_minecraft_version_profiles"].split(","):
+        supported[name] = dict(properties(f"gradle/version-profiles/{name}.properties"), loader="fabric")
+    for label, profile in json.loads(Path("modules/neoforge/profiles.json").read_bytes()).items():
+        if profile.get("release") is not True:
+            continue
+        key = f"neoforge-{label}"
+        if key in supported or profile["anchor"] not in profile["runtimes"]:
+            raise ValueError(f"Invalid NeoForge profile {key}")
+        supported[key] = dict(profile, loader="neoforge", profile_id=key, range=label,
+                              modrinth_game_versions=",".join(profile["runtimes"]))
+    names = [s.strip() for s in selected.split(",")] if selected.strip() else list(supported)
+    if len(names) != len(set(names)) or not set(names) <= supported.keys():
+        raise ValueError(f"Select each supported profile at most once from {list(supported)}")
+    return {name: supported[name] for name in names}
 
 
 def token(store):
@@ -61,8 +76,8 @@ def request(store, path, content_type=None, body=None, *, public=False):
         conn.close()
 
 
-def curseforge_ids(catalog, versions):
-    labels = {"Fabric", "Client", "Server", *versions}
+def curseforge_ids(catalog, versions, loaders=("fabric",)):
+    labels = {"Client", "Server", *versions, *(LOADERS[loader] for loader in loaders)}
     found = {}
     for item in catalog:
         name = item["name"]
@@ -80,17 +95,21 @@ def curseforge_ids(catalog, versions):
 
 
 def curseforge_metadata(data, ids, fabric_api_id, profile):
-    labels = [*data["game_versions"], "Fabric", "Client", "Server"]
-    return {
-        "displayName": f"Bigger Boats {data['version_number'].split('+')[0]} ({profile})",
+    [loader] = data["loaders"]
+    labels = [*data["game_versions"], LOADERS[loader], "Client", "Server"]
+    display = profile if loader == "fabric" else f"NeoForge {profile.removeprefix('neoforge-')}"
+    metadata = {
+        "displayName": f"Bigger Boats {data['version_number'].split('+')[0]} ({display})",
         "gameVersions": [ids[name] for name in labels],
         "releaseType": data["version_type"],
         "changelog": data["changelog"],
         "changelogType": "markdown",
-        "relations": {"projects": [{
-            "slug": "fabric-api", "projectID": int(fabric_api_id), "type": "requiredDependency"
-        }]},
     }
+    if loader == "fabric":
+        metadata["relations"] = {"projects": [{
+            "slug": "fabric-api", "projectID": int(fabric_api_id), "type": "requiredDependency"
+        }]}
+    return metadata
 
 
 def multipart(field, metadata, filename, jar):
@@ -109,16 +128,83 @@ def multipart(field, metadata, filename, jar):
     return f"multipart/form-data; boundary={boundary}", body
 
 
-def validated(config, selection, root, channel, status):
+def release_notes(config, loader="fabric"):
     version = config["mod_version"]
-    notes = Path(f"gradle/release-notes/{version}.md").read_text(encoding="utf-8").strip()
+    path = Path(f"gradle/release-notes/{version}.md")
+    # A newly added loader can have different install instructions from an already shipped file.
+    override = path.parent / "neoforge" / path.name
+    if loader == "neoforge" and override.is_file():
+        path = override
+    notes = path.read_text(encoding="utf-8").strip()
     if not notes:
         raise ValueError("Empty release notes")
+    return notes
+
+
+def neoforge_plan(config, profile, folder, channel, status):
+    """Check the release build on the worker and again from the downloaded artifact."""
+    pid, label = profile["profile_id"], profile["range"]
+    version = config["mod_version"]
+    filename = f"{config['archives_base_name']}-neoforge-mc{label}-{version}.jar"
+    jar = (folder / "release" / pid / filename).read_bytes()
+    logs = folder / "smoke-logs" / pid
+    report = json.loads((logs / "report.json").read_bytes())
+    checks = [{"minecraft": mc, "neoforge": pin, "side": side, "passed": True}
+              for mc, pin in profile["runtimes"].items() for side in ("server", "client")]
+    if (report["profile"] != label or report["sha256"] != hashlib.sha256(jar).hexdigest()
+            or report["checks"] != checks):
+        raise ValueError(f"Missing or mismatched NeoForge smoke results for {pid}")
+    for check in checks:
+        side, game = check["side"], check["minecraft"]
+        log = (logs / f"{game}-{side}.log").read_text(errors="replace")
+        if f"BIGGERBOATS_NEOFORGE_{side.upper()}_PASS" not in log:
+            raise ValueError(f"Missing {side} pass marker for {pid} on {game}")
+
+    games = list(profile["runtimes"])
+    with zipfile.ZipFile(io.BytesIO(jar)) as archive:
+        packaged = []
+        if "fabric.mod.json" in archive.namelist():
+            raise ValueError(f"Unexpected Fabric metadata in {pid}")
+        for path in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+            if path.endswith("/mods.toml") and path not in archive.namelist():
+                continue
+            metadata = tomllib.loads(archive.read(path).decode())
+            [mod] = metadata["mods"]
+            if mod["modId"] != "biggerboats" or mod["version"] != version:
+                raise ValueError(f"Wrong mod or version in {pid}")
+            deps = {d["modId"]: d["versionRange"] for d in metadata["dependencies"]["biggerboats"]}
+            if set(deps) != {"minecraft", "neoforge"}:
+                raise ValueError(f"Wrong dependencies in {pid}")
+            packaged.extend(deps["minecraft"].split(","))
+        if sorted(packaged) != sorted(f"[{game}]" for game in games):
+            raise ValueError(f"Unexpected Minecraft versions in {pid}")
+
+    data = {
+        "name": f"Bigger Boats {version} for Minecraft {label} (NeoForge)",
+        "version_number": f"{version}+neoforge-mc{label}",
+        "project_id": config["modrinth_project_id"],
+        "game_versions": games, "loaders": ["neoforge"], "dependencies": [],
+        "changelog": release_notes(config, "neoforge"), "version_type": channel, "requested_status": status,
+        "featured": False, "file_parts": ["file"], "primary_file": "file",
+    }
+    plan = {"profile_id": pid, "metadata": data, "file": filename, "sha512": hashlib.sha512(jar).hexdigest()}
+    return plan, jar
+
+
+def validated(config, selection, root, channel, status):
+    version = config["mod_version"]
+    notes = release_notes(config)
     jars = []
     for name, profile in selection.items():
         folder = root / f"validated-{name}"
         [plan] = json.loads((folder / "modrinth/upload-plan.json").read_text(encoding="utf-8"))
         pid = profile["profile_id"]
+        if profile["loader"] == "neoforge":
+            expected, jar = neoforge_plan(config, profile, folder, channel, status)
+            if plan != expected:
+                raise ValueError(f"Unexpected NeoForge upload plan for {pid}")
+            jars.append((pid, plan["metadata"], plan["file"], jar))
+            continue
         filename = f"{config['archives_base_name']}-{version}.jar"
         jar = (folder / "release" / pid / filename).read_bytes()
         data = plan["metadata"]
@@ -145,7 +231,8 @@ def preflight(selection, stores):
     ids = {}
     if "curseforge" in stores:
         games = [v for p in selection.values() for v in p["modrinth_game_versions"].split(",")]
-        ids = curseforge_ids(request("curseforge", "/api/game/versions"), games)
+        loaders = {profile["loader"] for profile in selection.values()}
+        ids = curseforge_ids(request("curseforge", "/api/game/versions"), games, loaders)
         print("Resolved CurseForge labels", ids)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
         print("profiles=" + json.dumps(list(selection)), file=outputs)
@@ -165,7 +252,7 @@ def check_source(run_id, selection):
         raise ValueError("Recovery requires a completed main publish run in this repository")
     changes = subprocess.check_output(
         ["git", "diff", "--name-only", run["head_sha"], "HEAD"], text=True).splitlines()
-    allowed = {workflow, "scripts/publish.py", "scripts/test_publish.py",
+    allowed = {workflow, "scripts/publish.py", "scripts/test_publish.py", "scripts/test_neoforge_publishing.py",
                "gradle/modrinth-publishing.md", "TODO.md", "CHANGELOG.md"}
     if set(changes) - allowed:
         raise ValueError("Only publisher and release documentation changes are allowed for recovery")
@@ -180,7 +267,8 @@ def check_listed(config, jars):
     versions = request("modrinth", f"/v2/project/{config['modrinth_project_id']}/version", public=True)
     for pid, data, filename, jar in jars:
         matches = [v for v in versions if v["version_number"] == data["version_number"]
-                   and v["status"] == "listed" and v["version_type"] == data["version_type"]]
+                   and v["status"] == "listed" and v["version_type"] == data["version_type"]
+                   and v["loaders"] == data["loaders"] and sorted(v["game_versions"]) == sorted(data["game_versions"])]
         if len(matches) != 1:
             raise ValueError(f"Expected one listed Modrinth release for {pid}")
         [primary] = [f for f in matches[0]["files"] if f["primary"]]
@@ -197,7 +285,8 @@ def deliver(config, jars, stores, ids, publish):
         if "curseforge" in stores:
             cf = curseforge_metadata(data, ids, config["curseforge_fabric_api_project_id"], pid)
             route = f"/api/projects/{config['curseforge_project_id']}/upload-file"
-            uploads.append(("curseforge", pid, route, "metadata", cf, f"{filename[:-4]}-mc{pid}.jar", jar))
+            cf_name = filename if data["loaders"] == ["neoforge"] else f"{filename[:-4]}-mc{pid}.jar"
+            uploads.append(("curseforge", pid, route, "metadata", cf, cf_name, jar))
 
     output = Path("release-report")
     output.mkdir(exist_ok=True)
@@ -231,7 +320,7 @@ def deliver(config, jars, stores, ids, publish):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["check-source", "preflight", "dry-run", "publish"])
+    parser.add_argument("command", choices=["check-source", "preflight", "plan-neoforge", "dry-run", "publish"])
     args = parser.parse_args()
     config = properties("gradle.properties")
     selection = profiles(config, os.environ["RELEASE_PROFILES"])
@@ -246,14 +335,30 @@ def main():
         check_source(source, selection)
         return
     status = os.environ["REQUESTED_STATUS"]
+    channel = os.environ["VERSION_TYPE"]
+    if status not in {"listed", "draft", "unlisted"} or channel not in {"release", "beta", "alpha"}:
+        raise ValueError("Invalid release channel or visibility")
     if "curseforge" in stores and status != "listed":
         raise ValueError("For draft and unlisted uploads, select Modrinth only.")
     if args.command == "preflight":
+        release_notes(config)
+        if any(p["loader"] == "neoforge" for p in selection.values()):
+            release_notes(config, "neoforge")
         preflight(selection, stores)
+        return
+    if args.command == "plan-neoforge":
+        profile = selection[os.environ["PROFILE"]]
+        if profile["loader"] != "neoforge" or source:
+            raise ValueError("Expected a new NeoForge validation worker")
+        plan, _ = neoforge_plan(config, profile, Path("build"), channel, status)
+        output = Path("build/modrinth/upload-plan.json")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps([plan], indent=2) + "\n", encoding="utf-8")
+        print(f"Verified {plan['file']} SHA512 {plan['sha512']}")
         return
     if args.command == "publish" and os.environ.get("DRY_RUN") != "false":
         raise ValueError("Real uploads require explicit dry_run=false")
-    jars = validated(config, selection, Path("validated"), os.environ["VERSION_TYPE"], status)
+    jars = validated(config, selection, Path("validated"), channel, status)
     if source:
         check_listed(config, jars)
     deliver(config, jars, stores, json.loads(os.environ["CURSEFORGE_IDS"]), args.command == "publish")

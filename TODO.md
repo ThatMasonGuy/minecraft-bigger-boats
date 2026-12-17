@@ -6,8 +6,13 @@
   on push and pull request. NeoForge release builds use the shared version
   and separate output folders. Local development still defaults to candidate
   builds. The release launcher now exports per-game logs and a complete
-  client/server report for each exact jar. Next, validate those reports
-  and the loader metadata in the guarded publishing workflow.
+  client/server report for each exact jar. All 46 installed checks passed
+  with the release filenames and embedded version. The combined offline
+  rehearsal produced 12 plans with unchanged Fabric payloads.
+- The guarded workflow now selects both loaders, with loader-specific
+  dependencies and recovery. Next, verify the branch build, live catalog
+  resolution and both NeoForge profiles on the hosted dry run. Do not
+  treat the 1.1.1 rehearsal as a public release.
 - Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs

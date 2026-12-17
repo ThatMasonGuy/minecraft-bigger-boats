@@ -1,6 +1,12 @@
 # Changelog
 ## Unreleased
 
+- Wired the two NeoForge profiles into the guarded Modrinth and CurseForge
+  workflow for #7. Verify both kinds of TOML, per-game reports and exact jar
+  hashes. Resolve the selected loaders and keep Fabric API on Fabric only.
+  Added tests for mixed selections, upload metadata, integrity and recovery.
+  Separate NeoForge notes preserve the published Fabric 1.1.1 changelog.
+
 - Added a release mode to the installed NeoForge tests for #7. Check
   the release file, probe and all staged copies. Export logs and a
   complete report only after both sides pass on each pinned game.

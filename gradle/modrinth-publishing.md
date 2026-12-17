@@ -4,6 +4,31 @@ Use [Publish Modrinth and CurseForge](../.github/workflows/modrinth-publish.yml)
 in GitHub Actions. The existing workflow filename preserves the dispatch URL.
 Normal pushes and pull requests run the build and offline publisher tests.
 
+## Choose files for either loader
+
+Leave `release_profiles` empty for four Fabric and two NeoForge jars.
+For a subset, use the exact comma-separated selectors below. Each selector
+gets one validation job and one `validated-<selector>` artifact. The same
+file goes to both stores when `destination=both`.
+
+| Selector | Loader | Games | Modrinth version suffix |
+| --- | --- | ---: | --- |
+| `1.20-1.21.1` | Fabric | 9 | `+mc1.20-1.21.1` |
+| `1.21.2-1.21.8` | Fabric | 7 | `+mc1.21.2-1.21.8` |
+| `1.21.9-1.21.11` | Fabric | 3 | `+mc1.21.9-1.21.11` |
+| `26.1-26.4` | Fabric | 6 | `+mc26.1-26.4` |
+| `neoforge-1.20.2-1.21.1` | NeoForge | 7 | `+neoforge-mc1.20.2-1.21.1` |
+| `neoforge-1.21.2-26.4` | NeoForge | 16 | `+neoforge-mc1.21.2-26.4` |
+
+For a NeoForge-only rehearsal, use `dry_run=true`, `destination=both`
+and `release_profiles=neoforge-1.20.2-1.21.1,neoforge-1.21.2-26.4`.
+For a mixed run use, for example, `26.1-26.4,neoforge-1.21.2-26.4`.
+Duplicate or unknown names fail before the store lookup. NeoForge names
+come from the enabled [profiles](../modules/neoforge/profiles.json).
+The game list comes from the keys of `runtimes`, including the tested
+[beta loader builds](smoke-tests.md#neoforge-candidates). The workflow's
+`version_type` controls the mod's release channel independently.
+
 ## Setup
 
 Keep both tokens in repository Actions secrets. The CurseForge secret is a
@@ -11,7 +36,7 @@ Keep both tokens in repository Actions secrets. The CurseForge secret is a
 The account must have upload permission on Bigger Boats. The upload workflow
 uses the following project IDs from `gradle.properties`.
 
-| Store | Bigger Boats | Required Fabric API | Actions secret |
+| Store | Bigger Boats | Fabric API on Fabric files only | Actions secret |
 | --- | --- | --- | --- |
 | [Modrinth](https://modrinth.com/mod/bigger-boats) | `AqXkZezn` | `P7dR8mSH` | `MODRINTH_TOKEN` |
 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats) | `1866973` | `306612` | `CURSEFORGE_TOKEN` |
@@ -20,14 +45,15 @@ uses the following project IDs from `gradle.properties`.
 
 1. Set `mod_version`, update the supported profiles and add
    `gradle/release-notes/<mod_version>.md`. Both stores receive this Markdown.
+   For loader-specific instructions see [release notes](#release-notes).
 2. Run the workflow with `dry_run=true` and `destination=both`. Leave
    `release_profiles` empty for the full set. Use `version_type=release`
    and `requested_status=listed` for a public release. Beta and alpha are
    also supported. Draft and unlisted visibility require Modrinth only.
 3. Review the per-profile logs and the `release-report-<attempt>` artifact.
    The dry run only reads the CurseForge version catalog, which requires
-   its token. Check the exact game labels, loader, site IDs, Fabric API
-   dependency and changelog before publishing.
+   its token. Check the exact game labels, loader, site IDs, dependencies
+   and changelog before publishing.
 4. Dispatch again on the approved commit with `dry_run=false`. All selected
    profiles run again. The workflow sends the same tested bytes to each
    selected store. CurseForge filenames include the range to distinguish
@@ -42,20 +68,30 @@ uses the following project IDs from `gradle.properties`.
 ## How validation works
 
 The preflight step reads supported profile names and resolves every game
-label plus Fabric, Client and Server against CurseForge. Missing or
+label plus the selected loaders, Client and Server against CurseForge. Missing or
 ambiguous names fail the run. The catalog repeats each Minecraft label in
 categories 1 and 615. The resolver excludes both and uses the separate
-mod version type for each Minecraft line. Each matrix worker calls
+mod version type for each Minecraft line. A Fabric worker calls
 `publishModrinthDryRun`, which runs `publishValidation` for that profile.
-The worker builds one jar and launches it on every exact client and dedicated
-server. The workers receive no publishing secrets. Each validated artifact
-contains the jar, smoke logs and Gradle's upload plan including SHA-512.
+A NeoForge worker builds the release and test jars separately, installs
+only its pinned runtimes and runs [installed client and server checks](neoforge-porting.md#verify-the-exact-release-file)
+under Xvfb. The disposable CI server uses the same EULA setting as the
+Fabric smoke job. The seven-client diagnostic stays local.
+
+Neither worker receives publishing secrets. Its validated artifact contains
+the mod jar, launch logs and an upload plan including SHA-512. The NeoForge
+worker also saves a report of every exact game, loader pin and side. The
+worker and upload job compare this report to the checked-out profile,
+verify pass markers and match the jar SHA-256. They read the packaged TOML
+files together to check the mod version, dependencies and exact game list.
 
 Only after all selected workers pass does `scripts/publish.py` verify every
 downloaded artifact against the plan and checkout, prepare the store
-metadata and, on a real run, submit the files. Modrinth receives the Gradle
-payload. CurseForge receives its numeric game IDs, the same notes, a required
-Fabric API relation and the matching release channel. Send the relation's
+metadata and, on a real run, submit the files. Modrinth receives one
+loader per file. CurseForge receives the numeric IDs for that loader,
+the exact games, Client and Server. Both stores receive the same notes
+and release channel for a given jar. NeoForge has no Fabric API dependency.
+For Fabric, send the required CurseForge relation's
 `projectID` as the JSON integer `306612`. The live API rejects a quoted ID
 even though the upload documentation shows one.
 
@@ -80,13 +116,15 @@ even though the upload documentation shows one.
 - Recovery requires a completed manual publish run on this repository's
   `main`, a successful validation job for every selected profile, and
   unexpired artifacts. Only publisher and release documentation changes
-  may differ. Before submitting anything, check the Gradle plans as usual
-  and compare all SHA-512 hashes with the listed Modrinth primary files.
+  may differ. Before submitting anything, check the plans as usual
+  and compare loader, games, version, filename and SHA-512 against the
+  listed Modrinth primary files. Use the original selector including
+  `neoforge-` for NeoForge recovery.
   A missing or mismatched file stops the entire selection.
 - To test locally, run `python -B -m unittest discover -s scripts` with Python
-  3.11+ and `.\gradlew.bat publishModrinthDryRun` for the full local Gradle
-  validation. The existing explicitly confirmed Gradle `publishModrinth`
-  task remains Modrinth-only. Use the workflow for joint releases.
+  3.11+. The root `publishModrinthDryRun` and explicitly confirmed
+  `publishModrinth` Gradle tasks handle Fabric on Modrinth only.
+  Use the workflow for NeoForge and joint releases.
 
 ## Publish History
 
@@ -182,5 +220,9 @@ release notes and packaged classes.
 ## Release Notes
 
 The workflow reads `gradle/release-notes/<mod_version>.md` for both stores.
-Keep each file focused on user-visible changes and installation guidance.
-For example, see the [1.1.1 notes](release-notes/1.1.1.md).
+Keep installation guidance accurate for both loaders. A shared file is
+the default. If `gradle/release-notes/neoforge/<mod_version>.md` exists,
+both stores use it on the NeoForge files only. The
+[NeoForge rehearsal notes](release-notes/neoforge/1.1.1.md) leave the
+[published Fabric 1.1.1 notes](release-notes/1.1.1.md) intact. The
+rehearsal does not create a new version or update the project page.
