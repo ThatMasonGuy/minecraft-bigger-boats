@@ -31,6 +31,18 @@ sourceSets {
         }
     }
     test.java.srcDir "${repo}/src/test/java"
+    rideTest {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+// Only the isolated local multiplayer test installs this second mod.
+tasks.register('rideTestJar', Jar) {
+    group = 'verification'
+    description = 'Package the server observer for the vanilla multiplayer test.'
+    from sourceSets.rideTest.output
+    destinationDirectory = layout.buildDirectory.dir('probes')
+    archiveFileName = 'bigger-boats-ride-test.jar'
 }
 
 dependencies {

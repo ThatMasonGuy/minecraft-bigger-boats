@@ -83,6 +83,10 @@ GitHub Actions workflow, both storefronts and partial upload recovery.
 
 ## Build
 
+For the local NeoForge 1.21.1 prototype, follow the [porting and
+multiplayer test guide](gradle/neoforge-porting.md). The commands below
+build the released Fabric profiles.
+
 ```powershell
 .\gradlew.bat build --no-daemon --console=plain
 .\gradlew.bat buildAllVersions --no-daemon --console=plain

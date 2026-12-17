@@ -37,6 +37,9 @@ The [NeoForge 1.21.1 build](gradle/neoforge-porting.md) is a local
 prototype with a separate jar. It compiles the `1.20-1.21.1` vanilla
 mixins against NeoForge 21.1.268 using Java 21. The overlay's directory
 name describes source reuse. The NeoForge metadata only allows 1.21.1.
+With seven stock clients connected, six rode together. The seventh could
+board after the driver left and control passed to the second player.
+See the [test evidence](gradle/neoforge-porting.md#recorded-result-on-2026-12-17).
 No other NeoForge versions or publishing profiles are enabled.
 
 ## Server-Only Contract

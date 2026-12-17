@@ -1,6 +1,12 @@
 # Changelog
 ## Unreleased
 
+- Verified six simultaneous vanilla riders on a NeoForge 1.21.1 server
+  with a seventh client attempting to board (#7). Added a separate local
+  observer and a launcher that checks the stock client's files. Recorded
+  packet counts, seat spacing, overflow rejection and driver handoff in
+  the [porting guide](gradle/neoforge-porting.md).
+
 - Added an isolated ModDevGradle build for Minecraft 1.21.1 on NeoForge
   21.1.268 (#7). Reused the capacity and renderer mixins, checked the
   packaged jar and tested dedicated-server startup and configuration

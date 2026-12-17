@@ -6,7 +6,9 @@
   build uses the shared server configuration, geometry and 1.20–1.21.1
   mixins. The installed NeoForge 21.1.268 server generated the four-seat
   default and reloaded six on restart with only the prototype jar.
-  Next, prove six connected vanilla players can ride together.
+  Two local seven-client tests passed. Six stock clients rode together,
+  the seventh was blocked, and a seat opened when the driver exited.
+  Next, smoke-test the optional packaged NeoForge client on 1.21.1.
   Follow the [porting guide](gradle/neoforge-porting.md).
 - All four Fabric builds and the 1.21.1 packaged client and six-rider
   server checks passed locally on 2026-12-17 after the extraction.

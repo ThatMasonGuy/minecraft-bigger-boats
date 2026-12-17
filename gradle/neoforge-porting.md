@@ -104,3 +104,81 @@ the logging test dependency scoped to `testRuntimeOnly`.
 4. Set `maxPassengers=6` and restart. Confirm the startup log reports six
    and the file is unchanged. Check the log for missing mixin targets and
    client class errors even if the server appears to start.
+
+## Run the seven-client test
+
+Use the repository root for these commands. The first run needs Python
+3.10+, Java 21, a graphics session and enough memory for a 2 GiB server
+and seven 960 MiB client heaps plus the native game and OS. Allow about
+16 GiB free. The launcher supports x64 Windows and Linux layouts. The
+recorded run used Windows and Python 3.12.
+
+1. Run the focused Fabric smoke command above to populate Loom's 1.21.1
+   client, library and asset caches. Use the same `GRADLE_USER_HOME` for
+   the test. Set `JAVA_HOME_21_X64` or `JAVA_HOME` to a Java 21 JDK.
+2. Put the disposable server installation from the previous section in
+   `build/neo1211/server/`, or pass its folder with `--install <directory>`.
+   The test only copies its `libraries/` and accepted `eula.txt`.
+3. Build both jars and run the launcher. Seven small, muted game windows
+   can appear. No input, accounts or tokens are needed for the local test.
+
+```powershell
+.\gradlew.bat -p modules/neoforge clean build rideTestJar --no-daemon --console=plain
+python -B modules/neoforge/vanilla_ride_test.py
+```
+
+The [launcher](../modules/neoforge/vanilla_ride_test.py) verifies the
+pinned Mojang version manifest, client jar, libraries and asset index.
+Loom provides the cache only. All seven processes start the stock main
+class with their own game directories. The offline server binds to
+`127.0.0.1` on a temporary port. Keep this mode confined to a disposable
+local test. Each run leaves logs, a fresh world and the staged jars under
+`build/neo1211/ride-*/`. The launcher prints both jar hashes and stops its
+own processes on exit.
+
+### What the test measures
+
+- The server loads the packaged prototype from `build/libs` in the
+  NeoForge module. A separate [test mod](../modules/neoforge/src/rideTest)
+  from `build/probes` needs an explicit JVM flag and a loopback server.
+  It waits for seven named connections and places a vanilla boat on water.
+- The test supplies the right-click requests to the normal server packet
+  handler. It checks reach and leaves the vanilla capacity check in place.
+  Never use forced mounting or `/ride` to establish a capacity limit.
+- After six board, the seventh must stay on shore. For 100 ticks the
+  server checks the passenger order, driver, excluded player and live
+  connections. It also checks adjacent server positions are 0.6 blocks
+  apart. The driver exits and the seventh retries. The next rider takes
+  control and the same checks run for another 100 ticks.
+- In 1.21.1, `LocalPlayer.tick` sends player input while riding and vehicle
+  movement when controlling the boat. The observer requires at least ten
+  real input packets per rider and ten vehicle packets from the driver
+  in **each** window. It records counts in two `BIGGERBOATS_RIDERS` lines.
+  Recheck the packet semantics before adapting the observer to another version.
+
+Require exit code zero and `BIGGERBOATS_VANILLA_RIDE_TEST_PASS`. For
+failures, check `server/console.log` for the actual mod files, seat limit,
+seven joins and the first failed assertion. Check `BoatTestN/console.log`
+for the vanilla resource manager and the same loopback port. A missing
+cache file should be restored with the focused smoke command. Keep the
+hash checks intact.
+
+### Recorded result on 2026-12-17
+
+Two local runs passed with the same Bigger Boats jar for Minecraft 1.21.1,
+NeoForge 21.1.268 and Java 21. The clean repeat staggered attempts five
+ticks apart. All seven connections stayed live until the server stopped.
+
+| 100-tick interval | Riders | Input packets per rider | Driver and vehicle packets | On shore |
+| --- | --- | --- | --- | --- |
+| Full boat | 1–6 | 100–101 | Player 1 sent 101 | Player 7 |
+| After driver exit | 2–7 | 98–100 | Player 2 sent 98 | Player 1 |
+
+- Prototype SHA-256 `df374e4ed4d59d92b7461c77c2c2bf4e360c8f3bee77002d299a617b675d5504`
+- Stock client SHA-1 `30c73b1c5da787909b2f73340419fdf13b9def88`
+
+This establishes synchronized multiplayer riding with vanilla clients.
+The observer supplied interactions. Manual mouse input, steering around
+obstacles and the appearance of individual seats were outside this test.
+Stock clients can still draw overlapping passengers. Installing Bigger
+Boats on the client is optional for the visual changes.
