@@ -29,12 +29,31 @@ do not build or upload either file.
 - Widening only the old jar's metadata on a disposable copy failed on
   1.21.2. Mixin could no longer find `Boat.getMaxPassengers`. See the
   [split procedure](neoforge-porting.md#how-to-test-a-proposed-split).
-- On **1.21.1 only**, the first candidate also passed the
-  [seven-client test](neoforge-porting.md#run-the-seven-client-test).
-  The server supplied interactions. Six stock clients stayed aboard
-  for 100 ticks, the seventh took the vacated seat and the new driver
-  sent 98 vehicle packets over the next 100 ticks. This check does
-  not cover manual steering or the appearance of occupied boats.
+
+### Vanilla multiplayer
+
+The separate [seven-client test](neoforge-porting.md#run-the-seven-client-test)
+uses stock game processes. The server supplies interactions. Six clients
+ride for 100 ticks, the seventh takes the vacated seat and a new driver
+controls the boat for another 100 ticks. These tests do not cover manual
+steering or the appearance of occupied boats.
+
+| Minecraft | First login attempts | Rider replies per 100 ticks | Vehicle packets from drivers 1 and 2 |
+| --- | --- | --- | --- |
+| 1.21.1 | 7/7 | 100–101 input | 101, 100 |
+| 1.21.2 | 7/7 | 99–101 rotation | 100, 100 |
+| 1.21.8 | 7/7 | 98–101 rotation | 101, 98 |
+| 26.3 | 7/7 | 100 rotation | 100, 98 |
+| 26.4 diagnostic | 6/7, one reconnect | 98–100 rotation | 100, 100 |
+
+The first 26.4 run with the seven names on the allowlist admitted four
+clients. Three disconnected during configuration with a NeoForge
+`vanilla_filter` error. Repeating with a fresh world and an **empty
+mods directory** on 26.4.0.34-beta also admitted four and rejected three.
+In the diagnostic run, BoatTest2 reconnected before boarding. All ride
+assertions passed, and the launcher returned 2 to flag the failed login.
+Keep this version a candidate pending a reliable first login. See the
+[26.4 diagnostic](neoforge-porting.md#diagnose-264-logins).
 
 ## Live Gates
 

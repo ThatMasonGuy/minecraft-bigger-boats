@@ -6,11 +6,9 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.api.distmarker.Dist;
@@ -22,7 +20,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class RideTest {
     private static final Map<ServerPlayer, Integer> inputs = new HashMap<>();
     private static final Map<ServerPlayer, Integer> vehicleMoves = new HashMap<>();
-    private static Boat boat;
+    private static Entity boat;
+    public static final boolean ROTATION_PACKETS = RideBoat.ROTATION_PACKETS;
 
     private List<ServerPlayer> players;
     private int poolY;
@@ -108,7 +107,7 @@ public final class RideTest {
         for (int i = 0; i < players.size(); i++) {
             place(players.get(i), i);
         }
-        boat = new Boat(level, 0.5, poolY + 1, 0.5);
+        boat = RideBoat.create(level, poolY + 1);
         require(level.addFreshEntity(boat), "could not spawn boat");
     }
 
@@ -117,10 +116,11 @@ public final class RideTest {
     }
 
     private void interact(ServerPlayer player) {
-        require(!player.isPassenger() && player.canInteractWithEntity(boat, 0), "out of reach " + name(player));
+        double reach = player.entityInteractionRange();
+        require(!player.isPassenger() && boat.getBoundingBox().distanceToSqr(player.getEyePosition()) <= reach * reach,
+                "out of reach " + name(player));
         // Exercise normal reach and capacity checks. Forced mounting would bypass the limit.
-        player.connection.handleInteract(ServerboundInteractPacket.createInteractionPacket(
-                boat, false, InteractionHand.MAIN_HAND));
+        player.connection.handleInteract(RideBoat.interaction(boat));
     }
 
     private void checkSeats(int first, ServerPlayer outside) {
@@ -135,7 +135,7 @@ public final class RideTest {
         var cohort = players.subList(first, first + 6);
         for (var player : cohort) {
             int count = inputs.getOrDefault(player, 0);
-            require(count >= 10, "missing riding input from " + name(player) + " count=" + count);
+            require(count >= 10, "missing riding packets from " + name(player) + " count=" + count);
         }
         int moves = vehicleMoves.getOrDefault(driver, 0);
         require(moves >= 10, "missing vehicle packets from " + name(driver));
@@ -150,7 +150,7 @@ public final class RideTest {
     }
 
     private static String name(ServerPlayer player) {
-        return player.getGameProfile().getName();
+        return player.getScoreboardName();
     }
 
     private static void require(boolean condition, String message) {

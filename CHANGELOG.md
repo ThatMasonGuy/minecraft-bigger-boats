@@ -1,6 +1,13 @@
 # Changelog
 ## Unreleased
 
+- Extended the seven-client test to the second NeoForge jar. Pinned stock
+  client launch inputs, counted the rotation packets newer riders send
+  and verified driver transfer on 1.21.1, 1.21.2, 1.21.8 and 26.3.
+  Reproduced intermittent 26.4.0.34-beta
+  login failures on a separate server with no mods. Kept a ride that
+  requires reconnecting distinct from a clean multiplayer pass (#7).
+
 - Covered NeoForge 1.21.2 through 26.4 with a single 1.21.8 build for
   #7. Select the installed AbstractBoat package, preserve vanilla riding
   height and handle the three renderer signatures in one mixin. Verified

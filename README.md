@@ -86,8 +86,10 @@ GitHub Actions workflow, both storefronts and partial upload recovery.
 Two local NeoForge candidates cover `1.20.2-1.21.1` and `1.21.2-26.4`.
 See the [porting and test guide](gradle/neoforge-porting.md) for build
 commands, beta runtimes and verification. They use the same passenger
-configuration and need no Fabric API. The commands below build the
-released Fabric profiles.
+configuration and need no Fabric API. The 26.4 beta showed intermittent
+[vanilla login failures](gradle/smoke-tests.md#vanilla-multiplayer)
+even on a server with an empty mods folder. The commands below build
+the released Fabric profiles.
 
 ```powershell
 .\gradlew.bat build --no-daemon --console=plain

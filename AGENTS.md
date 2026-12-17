@@ -117,7 +117,7 @@ Examples of major boundaries for this project:
 - Keep local NeoForge candidates in `modules/neoforge/profiles.json` separate
   from the Fabric release profiles. Test the same jar on each listed
   NeoForge client and dedicated server. Document beta-only runtimes and
-  distinguish the installed tests from the 1.21.1 vanilla multiplayer test.
+  distinguish the installed tests from the seven-client vanilla ride tests.
 - Preserve server-side gameplay support while keeping client installation
   optional and visual-only.
 - Do not add new entities, items, recipes, blocks, or data files unless the

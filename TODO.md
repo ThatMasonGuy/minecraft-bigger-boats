@@ -8,12 +8,15 @@
   from 1.21.2 through 26.4. The old jar failed the 1.21.2 capacity hook.
   See the [checks and hashes](gradle/smoke-tests.md#neoforge-candidates).
 - Both anchors passed the shared tests and packaged client probe.
-  Seven stock clients repeated the six-rider test on 1.21.1 with the
-  first candidate. All four Fabric builds and the focused 1.21.1
-  client and six-rider server checks passed.
-- Before promoting NeoForge, review the nine beta pins, test multiplayer
-  with stock clients on the newer boat API and review occupied boats
-  visually. The release workflows and both storefronts remain Fabric-only.
+  All four Fabric builds and the focused 1.21.1 client and six-rider
+  server checks passed.
+- Seven stock clients completed the six-rider test on 1.21.1, 1.21.2,
+  1.21.8 and 26.3. On 26.4.0.34-beta the same test completed only after
+  one reconnect. Login failures also occurred with an empty mods folder.
+  See the [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
+- Next, retest vanilla logins when a new NeoForge 26.4 build is available.
+  Review the nine beta pins and the appearance of occupied boats before
+  promotion. The release workflows and both storefronts remain Fabric-only.
 
 ## Original 1.21.1 prototype
 

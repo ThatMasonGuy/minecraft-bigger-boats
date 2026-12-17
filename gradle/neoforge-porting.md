@@ -228,34 +228,45 @@ final hashes, runtime pins and observed limits.
 
 ## Run the seven-client test
 
-Use the repository root for these commands. The first run needs Python
-3.10+, Java 21, a graphics session and enough memory for a 2 GiB server
+Use the repository root for these commands. The five games need Python
+3.11+, Java 21 and 25, a graphics session and enough memory for a 2 GiB server
 and seven 960 MiB client heaps plus the native game and OS. Allow about
 16 GiB free. The launcher supports x64 Windows and Linux layouts. The
 recorded run used Windows and Python 3.12.
 
 1. Run the focused Fabric smoke command above to populate Loom's 1.21.1
    client, library and asset caches. Use the same `GRADLE_USER_HOME` for
-   the test. Set `JAVA_HOME_21_X64` or `JAVA_HOME` to a Java 21 JDK.
+   the test. Set `JAVA_HOME_21_X64` and `JAVA_HOME_25_X64` to the
+   corresponding JDK directories.
 2. Put the disposable server installation from the previous section in
    `build/neo1211/server/`, or pass its folder with `--install <directory>`.
-   The test only copies its `libraries/` and accepted `eula.txt`.
+   This is the default 1.21.1 installation. For the newer games run
+   `prepare.py` first. The launcher uses the selected server's `libraries/`
+   and the accepted `eula.txt` from the 1.21.1 test directory. Override
+   the latter with `--eula <file>` if needed.
 3. Build both jars and run the launcher. Seven small, muted game windows
    can appear. No input, accounts or tokens are needed for the local test.
 
 ```powershell
-.\gradlew.bat -p modules/neoforge clean build rideTestJar --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build rideTestJar "-Pneo_profile=1.20.2-1.21.1" --no-daemon --console=plain
 python -B modules/neoforge/vanilla_ride_test.py
+.\gradlew.bat -p modules/neoforge build rideTestJar "-Pneo_profile=1.21.2-26.4" --no-daemon --console=plain
+python -B modules/neoforge/vanilla_ride_test.py --game 1.21.2
+python -B modules/neoforge/vanilla_ride_test.py --game 1.21.8
+python -B modules/neoforge/vanilla_ride_test.py --game 26.3
+python -B modules/neoforge/vanilla_ride_test.py --game 26.4
 ```
 
 The [launcher](../modules/neoforge/vanilla_ride_test.py) verifies the
 Mojang launch metadata, client jar, libraries and asset index.
-Loom provides the cache only. All seven processes start the stock main
-class with their own game directories. The offline server binds to
-`127.0.0.1` on a temporary port. Keep this mode confined to a disposable
+Loom provides a download cache for 1.21.1. Newer versions use the
+original Mojang files from the installed matrix. All seven processes
+start the stock main class in separate game directories with no loader.
+The offline server binds to `127.0.0.1` on a temporary port and allowlists
+only the seven test names and UUIDs. Keep this mode confined to a disposable
 local test. Each run leaves logs, a fresh world and the staged jars under
-`build/neo1211/ride-*/`. The launcher prints both jar hashes and stops its
-own processes on exit.
+`build/neo1211/ride-*/` for 1.21.1 or `build/neo-matrix/ride-*/` otherwise.
+The launcher prints both jar hashes and stops its own processes on exit.
 
 ### What the test measures
 
@@ -271,11 +282,16 @@ own processes on exit.
   connections. It also checks adjacent server positions are 0.6 blocks
   apart. The driver exits and the seventh retries. The next rider takes
   control and the same checks run for another 100 ticks.
-- In 1.21.1, `LocalPlayer.tick` sends player input while riding and vehicle
-  movement when controlling the boat. The observer requires at least ten
-  real input packets per rider and ten vehicle packets from the driver
-  in **each** window. It records counts in two `BIGGERBOATS_RIDERS` lines.
-  Recheck the packet semantics before adapting the observer to another version.
+- In 1.21.1, `LocalPlayer.tick` sends player input while riding. In the
+  newer clients tested here, input is sent on changes. The riding
+  branch sends `ServerboundMovePlayerPacket.Rot` every tick. Check the
+  correct packet type while each player is aboard. In both cases require
+  at least ten replies per rider and ten vehicle packets from the driver
+  in **each** window. See the two `BIGGERBOATS_RIDERS` lines.
+- Recheck the bytecode of `LocalPlayer.tick` before adding another game.
+  Keep packet construction in the test mod. The 1.21.8 anchor has a
+  factory for interactions. The 26.3 and 26.4 packets are records, so the test
+  resolves its constructor at runtime. Both call the server handler.
 
 Require exit code zero and `BIGGERBOATS_VANILLA_RIDE_TEST_PASS`. For
 failures, check `server/console.log` for the actual mod files, seat limit,
@@ -283,6 +299,38 @@ seven joins and the first failed assertion. Check `BoatTestN/console.log`
 for the vanilla resource manager and the same loopback port. A missing
 cache file should be restored with the focused smoke command. Keep the
 hash checks intact.
+
+### Diagnose 26.4 logins
+
+On NeoForge 26.4.0.34-beta an empty allowlist blocked all connections.
+The launcher now writes only the seven local test UUIDs and names.
+With that setup some clients still disconnected during configuration.
+The server logged `Network Protocol Error` and either a duplicate
+`neoforge:vanilla_filter` handler or a missing handler in
+`NetworkFilters.cleanIfNecessary`. This happened before boarding.
+
+1. Keep the strict test above as the primary result. Save the full
+   server log and each client log. Record the player names and the
+   number of successful first joins before trying again.
+2. For a control, repeat on the same NeoForge pin in a fresh directory.
+   Use the same server properties with a fresh loopback port, the same
+   allowlist and accepted EULA. Leave `mods/` empty. Launch the same
+   seven stock clients two seconds apart. Count joins and configuration
+   failures, then stop the server. There is no ride observer in this test.
+3. To distinguish login failures from riding behavior, run the following
+   optional diagnostic with the candidate and observer restored.
+
+```powershell
+python -B modules/neoforge/vanilla_ride_test.py --game 26.4 --diagnose-rejoins
+```
+
+Only a pre-join configuration disconnect with the filter error qualifies.
+Each retry starts a stock client in a new `retry-*/BoatTestN` directory
+using the original identity. A failed ride or disconnect after joining
+still fails the test. Exit 2 means the ride succeeded after one or more
+failed logins. Require exit 0 without retries for a clean multiplayer pass.
+See the [recorded results](smoke-tests.md#vanilla-multiplayer) before
+using a newer NeoForge pin.
 
 ### Asset revisions and executable changes
 

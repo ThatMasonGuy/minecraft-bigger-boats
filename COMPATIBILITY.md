@@ -49,6 +49,11 @@ render-state descriptors. See the [porting guide](gradle/neoforge-porting.md)
 for the negative probe and the [runtime checks](gradle/smoke-tests.md#neoforge-candidates)
 for beta-only pins and test scope.
 
+The [vanilla multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer)
+are separate from the installed checks. On NeoForge 26.4.0.34-beta one
+client had to reconnect before the ride test could finish. An empty
+server with the same NeoForge version also had intermittent login failures.
+
 ## Server-Only Contract
 
 The server-side mod must:
