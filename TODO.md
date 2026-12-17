@@ -8,7 +8,9 @@
   default and reloaded six on restart with only the prototype jar.
   Two local seven-client tests passed. Six stock clients rode together,
   the seventh was blocked, and a seat opened when the driver exited.
-  Next, smoke-test the optional packaged NeoForge client on 1.21.1.
+  The optional client loaded that packaged jar and verified the renderer
+  and geometry through eight riders. Scope remains 1.21.1 only.
+  Next, account for asset index revisions in fresh game caches.
   Follow the [porting guide](gradle/neoforge-porting.md).
 - All four Fabric builds and the 1.21.1 packaged client and six-rider
   server checks passed locally on 2026-12-17 after the extraction.

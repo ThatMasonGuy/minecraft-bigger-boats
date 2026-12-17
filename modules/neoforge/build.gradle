@@ -34,6 +34,10 @@ sourceSets {
     rideTest {
         compileClasspath += sourceSets.main.compileClasspath
     }
+    clientSmoke {
+        // Compile the probe against the API, then load the actual mod from mods/.
+        compileClasspath += sourceSets.main.output
+    }
 }
 
 // Only the isolated local multiplayer test installs this second mod.
@@ -106,3 +110,45 @@ def verifyPrototypeJar = tasks.register('verifyPrototypeJar') {
     }
 }
 tasks.named('check') { dependsOn verifyPrototypeJar }
+
+def smokeDir = layout.buildDirectory.dir('smoke-client')
+def smokeMarker = smokeDir.map { it.file('client-passed.txt') }
+def stageClientJar = tasks.register('stageClientJar', Sync) {
+    dependsOn verifyPrototypeJar
+    from prototype
+    into smokeDir.map { it.dir('mods') }
+}
+
+neoForge {
+    addModdingDependenciesTo sourceSets.clientSmoke
+    mods {
+        biggerboats_client_probe {
+            sourceSet sourceSets.clientSmoke
+        }
+    }
+    runs {
+        smokeClient {
+            client()
+            sourceSet = sourceSets.clientSmoke
+            gameDirectory = smokeDir
+            systemProperty 'biggerboats.smokeJar', prototype.get().asFile.absolutePath
+            programArguments.addAll '--width', '640', '--height', '360'
+        }
+    }
+}
+
+tasks.named('runSmokeClient') {
+    dependsOn stageClientJar
+    timeout = java.time.Duration.ofMinutes(3)
+    doFirst {
+        java.nio.file.Files.deleteIfExists(smokeMarker.get().asFile.toPath())
+        smokeDir.get().file('options.txt').asFile.text =
+                'version:3955\nonboardAccessibility:false\nsoundCategory_master:0.0\nmaxFps:30\n'
+    }
+    doLast {
+        if (!smokeMarker.get().asFile.exists()) {
+            throw new GradleException('NeoForge client exited without completing the packaged jar checks.')
+        }
+        logger.lifecycle(smokeMarker.get().asFile.text)
+    }
+}

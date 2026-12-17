@@ -4,9 +4,11 @@ The supported matrix covers 25 stable Minecraft versions across four jars.
 All six stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
-For NeoForge 1.21.1, use the separate [seven-client test](neoforge-porting.md#run-the-seven-client-test).
-It checks actual vanilla client replies at six seats and after driver
-transfer. This local prototype check runs outside the Fabric release matrix.
+For NeoForge 1.21.1, use the [seven-client test](neoforge-porting.md#run-the-seven-client-test)
+and [optional client check](neoforge-porting.md#verify-the-optional-neoforge-client).
+They check actual vanilla client replies at six seats and after driver
+transfer, then verify the packaged client renderer. Both prototype checks
+run outside the Fabric release matrix.
 
 ## Live Gates
 

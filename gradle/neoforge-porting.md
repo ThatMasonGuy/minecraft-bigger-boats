@@ -182,3 +182,46 @@ The observer supplied interactions. Manual mouse input, steering around
 obstacles and the appearance of individual seats were outside this test.
 Stock clients can still draw overlapping passengers. Installing Bigger
 Boats on the client is optional for the visual changes.
+
+## Verify the optional NeoForge client
+
+Run from the repository root in a graphics session.
+
+```powershell
+.\gradlew.bat -p modules/neoforge clean build rideTestJar runSmokeClient --no-daemon --console=plain
+```
+
+The [ModDevGradle](https://github.com/neoforged/ModDevGradle) run uses
+`clientSmoke` as its development source set. Only the [test probe](../modules/neoforge/src/clientSmoke)
+loads from loose classes. `stageClientJar` copies the verified prototype
+into `modules/neoforge/build/smoke-client/mods/`. Keep that directory
+disposable. The task replaces its contents and writes test options.
+
+After 120 ticks at the title screen the probe asks NeoForge which file
+provided `biggerboats`, checks the path and compares its bytes with the
+build output. It looks for the injected stretch handler in `BoatRenderer`
+and exercises the length and seat calculations through eight passengers.
+On success it writes `client-passed.txt` and quits. The task clears stale
+markers, times out after three minutes and requires a fresh
+`BIGGERBOATS_NEOFORGE_CLIENT_PASS`. Check `build/smoke-client/logs/latest.log`
+in the module if startup fails.
+
+On 2026-12-17 this passed with the same jar as the multiplayer test.
+This check covers client startup and mixin application. A visual review
+of occupied boats in a world remains separate.
+
+## Reuse this sequence on another mod
+
+| Question | Evidence to keep with the port |
+| --- | --- |
+| What must a player still be able to do? | A concrete action, its expected result and an action that must fail. Include a replacement or reconnect if state is shared. |
+| Can the client stay vanilla? | List registries, mandatory payloads and client assets. Test a real unmodified client when that is part of the contract. |
+| What belongs to each loader? | Trace entry points, lifecycle events, config paths, mappings, metadata and mixin registration. Keep the gameplay decisions in shared code. |
+| What actually ran? | Record the game, loader, JDK, jar digest, mod list, positive and negative assertions, and what the test could not observe. |
+| Can one jar cover more versions? | Copy that jar unchanged into each exact runtime. Check metadata, method targets, client startup, dedicated startup and gameplay before claiming compatibility. |
+
+Keep test-only classes out of the public jar. Retain the existing
+loader's regression checks. Treat publishing as a later step with distinct
+loader metadata, validated artifacts and dependencies for each store.
+See the [compatibility playbook](compatibility-release-playbook.md) for
+the release workflow.
