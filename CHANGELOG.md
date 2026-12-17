@@ -1,6 +1,10 @@
 # Changelog
 ## Unreleased
 
+- Isolated the loader-independent server startup, configuration and
+  geometry for #7. Fabric delegates from its own initializer. Added a test
+  for reloading the shared config path on successive server starts.
+
 ## 1.1.1 - 2026-12-16
 
 - Released four Fabric jars for 25 stable versions from PR #9. Tagged

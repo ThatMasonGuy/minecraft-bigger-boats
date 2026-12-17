@@ -18,6 +18,8 @@ Read these files before making changes:
    description-page source copy.
 9. `gradle/compatibility-release-playbook.md` for the portable strategy borrowed
    from Inventory Sort and adapted to this simpler single-mod repo.
+10. [NeoForge porting guide](gradle/neoforge-porting.md) for the 1.21.1
+    prototype, shared sources and reusable multiplayer test procedure.
 
 After reading the docs, run `git status --short` before editing. Preserve any
 unrelated user changes.

@@ -2,6 +2,16 @@
 
 ## Current checkpoint
 
+- Issue #7 starts with a local NeoForge 1.21.1 prototype. The first
+  checkpoint separates server configuration and geometry from Fabric.
+  Next, package the NeoForge adapter and prove six connected vanilla
+  players can ride together before extending the version matrix.
+  Follow the [porting guide](gradle/neoforge-porting.md).
+- All four Fabric builds and the 1.21.1 packaged client and six-rider
+  server checks passed locally on 2026-12-17 after the extraction.
+
+## Released 1.1.1
+
 - Released Bigger Boats 1.1.1 on 2026-12-16. The annotated `v1.1.1` tag
   and [GitHub Release](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.1)
   point to `3b8a4043461c209d803158c71948b73c6f6d2aa2` from PR #9.
@@ -13,8 +23,6 @@
   after PR #10 fixed the numeric Fabric API dependency ID. The
   [release records](gradle/modrinth-publishing.md#publish-history) link
   each upload and document how to recover a partial release.
-- Next feature request is NeoForge support under #7. Keep it separate
-  from these Fabric jars.
 
 ## Released 1.1.0
 

@@ -92,6 +92,7 @@ loom {
 sourceSets {
 	main {
 		java {
+			srcDir "src/common/java"
 			srcDir "src/compat/${compat_group}/main/java"
 		}
 		resources {

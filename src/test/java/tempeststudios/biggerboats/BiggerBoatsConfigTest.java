@@ -17,6 +17,18 @@ class BiggerBoatsConfigTest {
     Path directory;
 
     @Test
+    void serverStartsReloadTheSharedConfigPath() throws IOException {
+        Path config = directory.resolve("bigger-boats.properties");
+        Files.writeString(config, "maxPassengers=6\n");
+        BiggerBoats.serverStarting(directory);
+        assertEquals(6, BiggerBoats.maxPassengers());
+        Files.delete(config);
+        BiggerBoats.serverStarting(directory);
+        assertEquals(4, BiggerBoats.maxPassengers());
+        assertTrue(Files.readString(config).contains("maxPassengers=4"));
+    }
+
+    @Test
     void createsDefaultAndReadsEditsOnSubsequentStarts() throws IOException {
         Path file = directory.resolve("bigger-boats.properties");
         assertEquals(4, BiggerBoatsConfig.loadMaxPassengers(file));

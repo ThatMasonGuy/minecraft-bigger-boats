@@ -95,6 +95,7 @@ src/compat/<compat_group>/client/java/
 src/compat/<compat_group>/client/resources/
 ```
 
-Keep shared behavior in `src/main/java` and `src/client/java`. Add compatibility
-sources only for target-specific APIs that cannot compile across the intended
-range.
+Both loader builds compile `src/common/java`. The root project's
+`src/main/java` and `src/client/java` contain Fabric entry points and test
+hooks. Keep Minecraft-specific code in the compatibility directories.
+See the [NeoForge porting guide](../neoforge-porting.md).
