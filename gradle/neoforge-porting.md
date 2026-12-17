@@ -62,7 +62,26 @@ anchor, class file target, source group and exact NeoForge runtime pins.
 Use `-Pneo_profile` to select one profile. Quote the whole argument in
 PowerShell. The default remains the 1.21.1 anchor. Each profile writes to
 `modules/neoforge/build/<profile>/`. The `-candidate` suffix keeps these
-unpublished files distinct from release downloads.
+unpublished files distinct from release builds.
+
+### Produce release jars
+
+The [push and PR workflow](../.github/workflows/build.yml) runs the four
+Fabric builds and a separate Gradle invocation per enabled NeoForge range.
+Only profiles with `"release": true` participate. A new experimental
+profile can stay in the same file without this flag. The Gradle project
+also checks the flag when `-Pneo_release=true` is requested.
+
+```powershell
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" -Pneo_release=true --project-cache-dir .gradle/neoforge-early --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4" -Pneo_release=true --project-cache-dir .gradle/neoforge-modern --no-daemon --console=plain
+```
+
+The release build uses the root `mod_version` in the filename and both
+TOML formats. Its only installable output goes directly to
+`build/release/neoforge-<range>/`. The test mod stays in the module's
+`build/<range>/probes/`. Never rename a candidate to remove its suffix.
+The embedded version and the file digest would still identify a candidate.
 
 The [NeoForge catalog](https://maven.neoforged.net/releases/net/neoforged/neoforge/)
 starts this loader family at Minecraft 1.20.2. Select the latest stable
@@ -120,7 +139,7 @@ Use `getClassNode(name)`. Asking for untransformed bytecode with
 In that negative test the server exited zero, but the third rider failed
 to board. Always check the functional marker and the loader log.
 
-## Add a second build without changing the release matrix
+## Keep the two Gradle projects independent
 
 The [NeoForge build](../modules/neoforge/build.gradle) uses the repository
 wrapper with its own settings. Gradle's `-p` selects the project before

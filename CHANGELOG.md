@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Added both NeoForge profiles to the fast Actions build for #7. An
+  explicit release flag selects the shared mod version and isolated
+  output folders. Candidate builds and test mods stay out of the
+  six-jar build artifact.
+
 - Extended the seven-client test to the second NeoForge jar. Pinned stock
   client launch inputs, counted the rotation packets newer riders send
   and verified driver transfer on 1.21.1, 1.21.2, 1.21.8 and 26.3.

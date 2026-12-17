@@ -2,7 +2,12 @@
 
 ## Current checkpoint
 
-- Issue #7 has two local [NeoForge candidates](modules/neoforge/profiles.json).
+- Issue #7 now builds four Fabric and two [NeoForge profiles](modules/neoforge/profiles.json)
+  on push and pull request. NeoForge release builds use the shared version
+  and separate output folders. Local development still defaults to candidate
+  builds. Next, run the installed probes against the actual release files
+  and add both profiles to the guarded publishing workflow.
+- Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs
   from 1.21.2 through 26.4. The old jar failed the 1.21.2 capacity hook.
@@ -15,8 +20,7 @@
   one reconnect. Login failures also occurred with an empty mods folder.
   See the [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
 - Next, retest vanilla logins when a new NeoForge 26.4 build is available.
-  Review the nine beta pins and the appearance of occupied boats before
-  promotion. The release workflows and both storefronts remain Fabric-only.
+  Keep the nine beta pins and visual test limits visible in release guidance.
 
 ## Original 1.21.1 prototype
 

@@ -21,7 +21,11 @@ def renderState = compat == 'renderState'
 def legacyGames = ['1.20.2', '1.20.3', '1.20.4']
 def oldToml = profile.runtimes.keySet().intersect(legacyGames)
 def newToml = profile.runtimes.keySet() - oldToml
-version = "${shared.mod_version}-candidate"
+def releaseBuild = providers.gradleProperty('neo_release').getOrElse('false').toBoolean()
+if (releaseBuild && profile.release != true) {
+    throw new GradleException("NeoForge profile ${neo_profile} is not enabled for release")
+}
+version = releaseBuild ? shared.mod_version : "${shared.mod_version}-candidate"
 base.archivesName = "${shared.archives_base_name}-neoforge-mc${neo_profile}"
 layout.buildDirectory = layout.projectDirectory.dir("build/${neo_profile}")
 
@@ -125,6 +129,9 @@ processResources {
 }
 
 jar {
+    if (releaseBuild) {
+        destinationDirectory = new File(repo, "build/release/neoforge-${neo_profile}")
+    }
     from(repo) {
         include 'LICENSE', 'LICENSE-GPL-3.0'
     }
