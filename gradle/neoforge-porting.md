@@ -128,7 +128,7 @@ python -B modules/neoforge/vanilla_ride_test.py
 ```
 
 The [launcher](../modules/neoforge/vanilla_ride_test.py) verifies the
-pinned Mojang version manifest, client jar, libraries and asset index.
+Mojang launch metadata, client jar, libraries and asset index.
 Loom provides the cache only. All seven processes start the stock main
 class with their own game directories. The offline server binds to
 `127.0.0.1` on a temporary port. Keep this mode confined to a disposable
@@ -163,16 +163,32 @@ for the vanilla resource manager and the same loopback port. A missing
 cache file should be restored with the focused smoke command. Keep the
 hash checks intact.
 
+### Asset revisions and executable changes
+
+Loom and NeoForm cached different revisions of asset index 17 during
+testing. Both listed the same client and libraries. `read_manifest` pins
+the SHA-256 of the game ID, main class, client download and complete
+library list in a fixed JSON encoding. It verifies the asset index ID
+separately and checks the cached index against its manifest SHA-1.
+Both revisions passed. Altering the main class, game ID, client hash,
+library list, index ID or index digest failed the corresponding check.
+
+When adapting this launcher, review those fields against the target
+version's official manifest before updating the digest. Also revisit
+native-library rules, the local cache layout, protocol packet handlers
+and game settings. An asset refresh alone can leave the game code unchanged.
+
 ### Recorded result on 2026-12-17
 
-Two local runs passed with the same Bigger Boats jar for Minecraft 1.21.1,
-NeoForge 21.1.268 and Java 21. The clean repeat staggered attempts five
+Three local runs passed with the same Bigger Boats jar for Minecraft 1.21.1,
+NeoForge 21.1.268 and Java 21. The final two runs staggered attempts five
 ticks apart. All seven connections stayed live until the server stopped.
+The table records the last run.
 
 | 100-tick interval | Riders | Input packets per rider | Driver and vehicle packets | On shore |
 | --- | --- | --- | --- | --- |
-| Full boat | 1–6 | 100–101 | Player 1 sent 101 | Player 7 |
-| After driver exit | 2–7 | 98–100 | Player 2 sent 98 | Player 1 |
+| Full boat | 1–6 | 100 | Player 1 sent 100 | Player 7 |
+| After driver exit | 2–7 | 98–100 | Player 2 sent 100 | Player 1 |
 
 - Prototype SHA-256 `df374e4ed4d59d92b7461c77c2c2bf4e360c8f3bee77002d299a617b675d5504`
 - Stock client SHA-1 `30c73b1c5da787909b2f73340419fdf13b9def88`

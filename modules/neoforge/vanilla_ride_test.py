@@ -17,7 +17,7 @@ MODULE = Path(__file__).resolve().parent
 WORK = MODULE.parents[1] / "build/neo1211"
 MC = "1.21.1"
 NEOFORGE = "21.1.268"
-MANIFEST_SHA1 = "d880a18e33c5cd5b89d659ea9534e2e401e65d42"
+LAUNCH_SHA256 = "8942e7efa0785fd42a821d673eec46ce824fa608de9aad70c2ecac88621c1dab"
 HOST = "127.0.0.1"
 WINDOWS = sys.platform == "win32"
 
@@ -28,12 +28,22 @@ def checked(path, sha1):
     return path
 
 
+def read_manifest(path):
+    # Mojang can refresh an asset index without changing any executable input.
+    manifest = json.loads(path.read_bytes())
+    inputs = [manifest["id"], manifest["mainClass"], manifest["downloads"]["client"], manifest["libraries"]]
+    encoded = json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(encoded).hexdigest() != LAUNCH_SHA256 or manifest["assetIndex"]["id"] != "17":
+        raise RuntimeError(f"Unexpected Minecraft {MC} launch metadata: {path}")
+    return manifest
+
+
 def vanilla_classpath():
     # Use Loom as a read-only download cache. Only Mojang's manifest supplies the classpath.
     cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")).resolve() / "caches"
     loom = cache / "fabric-loom"
     version = loom / MC
-    manifest = json.loads(checked(version / "mojang_minecraft_info.json", MANIFEST_SHA1).read_bytes())
+    manifest = read_manifest(version / "mojang_minecraft_info.json")
     client = checked(version / "minecraft-client.jar", manifest["downloads"]["client"]["sha1"])
     index = MC + "-" + manifest["assetIndex"]["id"]
     checked(loom / f"assets/indexes/{index}.json", manifest["assetIndex"]["sha1"])

@@ -1,6 +1,10 @@
 # Changelog
 ## Unreleased
 
+- Made the seven-client launcher tolerate Mojang asset index revisions
+  while pinning the executable inputs. Verified both cached manifests and
+  rejection of altered launch data (#7).
+
 - Added a NeoForge 1.21.1 client smoke task for #7. It verifies the
   staged jar path and bytes, the renderer mixin and geometry through
   eight riders. Documented the checks to carry over to other mods.

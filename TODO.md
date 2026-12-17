@@ -6,11 +6,16 @@
   build uses the shared server configuration, geometry and 1.20–1.21.1
   mixins. The installed NeoForge 21.1.268 server generated the four-seat
   default and reloaded six on restart with only the prototype jar.
-  Two local seven-client tests passed. Six stock clients rode together,
+  Three local seven-client tests passed. Six stock clients rode together,
   the seventh was blocked, and a seat opened when the driver exited.
   The optional client loaded that packaged jar and verified the renderer
   and geometry through eight riders. Scope remains 1.21.1 only.
-  Next, account for asset index revisions in fresh game caches.
+  The launcher accepts both observed asset index revisions while
+  checking the client and library hashes.
+- The next phase of #7 is to test the closest compatible NeoForge
+  runtimes before choosing release ranges. The prototype uses exact
+  dependency metadata. Keep the public matrix Fabric-only until the
+  additional runtime and publishing checks are in place.
   Follow the [porting guide](gradle/neoforge-porting.md).
 - All four Fabric builds and the 1.21.1 packaged client and six-rider
   server checks passed locally on 2026-12-17 after the extraction.
