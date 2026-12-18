@@ -63,7 +63,9 @@ uses the following project IDs from `gradle.properties`.
    exact publish SHA and push it. Create one GitHub Release linking both
    projects and their individual files. Verify download hashes, record
    run and file IDs, and commit updated evidence separately. Project pages
-   and galleries are maintained separately from file uploads.
+   and galleries are maintained separately from file uploads. Sync the
+   [project summary and description](modrinth-project-pages.md) to both
+   listings and check their public text and loader filters.
 
 ## How validation works
 
@@ -132,8 +134,8 @@ even though the upload documentation shows one.
 on `ec7c24bba316dbda1ef0abe9244b85b651ac68b3` passed with both NeoForge
 selectors, `destination=both`, `dry_run=true`, `version_type=release`
 and `requested_status=listed`. It kept `mod_version=1.1.1` for testing.
-The [installed checks](smoke-tests.md#release-build-evidence) include
-26.4 with the documented login caveat.
+The [installed checks](smoke-tests.md#release-build-evidence) passed on
+all 23 versions.
 
 The live CurseForge catalog returned `10150` for NeoForge, `9638` for
 Client and `9639` for Server. Keep resolving these IDs per dispatch.

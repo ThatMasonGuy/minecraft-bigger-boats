@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- Prepared 1.2.0 for issue #7 with [shared installation notes](gradle/release-notes/1.2.0.md)
+  for all six jars and [project copy](gradle/modrinth-project-pages.md)
+  for both stores. Next, check all 96 launches and 12 store plans in
+  a full rehearsal, merge the PR, then publish from the verified merge.
+  Record the release, file hashes and live listings separately.
+
+## NeoForge implementation
+
 - Issue #7 now builds four Fabric and two [NeoForge profiles](modules/neoforge/profiles.json)
   on push and pull request. NeoForge release builds use the shared version
   and separate output folders. Local development still defaults to candidate
@@ -26,10 +34,6 @@
   1.21.8 and 26.3. On 26.4.0.34-beta the same test completed only after
   one reconnect. Login failures also occurred with an empty mods folder.
   See the [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
-- For the next joint release, choose a new version, write shared installation
-  notes and dry-run all six selectors. Retest vanilla logins when a new
-  NeoForge 26.4 build is available. Keep the beta pins and visual test
-  limits visible in release guidance.
 
 ## Original 1.21.1 prototype
 

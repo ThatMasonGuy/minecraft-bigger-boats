@@ -13,8 +13,8 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-The public 1.1.1 release is for Fabric. The NeoForge builds are being
-validated for publication. Install only the jar for your loader and game.
+Bigger Boats 1.2.0 adds NeoForge support. Install one jar that matches
+your loader and Minecraft version. Existing settings carry over.
 
 - **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.
 - **NeoForge** needs the matching NeoForge loader. No Fabric API is needed.
@@ -64,22 +64,17 @@ local configuration. The optional client mod follows the actual rider count.
 - The implementation changes vanilla boat behavior in place; it does not create
   a separate bigger boat item.
 
-## Compatibility Notes
+## Choose your download
 
-Choose the Fabric jar that includes your Minecraft version.
+| Loader | Minecraft ranges (one jar per range) |
+| --- | --- |
+| Fabric | `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`, `26.1-26.4` |
+| NeoForge | `1.20.2-1.21.1`, `1.21.2-26.4` |
 
-- `1.20-1.21.1`
-- `1.21.2-1.21.8`
-- `1.21.9-1.21.11`
-- `26.1-26.4` covers the stable releases `26.1`, `26.1.1`, `26.1.2`,
-  `26.2`, `26.3` and `26.4`. Snapshot users can still download the
-  1.1.0 build for 26.3 Snapshot 1 from Modrinth.
-
-NeoForge has two ranges, `1.20.2-1.21.1` and `1.21.2-26.4`. Several games
-use beta loader builds. On NeoForge 26.4.0.34-beta, vanilla clients may
-need to reconnect during login. We reproduced the issue on a server
-with an empty mods folder. See the [compatibility table](COMPATIBILITY.md)
-and [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
+For example, on Minecraft 1.21.8 use `1.21.2-1.21.8` for Fabric or
+`1.21.2-26.4` for NeoForge. See the [compatibility table](COMPATIBILITY.md)
+for the exact versions. The [26.3 Snapshot 1 build](https://modrinth.com/mod/bigger-boats/version/xwaEJ0LW)
+remains available on 1.1.0.
 
 ## Publishing
 

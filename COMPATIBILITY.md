@@ -4,7 +4,7 @@ Four Fabric jars cover 25 stable Minecraft versions and two NeoForge jars
 cover 23 of those versions. Each packaged jar
 must pass both client and dedicated-server checks on every listed version.
 
-## Supported Release Profiles
+## Fabric release profiles
 
 | Profile | Compile anchor | Runtime versions | Compat group |
 | --- | --- | --- | --- |
@@ -36,8 +36,8 @@ must pass both client and dedicated-server checks on every listed version.
 
 The [NeoForge profiles](modules/neoforge/profiles.json) have their own
 anchors and pins. The [guarded workflow](gradle/modrinth-publishing.md#choose-files-for-either-loader)
-uses the `neoforge-` prefix for these jars. Public 1.1.1 files are still
-Fabric-only. Minecraft 1.20 and 1.20.1 have no NeoForge profile.
+uses the `neoforge-` prefix for these jars. NeoForge support starts with
+Bigger Boats 1.2.0. Minecraft 1.20 and 1.20.1 use Fabric.
 
 | Jar range | Anchor | Exact Minecraft versions |
 | --- | --- | --- |
@@ -52,9 +52,8 @@ for the negative probe and the [runtime checks](gradle/smoke-tests.md#neoforge-c
 for beta-only pins and test scope.
 
 The [vanilla multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer)
-are separate from the installed checks. On NeoForge 26.4.0.34-beta one
-client had to reconnect before the ride test could finish. An empty
-server with the same NeoForge version also had intermittent login failures.
+cover six riders and a seventh client attempting to board. These tests
+are separate from the installed client and server checks on every version.
 
 ## Server-Only Contract
 

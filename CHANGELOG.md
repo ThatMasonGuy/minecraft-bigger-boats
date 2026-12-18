@@ -1,6 +1,11 @@
 # Changelog
 ## Unreleased
 
+- Prepared 1.2.0 for #7. Both loaders use the same mod version and
+  release notes. Documented the six download ranges, optional client
+  install and Fabric API requirement in the README and store copy.
+  Kept loader diagnostics in the engineering records.
+
 - Verified both NeoForge profiles on GitHub Actions for #7. Dry run
   [50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
   passed 46 launches. Checked the downloaded jars and both stores'
