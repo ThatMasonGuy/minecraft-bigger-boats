@@ -1,5 +1,12 @@
 # Changelog
-## Unreleased
+## 1.2.1 - 2026-12-18
+
+- Merged [PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) and tagged
+  `69ce12457ce3991bc928c682965cb38090e4957f` as `v1.2.1` after the
+  [publish run 50204753150](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150). The two extended ranges passed 24 client and 24 dedicated-server
+  checks in both the rehearsal and the release. All four public downloads
+  matched the tested files. Updated both project descriptions and recorded
+  the [store IDs and checksums](gradle/modrinth-publishing.md#publish-history).
 
 - Prepared 1.2.1 for Minecraft 26.4.1. The 1.2.0 jars list exact games,
   so both modern profiles need updated metadata. Reused both compile

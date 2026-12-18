@@ -13,9 +13,9 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-For Minecraft 26.4.1, use Bigger Boats **1.2.1**. This update covers
-Fabric 26.1 through 26.4.1 and NeoForge 1.21.2 through 26.4.1. For the
-other four ranges, use [1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0).
+For Minecraft 26.4.1, use [Bigger Boats 1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.1).
+It covers Fabric 26.1 through 26.4.1 and NeoForge 1.21.2 through 26.4.1.
+For the other four ranges, use [1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0).
 Install one jar for your loader. Existing settings carry over.
 
 - **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.

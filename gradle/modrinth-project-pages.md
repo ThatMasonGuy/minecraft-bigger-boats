@@ -36,6 +36,11 @@ Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub iss
 
 ## Live Update Record
 
+- 2026-12-18. Updated both public descriptions for 26.4.1 and checked
+  the install instructions against the copy above. Verified both
+  [1.2.1 file pairs](modrinth-publishing.md#publish-history) and
+  confirmed CurseForge approved both files.
+
 - 2026-12-18. Published 1.2.0 on both stores. Verified the Modrinth summary,
   description, Fabric and NeoForge filters, optional client and required
   server. Confirmed all six files were approved in the CurseForge dashboard.

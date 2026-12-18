@@ -150,6 +150,41 @@ release records. No store received a file in either rehearsal.
 
 ## Publish History
 
+### 1.2.1 on 2026-12-18
+
+[PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) extended the existing Fabric and NeoForge jars to Minecraft 26.4.1.
+The annotated tag and [GitHub Release v1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.1) point to
+`69ce12457ce3991bc928c682965cb38090e4957f`. [Dry run 50201511207](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50201511207)
+used the same tree. Maven Central returned HTTP 429 during the first
+Fabric dependency download. Retried the failed job before publishing.
+The separate [tag build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50206975636) also needed a
+retry during dependency resolution. Neither retry repeated any upload.
+
+The [publish run 50204753150](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150) covered
+`26.1-26.4.1,neoforge-1.21.2-26.4.1` with `destination=both`,
+`version_type=release` and `requested_status=listed`.
+The other four profiles remain on 1.2.0. Both expanded ranges passed
+[all 48 launch checks](smoke-tests.md#publish-evidence).
+CurseForge resolved 26.4.1 as `17636`.
+
+| Loader | Minecraft | Modrinth | CurseForge |
+| --- | --- | --- | --- |
+| Fabric | 26.1–26.4.1 | [aEpghhVW](https://modrinth.com/mod/bigger-boats/version/aEpghhVW) | [10398694](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10398694) |
+| NeoForge | 1.21.2–26.4.1 | [72ZqawJR](https://modrinth.com/mod/bigger-boats/version/72ZqawJR) | [10398696](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10398696) |
+
+Both Modrinth versions were listed and both CurseForge files were
+approved. All four downloads matched the corresponding validated jar
+byte for byte. The [main build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204724876),
+dry run and release produced identical files for both profiles. All 19
+compiled classes matched the previous 1.2.0 downloads.
+
+#### 1.2.1 SHA-512 checksums
+
+- `26.1-26.4.1`
+  `dc692d62a6e913a60b28ecd1590a08305a12bd75f3265da69cb1f4625d1d7fc1562e8eb42286e1c115a5c4f7c93fdd5f04b02784b69e739dea108c0664f04ac4`
+- `neoforge-1.21.2-26.4.1`
+  `d893a988d7ee7ea8323b044149d961511d79897ef700412c0d49e7064995858569eb4e764bd77f121509079310c2b636810fb88b51e40e71168e7ec602848b6f`
+
 ### 1.2.0 on 2026-12-18
 
 [PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11) closed [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7).

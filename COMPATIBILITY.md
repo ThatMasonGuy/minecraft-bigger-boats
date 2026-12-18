@@ -29,9 +29,9 @@ on either loader. The four older ranges remain on 1.2.0. See the
   builds contained identical classes across the minor versions. A copy of
   the 26.1.2 jar with exact stable version metadata passed on all six and
   Fabric rejected 26.3 Snapshot 1. Use one release jar with the Fabric API
-  and Loader chosen by each exact runtime profile. The published 1.2.0
-  jar passed all six client and dedicated-server pairs in
-  [run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853).
+  and Loader chosen by each exact runtime profile. The published 1.2.1
+  jar passed all seven client and dedicated-server pairs in
+  [run 50204753150](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150).
 
 ## NeoForge release profiles
 

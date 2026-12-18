@@ -14,6 +14,11 @@ result for each exact Minecraft and NeoForge pair. The separate
 
 ### Release build evidence
 
+[Release 1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150) verified the same
+`neoforge-1.21.2-26.4.1` jar on 17 clients and 17 dedicated servers.
+Its SHA-256 is `0a0e9a69b7147aadc02daa8417ba31ba924efd0f1aa8e12d61afea3daba2b1a5`.
+For 1.20.2 through 1.21.1, see the 1.2.0 results below.
+
 The first joint release, 1.2.0, passed all 46 NeoForge checks in
 [publish run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853). Each server used six riders.
 The separate [vanilla multiplayer tests](#vanilla-multiplayer) were run
@@ -264,6 +269,13 @@ For the current group, use the selected commands below.
 ```
 
 ## Publish Evidence
+
+- 2026-12-18. Release 1.2.1 passed [dry run 50201511207](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50201511207)
+  and [publish run 50204753150](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150). Each run covered seven Fabric and 17 NeoForge versions
+  on both the client and dedicated server. Checked all 48 logs in each
+  run for seat geometry through eight, boarding, overflow rejection,
+  separated seats, driver control and remounting. Fabric used four seats
+  and NeoForge used six. See [both file pairs](modrinth-publishing.md#publish-history).
 
 - 2026-12-18. Bigger Boats 1.2.0 passed [dry run 50192996080](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50192996080)
   and [publish run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853).
