@@ -143,8 +143,8 @@ Examples of major boundaries for this project:
   folders and Modrinth version suffixes use each profile's `profile_id`, which
   can be broader than the file name.
 - Fabric profiles `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`
-  and `26.1-26.4` use the first three same-named source groups and `26.x`.
-- For Fabric, build one non-remapped Java 25 jar on 26.1.2 for the six stable
+  and `26.1-26.4.1` use the first three same-named source groups and `26.x`.
+- For Fabric, build one non-remapped Java 25 jar on 26.1.2 for the seven stable
   26.x versions. Use `minecraft_dependency=exact` and keep an exact smoke
   runtime file for each version with its own Loader and Fabric API. Add
   versions only after testing the same jar on each client and server.

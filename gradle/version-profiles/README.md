@@ -1,6 +1,6 @@
 # Minecraft Version Profiles
 
-Four Fabric release profiles cover 25 stable Minecraft versions. The exact
+Four Fabric release profiles cover 26 stable Minecraft versions. The exact
 runtime profiles keep each game's Fabric Loader, API and Java settings.
 
 Use [NeoForge profiles](../../modules/neoforge/profiles.json) and
@@ -31,9 +31,9 @@ we intentionally decide to publish more jars.
 
 ```properties
 minecraft_version_profile=1.21.11
-supported_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4
+supported_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4.1
 candidate_minecraft_version_profiles=
-smoke_test_required_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4
+smoke_test_required_minecraft_version_profiles=1.20-1.21.1,1.21.2-1.21.8,1.21.9-1.21.11,26.1-26.4.1
 ```
 
 The supported list controls build and publish planning. Live `ciValidation`
@@ -43,7 +43,7 @@ advertised version. The smoke-required list also checks recorded evidence.
 The first three release groups correspond to direct rendering, render states
 and render-state submission. The 1.20 jar targets Java 17 and also runs on
 Java 21 for Minecraft 1.20.5 through 1.21.1. Exact runtime profiles choose
-the JDK and Fabric API for the launched game. The `26.1-26.4` profile builds on
+the JDK and Fabric API for the launched game. The `26.1-26.4.1` profile builds on
 26.1.2 with `compat_group=26.x`. Keep separate smoke inputs for each
 runtime, even when only its Fabric API dependency changes.
 

@@ -11,7 +11,7 @@ testing before publishing.
 
 Treat each loader independently. The [NeoForge guide](neoforge-porting.md)
 shows how to share sources while using just two different build anchors
-for the 23 games that also have Fabric builds.
+for the 24 games that also have Fabric builds.
 
 ## Bigger Boats Drift Points
 

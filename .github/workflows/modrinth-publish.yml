@@ -15,7 +15,7 @@ on:
         default: both
         options: [both, modrinth, curseforge]
       release_profiles:
-        description: Comma-separated profiles, e.g. 26.1-26.4,neoforge-1.21.2-26.4 (empty selects both loaders)
+        description: Comma-separated profiles, e.g. 26.1-26.4.1,neoforge-1.21.2-26.4.1 (empty selects both loaders)
         required: false
         type: string
         default: ''

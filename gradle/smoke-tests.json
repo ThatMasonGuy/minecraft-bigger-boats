@@ -320,8 +320,8 @@
         }
       }
     },
-    "26.1-26.4": {
-      "profile_id": "26.1-26.4",
+    "26.1-26.4.1": {
+      "profile_id": "26.1-26.4.1",
       "game_versions": {
         "26.1": {
           "status": "pass",
@@ -409,6 +409,21 @@
           "method": "GitHub Actions release validation 50195356853",
           "github_run_id": "50195356853",
           "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "install_sets": [
+            "bigger-boats-client-only",
+            "bigger-boats-server-only"
+          ],
+          "markers": [
+            "BIGGERBOATS_SMOKE_TEST_PASS",
+            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS",
+            "BIGGERBOATS_SERVER_SMOKE_TEST_PASS"
+          ]
+        },
+        "26.4.1": {
+          "status": "pass",
+          "tested_at": "2026-12-18",
+          "method": "Local Windows smokeTestSelected with six seats",
+          "notes": "Packaged 1.2.1 client tested seat geometry through eight. Dedicated server passed at six riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"

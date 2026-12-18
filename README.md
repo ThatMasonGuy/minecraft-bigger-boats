@@ -13,9 +13,10 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-[Bigger Boats 1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0)
-adds NeoForge support. Follow the release link for direct downloads by
-loader and Minecraft version. Install one jar. Existing settings carry over.
+For Minecraft 26.4.1, use Bigger Boats **1.2.1**. This update covers
+Fabric 26.1 through 26.4.1 and NeoForge 1.21.2 through 26.4.1. For the
+other four ranges, use [1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0).
+Install one jar for your loader. Existing settings carry over.
 
 - **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.
 - **NeoForge** needs the matching NeoForge loader. No Fabric API is needed.
@@ -69,11 +70,11 @@ local configuration. The optional client mod follows the actual rider count.
 
 | Loader | Minecraft ranges (one jar per range) |
 | --- | --- |
-| Fabric | `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`, `26.1-26.4` |
-| NeoForge | `1.20.2-1.21.1`, `1.21.2-26.4` |
+| Fabric | `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`, `26.1-26.4.1` |
+| NeoForge | `1.20.2-1.21.1`, `1.21.2-26.4.1` |
 
 For example, on Minecraft 1.21.8 use `1.21.2-1.21.8` for Fabric or
-`1.21.2-26.4` for NeoForge. See the [compatibility table](COMPATIBILITY.md)
+`1.21.2-26.4.1` for NeoForge. See the [compatibility table](COMPATIBILITY.md)
 for the exact versions. The [26.3 Snapshot 1 build](https://modrinth.com/mod/bigger-boats/version/xwaEJ0LW)
 remains available on 1.1.0.
 

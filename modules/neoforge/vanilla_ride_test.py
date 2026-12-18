@@ -25,6 +25,7 @@ LAUNCH = {
     "1.21.8": ("26", "e621cbb21ebcfe50ad659c35a83c20b2c6b716cc2a1ca6c262a5d7845138a41b"),
     "26.3": ("34", "8086af871d40fb0caf67a5f5360504545f8ad1befc8b00ac761d903d35c8356d"),
     "26.4": ("36", "49135942ea4e80d1f6b1e121b6d810d995eb326fb9c33a0735fefe197526f6d3"),
+    "26.4.1": ("36", "75bffa290de1149670dc1a029b407a05f9927a62a1816c0b1f123278b9b18bc4"),
 }
 HOST = "127.0.0.1"
 WINDOWS = sys.platform == "win32"
@@ -171,7 +172,7 @@ def wait_for(server, log, marker, clients, timeout, reconnect=None):
             raise RuntimeError(f"Client rejected or disconnected early. Check {log}")
         failures = [line for line in output.splitlines() if "lost connection:" in line]
         for line in failures[handled:]:
-            # This diagnostic is restricted to a 26.4 configuration failure reproduced without mods.
+            # Only the pre-join NeoForge filter failure observed on 26.4 and 26.4.1.
             match = re.search(r"ServerConfigurationPacketListenerImpl\]: BoatTest([1-7]) .*"
                               r"lost connection: Network Protocol Error", line)
             filter_error = "VanillaConnectionNetworkFilter" in output or "neoforge:vanilla_filter" in output
@@ -195,15 +196,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", choices=LAUNCH, default="1.21.1")
     parser.add_argument("--diagnose-rejoins", action="store_true",
-                        help="Retry 26.4 filter failures before join. Exit 2 if any retries were needed.")
+                        help="Retry 26.4/26.4.1 filter failures before join. Exit 2 if any retries were needed.")
     parser.add_argument("--install", type=Path, help="Disposable NeoForge server installation")
     parser.add_argument("--eula", type=Path, help="Accepted EULA from a disposable test server")
     args = parser.parse_args()
     if sys.platform not in ("win32", "linux") or platform.machine().lower() not in ("amd64", "x86_64"):
         raise RuntimeError("This test launcher targets x64 Windows and Linux.")
     mc = args.game
-    if args.diagnose_rejoins and mc != "26.4":
-        parser.error("--diagnose-rejoins is only for the 26.4 login issue")
+    if args.diagnose_rejoins and mc not in {"26.4", "26.4.1"}:
+        parser.error("--diagnose-rejoins is only for the 26.4 and 26.4.1 login issue")
     [profile] = [key for key, data in PROFILES.items() if mc in data["runtimes"]]
     nf = PROFILES[profile]["runtimes"][mc]
     if mc == "1.21.1" and not os.environ.get("JAVA_HOME_21_X64"):
@@ -235,7 +236,7 @@ def main():
         if retries >= 14:
             raise RuntimeError("Too many failed logins")
         retries += 1
-        print(f"26.4 login failure for BoatTest{number}, reconnect {retries}", flush=True)
+        print(f"{mc} login failure for BoatTest{number}, reconnect {retries}", flush=True)
         old = clients[number - 1]
         if old.poll() is None:
             old.terminate()
@@ -247,7 +248,8 @@ def main():
 
     try:
         wait_for(process, log, "Done (", clients, 150)
-        wait_for(process, log, "Bigger Boats server started with maxPassengers=6.", clients, 10)
+        # 26.4.1 can spend more than ten seconds saving chunks after printing Done.
+        wait_for(process, log, "Bigger Boats server started with maxPassengers=6.", clients, 60)
         for folder in folders:
             clients.append(client(java, folder, port, classpath))
             time.sleep(2)

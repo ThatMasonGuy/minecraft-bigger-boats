@@ -1,8 +1,8 @@
 # Compatibility
 
-Four Fabric jars cover 25 stable Minecraft versions and two NeoForge jars
-cover 23 of those versions. Each packaged 1.2.0 jar passed both client
-and dedicated-server checks on every listed version. See the
+Four Fabric jars cover 26 stable Minecraft versions and two NeoForge jars
+cover 24 of those versions. Minecraft 26.4.1 requires Bigger Boats 1.2.1
+on either loader. The four older ranges remain on 1.2.0. See the
 [verified downloads](gradle/modrinth-publishing.md#publish-history).
 
 ## Fabric release profiles
@@ -12,7 +12,7 @@ and dedicated-server checks on every listed version. See the
 | `1.20-1.21.1` | `1.20` | `1.20` through `1.21.1` | `1.20-1.21.1` |
 | `1.21.2-1.21.8` | `1.21.8` | `1.21.2` through `1.21.8` | `1.21.2-1.21.8` |
 | `1.21.9-1.21.11` | `1.21.11` | `1.21.9` through `1.21.11` | `1.21.9-1.21.11` |
-| `26.1-26.4` | `26.1.2` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`, `26.4` | `26.x` |
+| `26.1-26.4.1` | `26.1.2` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`, `26.4`, `26.4.1` | `26.x` |
 
 ## Drift Surfaces
 
@@ -43,7 +43,7 @@ Bigger Boats 1.2.0. Minecraft 1.20 and 1.20.1 use Fabric.
 | Jar range | Anchor | Exact Minecraft versions |
 | --- | --- | --- |
 | `1.20.2-1.21.1` | 1.21.1 | 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1 |
-| `1.21.2-26.4` | 1.21.8 | 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+| `1.21.2-26.4.1` | 1.21.8 | 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 |
 
 The first jar uses the shared direct boat mixins. On 1.21.2 the old
 capacity injection failed on `Boat`. The second jar selects the installed

@@ -1,4 +1,17 @@
 # Changelog
+## Unreleased
+
+- Prepared 1.2.1 for Minecraft 26.4.1. The 1.2.0 jars list exact games,
+  so both modern profiles need updated metadata. Reused both compile
+  anchors and all existing gameplay and rendering code.
+- Made adjacent NeoForge ranges disjoint when a loader line starts at
+  build zero. Verified the generated ranges with the installed Maven
+  parser and tracked expanded TOML inputs for incremental builds.
+- Added the 26.4.1 Fabric runtime, NeoForge pin, launch checks and
+  stock client test inputs. Allowed time for the server to finish its
+  initial chunk saves before starting clients. Updated profile selectors,
+  publishing tests, download guidance and project copy.
+
 ## 1.2.0 - 2026-12-18
 
 - Merged [PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11) for #7. Published four Fabric and two NeoForge jars from

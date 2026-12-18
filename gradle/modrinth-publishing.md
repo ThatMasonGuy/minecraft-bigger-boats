@@ -16,13 +16,13 @@ file goes to both stores when `destination=both`.
 | `1.20-1.21.1` | Fabric | 9 | `+mc1.20-1.21.1` |
 | `1.21.2-1.21.8` | Fabric | 7 | `+mc1.21.2-1.21.8` |
 | `1.21.9-1.21.11` | Fabric | 3 | `+mc1.21.9-1.21.11` |
-| `26.1-26.4` | Fabric | 6 | `+mc26.1-26.4` |
+| `26.1-26.4.1` | Fabric | 7 | `+mc26.1-26.4.1` |
 | `neoforge-1.20.2-1.21.1` | NeoForge | 7 | `+neoforge-mc1.20.2-1.21.1` |
-| `neoforge-1.21.2-26.4` | NeoForge | 16 | `+neoforge-mc1.21.2-26.4` |
+| `neoforge-1.21.2-26.4.1` | NeoForge | 17 | `+neoforge-mc1.21.2-26.4.1` |
 
 For a NeoForge-only rehearsal, use `dry_run=true`, `destination=both`
-and `release_profiles=neoforge-1.20.2-1.21.1,neoforge-1.21.2-26.4`.
-For a mixed run use, for example, `26.1-26.4,neoforge-1.21.2-26.4`.
+and `release_profiles=neoforge-1.20.2-1.21.1,neoforge-1.21.2-26.4.1`.
+For a mixed run use, for example, `26.1-26.4.1,neoforge-1.21.2-26.4.1`.
 Duplicate or unknown names fail before the store lookup. NeoForge names
 come from the enabled [profiles](../modules/neoforge/profiles.json).
 The game list comes from the keys of `runtimes`, including the tested
