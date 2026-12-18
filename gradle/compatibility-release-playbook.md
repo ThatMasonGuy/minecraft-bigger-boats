@@ -9,6 +9,10 @@ Each supported profile should produce one jar from one compile anchor, list the
 exact Minecraft versions that jar is intended to support, and pass live smoke
 testing before publishing.
 
+Treat each loader independently. The [NeoForge guide](neoforge-porting.md)
+shows how to share sources while using just two different build anchors
+for the 23 games that also have Fabric builds.
+
 ## Bigger Boats Drift Points
 
 - Through 1.21.1, `Boat` and `BoatRenderer` handle the entity directly.
@@ -23,14 +27,17 @@ testing before publishing.
 
 Do not call a profile publish-ready until:
 
-- `buildRelease` passes for the profile
+- The profile passes Fabric `buildRelease` or the [NeoForge release build](neoforge-porting.md#produce-release-jars)
 - packaged metadata verifies the Bigger Boats id, icon, licenses, and mixins
-- client smoke prints `BIGGERBOATS_SMOKE_TEST_PASS`
-- dedicated-server smoke prints `BIGGERBOATS_SERVER_SMOKE_TEST_PASS`
+- Fabric client and server smoke print `BIGGERBOATS_SMOKE_TEST_PASS`
+  and `BIGGERBOATS_SERVER_SMOKE_TEST_PASS` respectively
+- NeoForge installed checks print `BIGGERBOATS_NEOFORGE_CLIENT_PASS`
+  and `BIGGERBOATS_NEOFORGE_SERVER_PASS` for every pin in the report
 - server checks print `BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS` on every version
 - neither launcher reports a missing Bigger Boats mixin target
 - release notes exist for the active `mod_version`
-- both store plans name only the tested versions and the same SHA-512
+- both store plans name only the tested versions, the correct loader and
+  the same SHA-512, with a required Fabric API relation only on Fabric
 
 See the [release guide](modrinth-publishing.md) for dry runs, verification
 and retrying a single storefront.

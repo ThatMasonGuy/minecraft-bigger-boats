@@ -15,7 +15,7 @@ on:
         default: both
         options: [both, modrinth, curseforge]
       release_profiles:
-        description: Optional comma-separated supported profiles (empty selects all)
+        description: Comma-separated profiles, e.g. 26.1-26.4,neoforge-1.21.2-26.4 (empty selects both loaders)
         required: false
         type: string
         default: ''
@@ -88,7 +88,7 @@ jobs:
       matrix:
         profile: ${{ fromJSON(needs.plan.outputs.profiles) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: ${{ startsWith(matrix.profile, 'neoforge-') && 120 || 60 }}
     env:
       SDL_VIDEO_FORCE_EGL: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -114,13 +114,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
-      - name: Build and launch the packaged jar on every declared client and server
+      - name: Build and launch Fabric on every declared client and server
+        if: ${{ !startsWith(matrix.profile, 'neoforge-') }}
         run: |
           chmod +x ./gradlew
           ./gradlew publishModrinthDryRun -Pbiggerboats_smoke_xvfb=true \
             "-Pmodrinth_release_profiles=$PROFILE" "-Pminecraft_version_profile=$PROFILE" \
             "-Pmodrinth_version_type=$VERSION_TYPE" "-Pmodrinth_requested_status=$REQUESTED_STATUS" \
             --no-daemon --console=plain
+      - name: Build and launch NeoForge on every declared client and server
+        if: startsWith(matrix.profile, 'neoforge-')
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          range=${PROFILE#neoforge-}
+          ./gradlew -p modules/neoforge build installedTestJar -Pneo_release=true \
+            "-Pneo_profile=$range" --project-cache-dir ".gradle/$PROFILE" --no-daemon --console=plain
+          python3 -B modules/neoforge/prepare.py --profile "$range" --jobs 2
+          # Match the existing Fabric smoke server's disposable CI configuration.
+          printf 'eula=true\n' > "$RUNNER_TEMP/eula.txt"
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 -B modules/neoforge/smoke.py \
+            "$range" --release --jobs 2 --eula "$RUNNER_TEMP/eula.txt"
+          python3 -B scripts/publish.py plan-neoforge
       - name: Save validated files and smoke logs
         uses: actions/upload-artifact@v4
         with:
@@ -140,6 +155,9 @@ jobs:
             build/smoke-logs/
             build/smoke-run/**/logs/
             build/smoke-run/**/crash-reports/
+            build/neo-matrix/installed/*/*.log
+            build/neo-matrix/smoke-*/**/console.log
+            build/neo-matrix/smoke-*/**/crash-reports/
 
   release:
     needs: [plan, validate]

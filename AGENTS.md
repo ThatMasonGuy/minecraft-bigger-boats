@@ -18,14 +18,15 @@ Read these files before making changes:
    description-page source copy.
 9. `gradle/compatibility-release-playbook.md` for the portable strategy borrowed
    from Inventory Sort and adapted to this simpler single-mod repo.
+10. [NeoForge porting guide](gradle/neoforge-porting.md) for the candidate
+    and release builds, installed matrix and reusable multiplayer test.
 
 After reading the docs, run `git status --short` before editing. Preserve any
 unrelated user changes.
 
 ## Project Workflow
 
-- Keep the repo in a clean checkpoint-driven state across the four
-  compatibility groups.
+- Keep focused checkpoints across the four Fabric and two NeoForge profiles.
 - After each major change or implementation step:
   1. Update `TODO.md` with completed work, current state, and next relevant task.
   2. Update `CHANGELOG.md` with repo-facing engineering history.
@@ -45,10 +46,15 @@ unrelated user changes.
     `.\gradlew.bat build "-Pminecraft_version_profile=<profile>" --no-daemon --console=plain`.
   - Full release validation after smoke tasks exist:
     `.\gradlew.bat ciValidation --no-daemon --console=plain`.
+  - The root Gradle commands cover Fabric. For NeoForge use the
+    [release build and installed checks](gradle/neoforge-porting.md#produce-release-jars).
+    A shared-code change needs both loaders. Use the guarded workflow for
+    full pre-publish validation.
 - Before any publish or dry run for a new `mod_version`, add a
   concise per-release note file at `gradle/release-notes/<mod_version>.md`.
   Both stores use these notes as the file changelog. Reserve `CHANGELOG.md`
-  for repository history.
+  for repository history. For loader-specific installation instructions,
+  see the [NeoForge notes override](gradle/modrinth-publishing.md#release-notes).
 - Keep Modrinth project-page copy in `gradle/modrinth-project-pages.md`. Version
   publishing uploads jars and per-version changelogs only; it does not update
   the project summary, description body, gallery, categories, or other
@@ -110,8 +116,14 @@ Examples of major boundaries for this project:
 
 ## Current Direction
 
-- Keep Bigger Boats as a small server-side-first Fabric mod with one public jar
-  per release compatibility profile.
+- Keep Bigger Boats server-side first with one jar per loader and release
+  compatibility profile. Only Fabric jars depend on Fabric API.
+- Keep NeoForge profiles in `modules/neoforge/profiles.json` separate
+  from the Fabric release profiles. Only `"release": true` enables a range
+  in Actions. Prefix its workflow selector with `neoforge-`. Keep new
+  candidates out of the upload plan. Test the same jar on each listed
+  NeoForge client and dedicated server. Document beta-only runtimes and
+  distinguish the installed tests from the seven-client vanilla ride tests.
 - Preserve server-side gameplay support while keeping client installation
   optional and visual-only.
 - Do not add new entities, items, recipes, blocks, or data files unless the
@@ -129,9 +141,9 @@ Examples of major boundaries for this project:
   `candidate_minecraft_version_profiles` list profile file names. Release
   folders and Modrinth version suffixes use each profile's `profile_id`, which
   can be broader than the file name.
-- Release profiles `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`
+- Fabric profiles `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`
   and `26.1-26.4` use the first three same-named source groups and `26.x`.
-- Build one non-remapped Java 25 jar on 26.1.2 for the six supported stable
+- For Fabric, build one non-remapped Java 25 jar on 26.1.2 for the six stable
   26.x versions. Use `minecraft_dependency=exact` and keep an exact smoke
   runtime file for each version with its own Loader and Fabric API. Add
   versions only after testing the same jar on each client and server.

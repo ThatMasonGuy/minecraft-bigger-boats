@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="LGPL-3.0-or-later"
+
+[[mods]]
+modId="biggerboats"
+version="${version}"
+displayName="Bigger Boats"
+displayURL="https://github.com/ThatMasonGuy/minecraft-bigger-boats"
+logoFile="assets/bigger-boats/icon.jpg"
+authors="Tempest Studios"
+description="Set the passenger limit for vanilla boats on the server. Optional client installation improves seating and stretches occupied boats."
+
+[[mixins]]
+config="bigger-boats.mixins.json"
+
+[[mixins]]
+config="bigger-boats.client.mixins.json"
+
+[[dependencies.biggerboats]]
+modId="neoforge"
+${required}
+versionRange="${neoforge_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.biggerboats]]
+modId="minecraft"
+${required}
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

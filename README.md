@@ -1,10 +1,10 @@
 # Bigger Boats
 
-Set how many riders fit in a vanilla Minecraft boat. Bigger Boats is a Fabric
-mod for Minecraft Java `1.20` and newer. Boats seat four by default. Starting
+Set how many riders fit in a vanilla Minecraft boat. Bigger Boats targets
+Minecraft Java on Fabric and NeoForge. Boats seat four by default. Starting
 with Bigger Boats `1.1.0`, you can choose a limit from one to eight.
 
-The mod is primarily server-side. Install it on a Fabric server and unmodded
+The mod is primarily server-side. Install it on the server and unmodded
 clients can still join and ride. Installing the same jar on the client improves
 the visual experience by spacing the extra passengers and stretching the boat
 model when three or more passengers are aboard.
@@ -13,8 +13,11 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-Install the Bigger Boats jar for your Minecraft version with a matching
-[Fabric API](https://modrinth.com/mod/fabric-api) build.
+Bigger Boats 1.2.0 adds NeoForge support. Install one jar that matches
+your loader and Minecraft version. Existing settings carry over.
+
+- **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.
+- **NeoForge** needs the matching NeoForge loader. No Fabric API is needed.
 
 ## Install Modes
 
@@ -61,20 +64,17 @@ local configuration. The optional client mod follows the actual rider count.
 - The implementation changes vanilla boat behavior in place; it does not create
   a separate bigger boat item.
 
-## Compatibility Notes
+## Choose your download
 
-Choose the Fabric jar that includes your Minecraft version.
+| Loader | Minecraft ranges (one jar per range) |
+| --- | --- |
+| Fabric | `1.20-1.21.1`, `1.21.2-1.21.8`, `1.21.9-1.21.11`, `26.1-26.4` |
+| NeoForge | `1.20.2-1.21.1`, `1.21.2-26.4` |
 
-- `1.20-1.21.1`
-- `1.21.2-1.21.8`
-- `1.21.9-1.21.11`
-- `26.1-26.4` covers the stable releases `26.1`, `26.1.1`, `26.1.2`,
-  `26.2`, `26.3` and `26.4`. Snapshot users can still download the
-  1.1.0 build for 26.3 Snapshot 1 from Modrinth.
-
-Minecraft's boat classes moved across these ranges, so Bigger Boats uses small
-compatibility overlays for the different package layouts. See
-`COMPATIBILITY.md` for details.
+For example, on Minecraft 1.21.8 use `1.21.2-1.21.8` for Fabric or
+`1.21.2-26.4` for NeoForge. See the [compatibility table](COMPATIBILITY.md)
+for the exact versions. The [26.3 Snapshot 1 build](https://modrinth.com/mod/bigger-boats/version/xwaEJ0LW)
+remains available on 1.1.0.
 
 ## Publishing
 
@@ -82,6 +82,10 @@ The [release guide](gradle/modrinth-publishing.md) covers the guarded
 GitHub Actions workflow, both storefronts and partial upload recovery.
 
 ## Build
+
+The push and PR workflow builds six jars. Follow the
+[NeoForge build and test guide](gradle/neoforge-porting.md#produce-release-jars)
+to reproduce both NeoForge builds. The following commands build Fabric.
 
 ```powershell
 .\gradlew.bat build --no-daemon --console=plain
@@ -94,7 +98,7 @@ Focused profile build:
 .\gradlew.bat build "-Pminecraft_version_profile=1.21.11" --no-daemon --console=plain
 ```
 
-Full validation, including client and dedicated-server smoke launches:
+Run the full Fabric client and dedicated-server validation with
 
 ```powershell
 .\gradlew.bat ciValidation --no-daemon --console=plain

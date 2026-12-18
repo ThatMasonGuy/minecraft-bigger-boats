@@ -2,6 +2,56 @@
 
 ## Current checkpoint
 
+- Prepared 1.2.0 for issue #7 with [shared installation notes](gradle/release-notes/1.2.0.md)
+  for all six jars and [project copy](gradle/modrinth-project-pages.md)
+  for both stores. Next, check all 96 launches and 12 store plans in
+  a full rehearsal, merge the PR, then publish from the verified merge.
+  Record the release, file hashes and live listings separately.
+
+## NeoForge implementation
+
+- Issue #7 now builds four Fabric and two [NeoForge profiles](modules/neoforge/profiles.json)
+  on push and pull request. NeoForge release builds use the shared version
+  and separate output folders. Local development still defaults to candidate
+  builds. The release launcher now exports per-game logs and a complete
+  client/server report for each exact jar. All 46 installed checks passed
+  with the release filenames and embedded version. The combined offline
+  rehearsal produced 12 plans with unchanged Fabric payloads.
+- The guarded workflow now selects both loaders, with loader-specific
+  dependencies and recovery. The [hosted NeoForge rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+  on `ec7c24b` passed all 23 installed client/server pairs and generated
+  [four verified store plans](gradle/modrinth-publishing.md#neoforge-dry-run).
+  No upload was requested. The public 1.1.1 release remains Fabric-only.
+- Candidate testing established the two NeoForge ranges.
+  The same Java 17 jar passed all seven installed clients and servers
+  from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs
+  from 1.21.2 through 26.4. The old jar failed the 1.21.2 capacity hook.
+  See the [checks and hashes](gradle/smoke-tests.md#neoforge-candidates).
+- Both anchors passed the shared tests and packaged client probe.
+  All four Fabric builds and the focused 1.21.1 client and six-rider
+  server checks passed.
+- Seven stock clients completed the six-rider test on 1.21.1, 1.21.2,
+  1.21.8 and 26.3. On 26.4.0.34-beta the same test completed only after
+  one reconnect. Login failures also occurred with an empty mods folder.
+  See the [multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer).
+
+## Original 1.21.1 prototype
+
+- Issue #7 starts with a local NeoForge 1.21.1 prototype. The standalone
+  build uses the shared server configuration, geometry and 1.20–1.21.1
+  mixins. The installed NeoForge 21.1.268 server generated the four-seat
+  default and reloaded six on restart with only the prototype jar.
+  Three local seven-client tests passed. Six stock clients rode together,
+  the seventh was blocked, and a seat opened when the driver exited.
+  The optional client loaded that packaged jar and verified the renderer
+  and geometry through eight riders. This first experiment covered 1.21.1.
+  The launcher accepts both observed asset index revisions while
+  checking the client and library hashes.
+- All four Fabric builds and the 1.21.1 packaged client and six-rider
+  server checks passed locally on 2026-12-17 after the extraction.
+
+## Released 1.1.1
+
 - Released Bigger Boats 1.1.1 on 2026-12-16. The annotated `v1.1.1` tag
   and [GitHub Release](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.1)
   point to `3b8a4043461c209d803158c71948b73c6f6d2aa2` from PR #9.
@@ -13,8 +63,6 @@
   after PR #10 fixed the numeric Fabric API dependency ID. The
   [release records](gradle/modrinth-publishing.md#publish-history) link
   each upload and document how to recover a partial release.
-- Next feature request is NeoForge support under #7. Keep it separate
-  from these Fabric jars.
 
 ## Released 1.1.0
 

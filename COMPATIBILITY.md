@@ -1,9 +1,10 @@
 # Compatibility
 
-The four Fabric jars cover 25 stable Minecraft versions. Each packaged jar
+Four Fabric jars cover 25 stable Minecraft versions and two NeoForge jars
+cover 23 of those versions. Each packaged jar
 must pass both client and dedicated-server checks on every listed version.
 
-## Supported Release Profiles
+## Fabric release profiles
 
 | Profile | Compile anchor | Runtime versions | Compat group |
 | --- | --- | --- | --- |
@@ -30,6 +31,29 @@ must pass both client and dedicated-server checks on every listed version.
   and Loader chosen by each exact runtime profile. The published 1.1.1
   jar passed all six client and dedicated-server pairs in
   [run 49742560259](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/49742560259).
+
+## NeoForge release profiles
+
+The [NeoForge profiles](modules/neoforge/profiles.json) have their own
+anchors and pins. The [guarded workflow](gradle/modrinth-publishing.md#choose-files-for-either-loader)
+uses the `neoforge-` prefix for these jars. NeoForge support starts with
+Bigger Boats 1.2.0. Minecraft 1.20 and 1.20.1 use Fabric.
+
+| Jar range | Anchor | Exact Minecraft versions |
+| --- | --- | --- |
+| `1.20.2-1.21.1` | 1.21.1 | 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1 |
+| `1.21.2-26.4` | 1.21.8 | 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
+
+The first jar uses the shared direct boat mixins. On 1.21.2 the old
+capacity injection failed on `Boat`. The second jar selects the installed
+`AbstractBoat` package and accepts exactly one of the three known
+render-state descriptors. See the [porting guide](gradle/neoforge-porting.md)
+for the negative probe and the [runtime checks](gradle/smoke-tests.md#neoforge-candidates)
+for beta-only pins and test scope.
+
+The [vanilla multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer)
+cover six riders and a seventh client attempting to board. These tests
+are separate from the installed client and server checks on every version.
 
 ## Server-Only Contract
 

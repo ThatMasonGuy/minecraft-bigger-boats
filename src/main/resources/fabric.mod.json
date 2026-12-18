@@ -12,7 +12,7 @@
   "icon": "assets/bigger-boats/icon.jpg",
   "environment": "*",
   "entrypoints": {
-    "main": ["tempeststudios.biggerboats.BiggerBoats"],
+    "main": ["tempeststudios.biggerboats.BiggerBoatsFabric"],
     "client": ["tempeststudios.biggerboats.BiggerBoatsClient"]
   },
   "mixins": [

@@ -1,6 +1,83 @@
 # Changelog
 ## Unreleased
 
+- Prepared 1.2.0 for #7. Both loaders use the same mod version and
+  release notes. Documented the six download ranges, optional client
+  install and Fabric API requirement in the README and store copy.
+  Kept loader diagnostics in the engineering records.
+
+- Verified both NeoForge profiles on GitHub Actions for #7. Dry run
+  [50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+  passed 46 launches. Checked the downloaded jars and both stores'
+  plans against the live CurseForge IDs and local hashes. No uploads.
+
+- Documented how to add the second loader to a guarded publishing
+  workflow, including profile filters, test scope and dependency checks.
+  Verified the live CurseForge catalog for both NeoForge ranges and
+  compared the combined plans to the successful 1.1.1 Fabric records.
+
+- Wired the two NeoForge profiles into the guarded Modrinth and CurseForge
+  workflow for #7. Verify both kinds of TOML, per-game reports and exact jar
+  hashes. Resolve the selected loaders and keep Fabric API on Fabric only.
+  Added tests for mixed selections, upload metadata, integrity and recovery.
+  Separate NeoForge notes preserve the published Fabric 1.1.1 changelog.
+
+- Added a release mode to the installed NeoForge tests for #7. Check
+  the release file, probe and all staged copies. Export logs and a
+  complete report only after both sides pass on each pinned game.
+  Added offline tests for partial runs, stale results and changed bytes.
+
+- Added both NeoForge profiles to the fast Actions build for #7. An
+  explicit release flag selects the shared mod version and isolated
+  output folders. Candidate builds and test mods stay out of the
+  six-jar build artifact.
+
+- Extended the seven-client test to the second NeoForge jar. Pinned stock
+  client launch inputs, counted the rotation packets newer riders send
+  and verified driver transfer on 1.21.1, 1.21.2, 1.21.8 and 26.3.
+  Reproduced intermittent 26.4.0.34-beta
+  login failures on a separate server with no mods. Kept a ride that
+  requires reconnecting distinct from a clean multiplayer pass (#7).
+
+- Covered NeoForge 1.21.2 through 26.4 with a single 1.21.8 build for
+  #7. Select the installed AbstractBoat package, preserve vanilla riding
+  height and handle the three renderer signatures in one mixin. Verified
+  the two candidates on 23 installed clients and 23 dedicated servers.
+  Documented the failed 1.21.2 boundary check and the nine beta pins.
+
+- Added installer-based NeoForge smoke tests with a separate test mod
+  and the same survival-player fixtures as Fabric. Included the legacy
+  pack metadata needed by 1.20.2 and 1.20.3, declared the minimum Mixin
+  version and passed every installed client and server through 1.21.1.
+
+- Added separate NeoForge anchor and runtime profiles for #7. Generate
+  both loader metadata formats where needed, compile the 1.21.1 anchor
+  to Java 17 bytecode and isolate each profile's outputs. The first
+  candidate passed the seven-client ride test again.
+
+- Made the seven-client launcher tolerate Mojang asset index revisions
+  while pinning the executable inputs. Verified both cached manifests and
+  rejection of altered launch data (#7).
+
+- Added a NeoForge 1.21.1 client smoke task for #7. It verifies the
+  staged jar path and bytes, the renderer mixin and geometry through
+  eight riders. Documented the checks to carry over to other mods.
+
+- Verified six simultaneous vanilla riders on a NeoForge 1.21.1 server
+  with a seventh client attempting to board (#7). Added a separate local
+  observer and a launcher that checks the stock client's files. Recorded
+  packet counts, seat spacing, overflow rejection and driver handoff in
+  the [porting guide](gradle/neoforge-porting.md).
+
+- Added an isolated ModDevGradle build for Minecraft 1.21.1 on NeoForge
+  21.1.268 (#7). Reused the capacity and renderer mixins, checked the
+  packaged jar and tested dedicated-server startup and configuration
+  reload. This prototype is outside the publishing workflow.
+
+- Isolated the loader-independent server startup, configuration and
+  geometry for #7. Fabric delegates from its own initializer. Added a test
+  for reloading the shared config path on successive server starts.
+
 ## 1.1.1 - 2026-12-16
 
 - Released four Fabric jars for 25 stable versions from PR #9. Tagged

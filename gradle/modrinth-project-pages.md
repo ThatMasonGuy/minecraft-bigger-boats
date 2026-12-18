@@ -1,45 +1,36 @@
-# Modrinth Project Page Copy
+# Bigger Boats project listings
 
-Maintain the summary and description here before syncing the live listing. Use
-only the contents of those sections, not the live update record.
-
-## Bigger Boats
-
-- Modrinth project name: `Bigger Boats`
-- Project ID: `AqXkZezn`
-- Icon: `src/main/resources/assets/bigger-boats/icon.jpg`
+Keep the summary and description in sync on [Modrinth](https://modrinth.com/mod/bigger-boats)
+(`AqXkZezn`) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats)
+(`1866973`). The [file workflow](modrinth-publishing.md) publishes the
+jars and their changelogs. Edit the listings separately. Copy the summary
+and the body between Description and Live Update Record, including the
+feedback link. The project icon is `src/main/resources/assets/bigger-boats/icon.jpg`.
 
 ## Summary
 
-Carry more players in the same vanilla Minecraft boat. Fabric server mod with optional client seating and visuals.
+Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric or NeoForge server. Players can join without the mod.
 
 ## Description
 
-Bigger Boats lets more players ride in the same boat in Minecraft Java multiplayer. Install it on your Fabric server and use the same vanilla boats you already have. No new boat items, recipes, or custom entities. Boats seat four by default.
+Take your whole crew across the water in the boat you already have. Bigger Boats lets four riders share a vanilla boat by default. You can choose any limit from one to eight, including the driver and mobs. There are no new items, recipes or boat types.
 
-Starting with Bigger Boats 1.1.0, set `maxPassengers` in `config/bigger-boats.properties` to a whole number from 1 to 8. For six seats, use `maxPassengers=6` and restart the server. In single-player, close and reopen the world.
+## Install Bigger Boats
 
-The server handles passenger capacity, so unmodded clients can still join and ride. Players using the optional client mod get better seat spacing and a longer boat model when three or more passengers are aboard. Boats with one or two passengers keep their vanilla look.
+Install one jar on your Minecraft Java server. Choose the file that matches your loader and Minecraft version.
 
-## Features
+- **Fabric** supports Minecraft 1.20 through 26.4. Install Fabric API for your Minecraft version too.
+- **NeoForge** supports Minecraft 1.20.2 through 26.4 starting with Bigger Boats 1.2.0. You only need NeoForge and Bigger Boats.
 
-- More seats in vanilla boats
-- Server-side gameplay support
-- Optional client-side visual polish
-- Normal one- and two-passenger boats stay visually normal
-- Dynamic client-side stretch for three or more passengers
-- No extra crafting recipes or replacement boat items
+Players can join and ride with a vanilla client. Installing Bigger Boats on the client is optional. With three or more riders, it spaces them along the boat and stretches the model to fit. Boats with one or two riders keep their vanilla look.
 
-## Install Note
+## Set up six seats
 
-For multiplayer, install Bigger Boats on the Fabric server. Clients do not need the mod to connect or ride, but installing it client-side improves how crowded boats look.
-
-Fabric API is required.
+Start the server once to create `config/bigger-boats.properties`. Set `maxPassengers=6` and restart the server. In single-player, open a world once to create the file, then close and reopen the world after editing it. Existing settings carry over when you update.
 
 ## Feedback and feature requests
 
-Is your Minecraft version missing, or is there a feature you’d like to see?
-[Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/new). Include the mod name and Minecraft version so I can look into it.
+Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/new) and include your Minecraft version and loader.
 
 ## Live Update Record
 

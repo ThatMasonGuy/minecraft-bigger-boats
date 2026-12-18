@@ -1,13 +1,93 @@
 # Smoke Tests
 
-The supported matrix covers 25 stable Minecraft versions across four jars.
+The supported Fabric matrix covers 25 stable Minecraft versions across four jars.
 All six stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
+## NeoForge release checks
+
+The two [enabled profiles](../modules/neoforge/profiles.json) require
+14 and 32 installed launches respectively. Follow the [release commands](neoforge-porting.md#verify-the-exact-release-file).
+Each report binds the jar and test mod hashes to a client and a server
+result for each exact Minecraft and NeoForge pair. The separate
+[vanilla multiplayer test](#vanilla-multiplayer) remains a diagnostic.
+
+### Release build evidence
+
+On 2026-12-18 in Brisbane, [Actions dry run 50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
+verified both release builds at `ec7c24b` on Ubuntu 24.04. Downloaded
+both artifacts and checked the 46 console logs against the reports.
+The files matched the local Windows builds and the [push build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186383752)
+byte for byte.
+
+| Workflow selector | Clients | Servers | Release jar SHA-256 |
+| --- | --- | --- | --- |
+| `neoforge-1.20.2-1.21.1` | 7/7 | 7/7 | `e5e4abd049f2f7fe4178c2897eb21936ede6993720673672e957c8ccafe40feb` |
+| `neoforge-1.21.2-26.4` | 16/16 | 16/16 | `d8cec0e8f804c5f5fc85c11e337458211e32ac53d7ffbc0792641f638f2f99c7` |
+
+The workers checked geometry through eight riders and six-player
+boarding, overflow rejection, spacing, driver control and remounting.
+This run did not repeat the seven-client test or publish any files.
+See [store plan verification](modrinth-publishing.md#neoforge-dry-run).
+
+## NeoForge candidates
+
+On 2026-12-17 both local candidates passed the [installed checks](neoforge-porting.md#test-installed-neoforge-clients-and-servers)
+with the [exact NeoForge pins](../modules/neoforge/profiles.json). These
+hashes identify the original local test jars. The release builds have
+different embedded versions and require new results for their own hashes.
+
+| Minecraft range | Clients | Servers | Candidate SHA-256 |
+| --- | --- | --- | --- |
+| 1.20.2–1.21.1 | 7/7 | 7/7 | `a1c90b8be2cf75a52b6dfa9348ad22a54f0aab1bfcd1c2416482679be2c80f66` |
+| 1.21.2–26.4 | 16/16 | 16/16 | `3c2d762109bea735ceb7886b3687aca249f3891c5f6fe4c104cdae8e828c2a12` |
+
+| NeoForge channel at test time | Minecraft versions |
+| --- | --- |
+| Stable (14) | 1.20.2, 1.20.4, 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3 |
+| Beta only (9) | 1.20.3, 1.20.5, 1.21.2, 1.21.6, 1.21.7, 1.21.9, 26.1, 26.1.1, 26.4 |
+
+- Each client reached the title screen, detected the injected renderer
+  and checked geometry through eight passengers. Each dedicated server
+  used temporary survival players to verify six seats, overflow rejection,
+  spacing, driver identity and remounting. Each side loaded the candidate
+  and a separate test mod. Both had to exit cleanly within three minutes.
+- Widening only the old jar's metadata on a disposable copy failed on
+  1.21.2. Mixin could no longer find `Boat.getMaxPassengers`. See the
+  [split procedure](neoforge-porting.md#how-to-test-a-proposed-split).
+
+### Vanilla multiplayer
+
+The separate [seven-client test](neoforge-porting.md#run-the-seven-client-test)
+uses stock game processes. The server supplies interactions. Six clients
+ride for 100 ticks, the seventh takes the vacated seat and a new driver
+controls the boat for another 100 ticks. These tests do not cover manual
+steering or the appearance of occupied boats.
+
+| Minecraft | First login attempts | Rider replies per 100 ticks | Vehicle packets from drivers 1 and 2 |
+| --- | --- | --- | --- |
+| 1.21.1 | 7/7 | 100–101 input | 101, 100 |
+| 1.21.2 | 7/7 | 99–101 rotation | 100, 100 |
+| 1.21.8 | 7/7 | 98–101 rotation | 101, 98 |
+| 26.3 | 7/7 | 100 rotation | 100, 98 |
+| 26.4 diagnostic | 6/7, one reconnect | 98–100 rotation | 100, 100 |
+
+The first 26.4 run with the seven names on the allowlist admitted four
+clients. Three disconnected during configuration with a NeoForge
+`vanilla_filter` error. Repeating with a fresh world and an **empty
+mods directory** on 26.4.0.34-beta also admitted four and rejected three.
+In the diagnostic run, BoatTest2 reconnected before boarding. All ride
+assertions passed, and the launcher returned 2 to flag the failed login.
+Include 26.4 in the installed release checks. Retest vanilla login on
+the next loader update using the [26.4 diagnostic](neoforge-porting.md#diagnose-264-logins).
+
 ## Live Gates
 
-`ciValidation` and `publishValidation` run both client and dedicated-server
-launch smoke tasks for every supported profile/game-version pair.
+The root `ciValidation` and `publishValidation` tasks run Fabric client
+and dedicated-server checks. The joint workflow also runs
+[NeoForge release checks](#neoforge-release-checks) when selected.
+An unfiltered run covers 25 Fabric and 23 NeoForge game versions on
+each side, for 96 launches.
 
 Client pass marker:
 
