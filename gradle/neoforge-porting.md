@@ -57,7 +57,7 @@ packaged Fabric jar on the same game version as the prototype. See the
 | Minecraft | Anchor | Mod bytecode | Runtime JDK | Boat API |
 | --- | --- | --- | --- | --- |
 | 1.20.2–1.21.1 | 1.21.1 | 17 | 17 through 1.20.4, then 21 | Direct boat and renderer |
-| 1.21.2–26.4 | 1.21.8 | 21 | 21 through 1.21.11, then 25 | Abstract boat and render state |
+| 1.21.2–26.4.1 | 1.21.8 | 21 | 21 through 1.21.11, then 25 | Abstract boat and render state |
 
 The [profile list](../modules/neoforge/profiles.json) records the compile
 anchor, class file target, source group and exact NeoForge runtime pins.
@@ -76,7 +76,7 @@ also checks the flag when `-Pneo_release=true` is requested.
 
 ```powershell
 .\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" -Pneo_release=true --project-cache-dir .gradle/neoforge-early --no-daemon --console=plain
-.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4" -Pneo_release=true --project-cache-dir .gradle/neoforge-modern --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4.1" -Pneo_release=true --project-cache-dir .gradle/neoforge-modern --no-daemon --console=plain
 ```
 
 The release build uses the root `mod_version` in the filename and both
@@ -93,8 +93,8 @@ graphics and EULA setup from the [installed test procedure](#test-installed-neof
 ```powershell
 python -B modules/neoforge/prepare.py --profile 1.20.2-1.21.1 --jobs 2
 python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --release --jobs 2
-python -B modules/neoforge/prepare.py --profile 1.21.2-26.4 --jobs 2
-python -B modules/neoforge/smoke.py 1.21.2-26.4 --release --jobs 2
+python -B modules/neoforge/prepare.py --profile 1.21.2-26.4.1 --jobs 2
+python -B modules/neoforge/smoke.py 1.21.2-26.4.1 --release --jobs 2
 ```
 
 Each worker needs one jar in its own release directory. Use a fresh
@@ -128,6 +128,14 @@ template for a jar spanning the change. Each file lists only its own
 games as a Maven union of exact versions. For each game, the tested
 NeoForge build sets the lower bound and the next version line is excluded.
 Only the pins have been exercised. Keep snapshots out of the game list.
+
+When the next NeoForge line begins at build zero, check Maven's version
+ordering. It sorts `26.4.1.0-beta` before `26.4.1`, so the original upper
+bound for the previous line overlapped the new lower bound. Both installed
+launches failed during mod discovery. Use the first pinned zero prerelease
+as the exclusive upper bound of the previous interval and the inclusive
+lower bound of the new one. Gradle tracks the expanded TOML fields as
+inputs so changing the range logic also invalidates cached metadata.
 
 ## How to test a proposed split
 
@@ -234,8 +242,8 @@ links. Windows was used for these tests. The scripts run from the root.
 python -B modules/neoforge/prepare.py --jobs 2
 .\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.2-1.21.1" --project-cache-dir modules/neoforge/.gradle/early --no-daemon --console=plain
 python -B modules/neoforge/smoke.py 1.20.2-1.21.1 --jobs 2
-.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4" --project-cache-dir modules/neoforge/.gradle/modern --no-daemon --console=plain
-python -B modules/neoforge/smoke.py 1.21.2-26.4 --jobs 2
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.21.2-26.4.1" --project-cache-dir modules/neoforge/.gradle/modern --no-daemon --console=plain
+python -B modules/neoforge/smoke.py 1.21.2-26.4.1 --jobs 2
 ```
 
 - Keep the Gradle project caches separate so switching profiles preserves
@@ -296,11 +304,12 @@ recorded run used Windows and Python 3.12.
 ```powershell
 .\gradlew.bat -p modules/neoforge build rideTestJar "-Pneo_profile=1.20.2-1.21.1" --no-daemon --console=plain
 python -B modules/neoforge/vanilla_ride_test.py
-.\gradlew.bat -p modules/neoforge build rideTestJar "-Pneo_profile=1.21.2-26.4" --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build rideTestJar "-Pneo_profile=1.21.2-26.4.1" --no-daemon --console=plain
 python -B modules/neoforge/vanilla_ride_test.py --game 1.21.2
 python -B modules/neoforge/vanilla_ride_test.py --game 1.21.8
 python -B modules/neoforge/vanilla_ride_test.py --game 26.3
 python -B modules/neoforge/vanilla_ride_test.py --game 26.4
+python -B modules/neoforge/vanilla_ride_test.py --game 26.4.1
 ```
 
 The [launcher](../modules/neoforge/vanilla_ride_test.py) verifies the
@@ -368,6 +377,7 @@ The server logged `Network Protocol Error` and either a duplicate
 
 ```powershell
 python -B modules/neoforge/vanilla_ride_test.py --game 26.4 --diagnose-rejoins
+python -B modules/neoforge/vanilla_ride_test.py --game 26.4.1 --diagnose-rejoins
 ```
 
 Only a pre-join configuration disconnect with the filter error qualifies.
@@ -456,8 +466,8 @@ of occupied boats in a world remains separate.
 
 1. Keep the original loader's selectors stable. Give the new loader a
    distinct prefix in job names, validation artifacts, receipts and
-   recovery filters. Here `neoforge-1.21.2-26.4` identifies the workflow
-   selection and `1.21.2-26.4` identifies the standalone build.
+   recovery filters. Here `neoforge-1.21.2-26.4.1` identifies the workflow
+   selection and `1.21.2-26.4.1` identifies the standalone build.
 2. Pass the existing release version into the second build. Keep
    [test probes](../modules/neoforge/src/installedTest) outside the jar.
    Produce the store plan only after testing the same file on every pin.

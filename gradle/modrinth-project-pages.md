@@ -19,8 +19,10 @@ Take your whole crew across the water in the boat you already have. Bigger Boats
 
 Install one jar on your Minecraft Java server. Choose the file that matches your loader and Minecraft version.
 
-- **Fabric** supports Minecraft 1.20 through 26.4. Install Fabric API for your Minecraft version too.
-- **NeoForge** supports Minecraft 1.20.2 through 26.4 starting with Bigger Boats 1.2.0. You only need NeoForge and Bigger Boats.
+- **Fabric** supports Minecraft 1.20 through 26.4.1. Install Fabric API for your Minecraft version too.
+- **NeoForge** supports Minecraft 1.20.2 through 26.4.1. You only need NeoForge and Bigger Boats.
+
+For Minecraft 26.4.1, use Bigger Boats 1.2.1 on either loader.
 
 Players can join and ride with a vanilla client. Installing Bigger Boats on the client is optional. With three or more riders, it spaces them along the boat and stretches the model to fit. Boats with one or two riders keep their vanilla look.
 

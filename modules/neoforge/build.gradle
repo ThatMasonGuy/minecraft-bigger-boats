@@ -94,22 +94,27 @@ test {
 
 // Maven unions keep intervening snapshots and untested patches out of the game predicate.
 def tokensFor = { games, legacy ->
+    def pins = games.collect { profile.runtimes[it] }
     [version: project.version,
      loader_range: legacy ? '[1,3)' : '[3,)',
      required: legacy ? 'mandatory=true\ntype="required"' : 'type="required"',
      minecraft_range: games.collect { "[${it}]" }.join(','),
-     neoforge_range: games.collect { game ->
-         def pin = profile.runtimes[game]
+     neoforge_range: pins.collect { pin ->
          def parts = pin.tokenize('.').dropRight(1)
          parts[-1] = (parts.last().toInteger() + 1).toString()
-         "[${pin},${parts.join('.')})"
+         def nextLine = parts.join('.')
+         // Maven sorts 26.4.1.0-beta before 26.4.1. End the previous interval
+         // at that first prerelease so the two intervals cannot overlap.
+         def upper = pins.find { it.startsWith("${nextLine}.0-") } ?: nextLine
+         "[${pin},${upper})"
      }.join(',')]
 }
 def modern = tokensFor(newToml, false)
 def legacy = tokensFor(oldToml, true)
 processResources {
     inputs.file('profiles.json')
-    inputs.property('modVersion', project.version)
+    inputs.property('modernMetadata', modern)
+    if (oldToml) inputs.property('legacyMetadata', legacy)
     from("${repo}/src/main/resources") {
         include 'bigger-boats*.mixins.json', 'assets/bigger-boats/icon.jpg'
         if (renderState) exclude 'bigger-boats.mixins.json'

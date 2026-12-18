@@ -19,7 +19,7 @@ class ReleaseSmokeTest(unittest.TestCase):
         module = root / "modules/neoforge"
         work = root / "build/neo-matrix"
         work.mkdir(parents=True)
-        self.profile = "1.21.2-26.4"
+        self.profile = "1.21.2-26.4.1"
         key = "neoforge-" + self.profile
         self.jar = root / "build/release" / key / f"bigger-boats-neoforge-mc{self.profile}-1.2.jar"
         self.probe = module / "build" / self.profile / "probes/bigger-boats-installed-test.jar"

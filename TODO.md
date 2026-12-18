@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+- Prepared 1.2.1 for Minecraft 26.4.1 on Fabric and NeoForge. Both
+  [packaged builds](gradle/smoke-tests.md#local-evidence) passed locally
+  on the new client and dedicated server. The compile anchors and
+  gameplay code are unchanged. The [seven-client diagnostic](gradle/smoke-tests.md#vanilla-multiplayer)
+  verified the full six-rider sequence after one pre-join reconnect.
+- Rehearse and publish only `26.1-26.4.1,neoforge-1.21.2-26.4.1`.
+  Verify all 48 launches, four store plans and the public downloads.
+  Leave the four older ranges on 1.2.0.
+
+## Released 1.2.0
+
 - Released 1.2.0 for Fabric and NeoForge on 2026-12-18. [PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11)
   closed [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7). The annotated tag and
   [GitHub Release v1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0) point to `88de0de1bfa48420fe2fff36f63a4bd5c081e5a8`.

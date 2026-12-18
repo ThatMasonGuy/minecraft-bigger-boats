@@ -80,13 +80,16 @@ versionRange="{','.join(f'[{game}]' for game in group)}"
                 publish.release_notes(self.config, "neoforge")
 
     def test_default_matrix_and_independent_filters(self):
-        self.assertEqual(set(self.neo), {"neoforge-1.20.2-1.21.1", "neoforge-1.21.2-26.4"})
+        self.assertEqual(set(self.neo), {"neoforge-1.20.2-1.21.1", "neoforge-1.21.2-26.4.1"})
         self.assertEqual(len(self.selection), 6)
-        self.assertEqual([len(p["runtimes"]) for p in self.neo.values()], [7, 16])
+        self.assertEqual([len(p["runtimes"]) for p in self.neo.values()], [7, 17])
         self.assertEqual(len({p["profile_id"] for p in self.selection.values()}), 6)
-        mixed = publish.profiles(self.config, "26.1-26.4, neoforge-1.21.2-26.4")
+        mixed = publish.profiles(self.config, "26.1-26.4.1, neoforge-1.21.2-26.4.1")
         self.assertEqual([p["loader"] for p in mixed.values()], ["fabric", "neoforge"])
-        for bad in ("1.21.2-26.4", "neoforge-1.21.8", "neoforge-../", "neoforge-1.21.2-26.4,neoforge-1.21.2-26.4"):
+        for profile in mixed.values():
+            self.assertEqual(profile["modrinth_game_versions"].split(",")[-2:], ["26.4", "26.4.1"])
+        for bad in ("1.21.2-26.4.1", "neoforge-1.21.8", "neoforge-../", "26.1-26.4", "neoforge-1.21.2-26.4",
+                    "neoforge-1.21.2-26.4.1,neoforge-1.21.2-26.4.1"):
             with self.assertRaises(ValueError):
                 publish.profiles(self.config, bad)
         with patch.object(Path, "read_bytes", return_value=b'{"future": {"release": false}}'):

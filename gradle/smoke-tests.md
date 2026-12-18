@@ -1,13 +1,13 @@
 # Smoke Tests
 
-The supported Fabric matrix covers 25 stable Minecraft versions across four jars.
-All six stable 26.x launches use one release file and each exact runtime's
+The supported Fabric matrix covers 26 stable Minecraft versions across four jars.
+All seven stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
 ## NeoForge release checks
 
 The two [enabled profiles](../modules/neoforge/profiles.json) require
-14 and 32 installed launches respectively. Follow the [release commands](neoforge-porting.md#verify-the-exact-release-file).
+14 and 34 installed launches respectively. Follow the [release commands](neoforge-porting.md#verify-the-exact-release-file).
 Each report binds the jar and test mod hashes to a client and a server
 result for each exact Minecraft and NeoForge pair. The separate
 [vanilla multiplayer test](#vanilla-multiplayer) remains a diagnostic.
@@ -83,6 +83,14 @@ steering or the appearance of occupied boats.
 | 1.21.8 | 7/7 | 98–101 rotation | 101, 98 |
 | 26.3 | 7/7 | 100 rotation | 100, 98 |
 | 26.4 diagnostic | 6/7, one reconnect | 98–100 rotation | 100, 100 |
+| 26.4.1 diagnostic | 6/7, one reconnect | 98–100 rotation | 100, 100 |
+
+On 26.4.1.0-beta, the first run stopped on a duplicate `vanilla_filter`
+during configuration. The diagnostic run reported one reconnect for
+BoatTest5 before boarding and exited 2. All seven stock clients then
+participated in the ride. Six rode together with 0.6-block spacing,
+the seventh was blocked until a seat opened, and control moved from
+BoatTest1 to BoatTest2. This is a ride pass with a separate login failure.
 
 The first 26.4 run with the seven names on the allowlist admitted four
 clients. Three disconnected during configuration with a NeoForge
@@ -98,8 +106,8 @@ the next loader update using the [26.4 diagnostic](neoforge-porting.md#diagnose-
 The root `ciValidation` and `publishValidation` tasks run Fabric client
 and dedicated-server checks. The joint workflow also runs
 [NeoForge release checks](#neoforge-release-checks) when selected.
-An unfiltered run covers 25 Fabric and 23 NeoForge game versions on
-each side, for 96 launches.
+An unfiltered run covers 26 Fabric and 24 NeoForge game versions on
+each side, for 100 launches.
 
 Client pass marker:
 
@@ -129,6 +137,13 @@ reuse those exact bytes after matching the listed Modrinth SHA-512.
 See [recovery](modrinth-publishing.md#recovery).
 
 ## Local Evidence
+
+- 2026-12-18. On Minecraft 26.4.1 with Java 25, tested the 1.2.1 release
+  jars with Fabric Loader 0.20.1, Fabric API 0.169.5+26.4.1 and NeoForge
+  26.4.1.0-beta. Both clients checked geometry through eight. Both
+  servers passed six riders, overflow rejection, seat separation,
+  driver control and remount. The [loader range fix](neoforge-porting.md)
+  was required for NeoForge to load the jar.
 
 - 2026-12-16. A 26.1.2 build of 1.1.0 with only its Minecraft dependency
   changed passed client geometry and six-player server checks on 26.1,
@@ -305,7 +320,7 @@ For the current group, use the selected commands below.
 ## Commands
 
 ```powershell
-.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=26.1-26.4"
+.\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=26.1-26.4.1"
 .\gradlew.bat smokeTestSelectedClients "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat smokeTestSelectedServers "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
 .\gradlew.bat smokeTestSelected "-Pbiggerboats_smoke_profiles=1.21.9-1.21.11" "-Pbiggerboats_smoke_game_versions=1.21.11"
