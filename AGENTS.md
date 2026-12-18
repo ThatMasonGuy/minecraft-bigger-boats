@@ -55,7 +55,7 @@ unrelated user changes.
   Both stores use these notes as the file changelog. Reserve `CHANGELOG.md`
   for repository history. For loader-specific installation instructions,
   see the [NeoForge notes override](gradle/modrinth-publishing.md#release-notes).
-- Keep Modrinth project-page copy in `gradle/modrinth-project-pages.md`. Version
+- Keep both stores' project-page copy in `gradle/modrinth-project-pages.md`. Version
   publishing uploads jars and per-version changelogs only; it does not update
   the project summary, description body, gallery, categories, or other
   page-level metadata.
@@ -67,6 +67,7 @@ unrelated user changes.
   GitHub Release per `mod_version`, even when Modrinth has multiple
   profile-suffixed versions for that mod version. Link both stores and their published
   version or file IDs. Confirm CurseForge moderation status separately.
+  Download links can work while files are still under review.
 - Keep the active `gradle/release-notes/<mod_version>.md` file updated as
   user-facing changes accumulate for that release. Put internal build,
   shim, CI, docs, and migration details in `CHANGELOG.md` and `TODO.md`

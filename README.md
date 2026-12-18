@@ -13,8 +13,9 @@ model when three or more passengers are aboard.
 
 - **Bigger Boats** [Modrinth](https://modrinth.com/mod/bigger-boats/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files)
 
-Bigger Boats 1.2.0 adds NeoForge support. Install one jar that matches
-your loader and Minecraft version. Existing settings carry over.
+[Bigger Boats 1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0)
+adds NeoForge support. Follow the release link for direct downloads by
+loader and Minecraft version. Install one jar. Existing settings carry over.
 
 - **Fabric** requires a matching [Fabric API](https://modrinth.com/mod/fabric-api) build.
 - **NeoForge** needs the matching NeoForge loader. No Fabric API is needed.

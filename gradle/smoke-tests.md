@@ -14,6 +14,18 @@ result for each exact Minecraft and NeoForge pair. The separate
 
 ### Release build evidence
 
+The first joint release, 1.2.0, passed all 46 NeoForge checks in
+[publish run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853). Each server used six riders.
+The separate [vanilla multiplayer tests](#vanilla-multiplayer) were run
+during the port and are outside this count.
+
+| Workflow selector | Clients | Servers | Release jar SHA-256 |
+| --- | ---: | ---: | --- |
+| `neoforge-1.20.2-1.21.1` | 7 | 7 | `8ac36ac20c463ac92f2c79961c29dda366e136994fce9cffeedd755510c20161` |
+| `neoforge-1.21.2-26.4` | 16 | 16 | `148879b388123f01961a48aab4e9bb23bd9f3927e87e59617f92488768eb4124` |
+
+#### Earlier NeoForge rehearsal
+
 On 2026-12-18 in Brisbane, [Actions dry run 50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
 verified both release builds at `ec7c24b` on Ubuntu 24.04. Downloaded
 both artifacts and checked the 46 console logs against the reports.
@@ -107,8 +119,10 @@ job waits for all selected workers and verifies the hashes again.
 
 ## Historical Matrix
 
-`gradle/smoke-tests.json` records the exact publish run for each game
-version. The historical gate uses `smoke_test_required_minecraft_version_profiles`.
+`gradle/smoke-tests.json` records the exact publish run for each Fabric
+game version. The [NeoForge results](#release-build-evidence) use the
+release reports from the same workflow. The historical gate uses
+`smoke_test_required_minecraft_version_profiles`.
 Normal releases repeat the live checks on the selected profiles. For a
 CurseForge-only recovery, verify the source run's successful checks and
 reuse those exact bytes after matching the listed Modrinth SHA-512.
@@ -235,6 +249,14 @@ For the current group, use the selected commands below.
 ```
 
 ## Publish Evidence
+
+- 2026-12-18. Bigger Boats 1.2.0 passed [dry run 50192996080](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50192996080)
+  and [publish run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853).
+  Each run covered 25 Fabric and 23 NeoForge versions on both sides.
+  Checked all 96 logs from each run. Every client tested geometry through
+  eight seats. Fabric servers tested four riders and NeoForge servers
+  tested six. Each rejected overflow, separated seats, verified driver
+  control and allowed remounting. See the [file IDs and SHA-512 hashes](modrinth-publishing.md#publish-history).
 
 - 2026-12-16. Release 1.1.1 passed 25 client and 25 dedicated-server
   launches with four jars. Run `49739763772` validated the full matrix

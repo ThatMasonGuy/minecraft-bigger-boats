@@ -4,6 +4,8 @@ Use this guide with [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-
 Start with the [build matrix](#build-matrix) for the current ranges,
 the [release checks](#verify-the-exact-release-file) to verify a jar and
 the [release workflow](modrinth-publishing.md) to rehearse both stores.
+The [1.2.0 release record](modrinth-publishing.md#publish-history) links the
+full rehearsal, the successful joint publish and all six pairs of files.
 The original 1.21.1 experiment is retained below.
 
 ## Start with a behavior that can fail

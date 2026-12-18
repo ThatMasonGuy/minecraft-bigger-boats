@@ -1,5 +1,13 @@
 # Changelog
-## Unreleased
+## 1.2.0 - 2026-12-18
+
+- Merged [PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11) for #7. Published four Fabric and two NeoForge jars from
+  `88de0de1bfa48420fe2fff36f63a4bd5c081e5a8` in [run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853).
+  Tagged that commit as `v1.2.0`. Both the dry run and the live run
+  passed 48 client and 48 dedicated-server checks. All 12 public
+  downloads matched their tested SHA-512 hashes. See the
+  [store IDs and checksums](gradle/modrinth-publishing.md#publish-history).
+  Both Modrinth and CurseForge now use the shared summary and description.
 
 - Prepared 1.2.0 for #7. Both loaders use the same mod version and
   release notes. Documented the six download ranges, optional client

@@ -150,6 +150,52 @@ release records. No store received a file in either rehearsal.
 
 ## Publish History
 
+### 1.2.0 on 2026-12-18
+
+[PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11) closed [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7).
+The annotated tag and [GitHub Release v1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0)
+point to `88de0de1bfa48420fe2fff36f63a4bd5c081e5a8`, the exact merge used for publishing.
+[Dry run 50192996080](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50192996080) used the same tree.
+[Publish run 50195356853](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853) repeated all 96
+[client and server launches](smoke-tests.md#publish-evidence) before uploading.
+Both used all six profiles, `destination=both`, `version_type=release`
+and `requested_status=listed`.
+
+| Loader | Minecraft | Modrinth | CurseForge |
+| --- | --- | --- | --- |
+| Fabric | 1.20–1.21.1 | [KoKlEGD9](https://modrinth.com/mod/bigger-boats/version/KoKlEGD9) | [10397702](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397702) |
+| Fabric | 1.21.2–1.21.8 | [X7oTvEdJ](https://modrinth.com/mod/bigger-boats/version/X7oTvEdJ) | [10397703](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397703) |
+| Fabric | 1.21.9–1.21.11 | [16AWofW0](https://modrinth.com/mod/bigger-boats/version/16AWofW0) | [10397704](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397704) |
+| Fabric | 26.1–26.4 | [Qun9lHNp](https://modrinth.com/mod/bigger-boats/version/Qun9lHNp) | [10397705](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397705) |
+| NeoForge | 1.20.2–1.21.1 | [ZmYuCXOo](https://modrinth.com/mod/bigger-boats/version/ZmYuCXOo) | [10397706](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397706) |
+| NeoForge | 1.21.2–26.4 | [IaieKlR5](https://modrinth.com/mod/bigger-boats/version/IaieKlR5) | [10397707](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10397707) |
+
+Verified both stores' plans against the live CurseForge IDs, loader tags,
+exact Minecraft versions and [shared changelog](release-notes/1.2.0.md).
+Only Fabric files require Fabric API. All six Modrinth versions were listed.
+CurseForge marked all six files Approved, and each appeared in the public
+file list. Downloaded all 12 files and compared each pair byte for byte with
+its tested jar.
+
+CurseForge served the download links while the author dashboard still
+showed Under Review. Use the dashboard status and public file list to
+confirm approval independently of the checksum check.
+
+#### 1.2.0 SHA-512 checksums
+
+- `1.20-1.21.1`
+  `9add29824441e8de745a668701a959c8d366b549894a2ef3969a0431ced29d7635241afb6638ac5a5770b6ebed820ec7c0cc72ec5a95a06ef3e8d688573c03b5`
+- `1.21.2-1.21.8`
+  `b95ac391760e4be277ab31ff18c5db5b21188673f2d6e3f9aff736a7ac0b25752bb6b7737be670e96c2fed60a12e651fd27b286e58d41caf0ae3e3a903224962`
+- `1.21.9-1.21.11`
+  `6da6d72f85ec068e95a71ffb2e6a0bdbc8f4de50b78d90a011e27ff0f08cd0a5f243fa735266fd37a84ab9e756acc1d735e891625e4e3b3a152641146545e0d2`
+- `26.1-26.4`
+  `67e4beaaa7ee7e148510578a50d8262350b2aaa15e56466222caff6188196a0a41d0481f5a660bb7de59d63a1271ec68a07e00c00af96eb032fee715ebce6cc0`
+- `neoforge-1.20.2-1.21.1`
+  `5ec1d9a0829279abfe801be7dbf4dd248f351a8cb49e7122d303226d143119038e3446f0c907d0ce11beb006a43be2ab907ce8e15954dbadd2616696583ffb66`
+- `neoforge-1.21.2-26.4`
+  `2a61db751579553d6b06f9230286d175c77f232bd752f2b6d86ba12fc48a03c2ddeb5808f932f8762f05c75fc8869ce18a3c344aea49f322a36822046981985f`
+
 ### 1.1.1 on 2026-12-16
 
 The [GitHub Release v1.1.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.1.1)

@@ -6,10 +6,10 @@
       "game_versions": {
         "1.20": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -22,10 +22,10 @@
         },
         "1.20.1": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -38,10 +38,10 @@
         },
         "1.20.2": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -54,10 +54,10 @@
         },
         "1.20.3": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -70,10 +70,10 @@
         },
         "1.20.4": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -86,10 +86,10 @@
         },
         "1.20.5": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -102,10 +102,10 @@
         },
         "1.20.6": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -118,10 +118,10 @@
         },
         "1.21": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -134,10 +134,10 @@
         },
         "1.21.1": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49739763772",
-          "github_run_id": "49739763772",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -155,10 +155,10 @@
       "game_versions": {
         "1.21.2": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -171,10 +171,10 @@
         },
         "1.21.3": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -187,10 +187,10 @@
         },
         "1.21.4": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -203,10 +203,10 @@
         },
         "1.21.5": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -219,10 +219,10 @@
         },
         "1.21.6": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -235,10 +235,10 @@
         },
         "1.21.7": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -251,10 +251,10 @@
         },
         "1.21.8": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -272,10 +272,10 @@
       "game_versions": {
         "1.21.9": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -288,10 +288,10 @@
         },
         "1.21.10": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -304,10 +304,10 @@
         },
         "1.21.11": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -325,10 +325,10 @@
       "game_versions": {
         "26.1": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -341,10 +341,10 @@
         },
         "26.1.1": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -357,10 +357,10 @@
         },
         "26.1.2": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -373,10 +373,10 @@
         },
         "26.2": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -389,10 +389,10 @@
         },
         "26.3": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"
@@ -405,10 +405,10 @@
         },
         "26.4": {
           "status": "pass",
-          "tested_at": "2026-12-16",
-          "method": "GitHub Actions release validation 49742560259",
-          "github_run_id": "49742560259",
-          "notes": "Packaged 1.1.1 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
+          "tested_at": "2026-12-18",
+          "method": "GitHub Actions release validation 50195356853",
+          "github_run_id": "50195356853",
+          "notes": "Packaged 1.2.0 client tested seat geometry through eight. Dedicated server passed at four riders with overflow rejection, separate seats, driver handoff and remount.",
           "install_sets": [
             "bigger-boats-client-only",
             "bigger-boats-server-only"

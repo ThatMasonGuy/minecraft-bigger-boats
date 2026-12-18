@@ -2,11 +2,15 @@
 
 ## Current checkpoint
 
-- Prepared 1.2.0 for issue #7 with [shared installation notes](gradle/release-notes/1.2.0.md)
-  for all six jars and [project copy](gradle/modrinth-project-pages.md)
-  for both stores. Next, check all 96 launches and 12 store plans in
-  a full rehearsal, merge the PR, then publish from the verified merge.
-  Record the release, file hashes and live listings separately.
+- Released 1.2.0 for Fabric and NeoForge on 2026-12-18. [PR #11](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/11)
+  closed [issue #7](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/7). The annotated tag and
+  [GitHub Release v1.2.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.0) point to `88de0de1bfa48420fe2fff36f63a4bd5c081e5a8`.
+- All six jars passed 96 installed checks in both the rehearsal and the
+  [publish run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50195356853). Verified the
+  [store files and checksums](gradle/modrinth-publishing.md#publish-history)
+  for all six pairs. Both Modrinth and CurseForge now use the shared summary and description.
+- For the next game release, test the existing jars with the new runtime
+  before creating another compatibility range.
 
 ## NeoForge implementation
 
@@ -21,7 +25,7 @@
   dependencies and recovery. The [hosted NeoForge rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)
   on `ec7c24b` passed all 23 installed client/server pairs and generated
   [four verified store plans](gradle/modrinth-publishing.md#neoforge-dry-run).
-  No upload was requested. The public 1.1.1 release remains Fabric-only.
+  That rehearsal made no uploads. The earlier 1.1.1 release was Fabric-only.
 - Candidate testing established the two NeoForge ranges.
   The same Java 17 jar passed all seven installed clients and servers
   from 1.20.2 through 1.21.1. One Java 21 jar passed all sixteen pairs
@@ -186,7 +190,7 @@
   - `1.0.1+mc26.1-26.1.2`: `ViIEU5Hi`
   - `1.0.1+mc26.2`: `7jcZxjqL`
   - `1.0.1+mc26.3-snapshot-1`: `gNaGk4dn`
-- The published release notes are in `gradle/release-notes/1.1.0.md`.
+- Both stores use the [1.2.0 release notes](gradle/release-notes/1.2.0.md).
 - Keep the previous `1.0.0` release notes in `gradle/release-notes/1.0.0.md`.
 - Keep public project-page copy in `gradle/modrinth-project-pages.md`.
 - After a successful real publish, tag the exact publish workflow commit.
