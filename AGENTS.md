@@ -59,8 +59,13 @@ unrelated user changes.
   the Summary, Description and Live Update Record headings in that order.
   Keep operator instructions above Summary. Jar publishing remains independent.
   Check both listings with `python -B scripts/sync_modrinth_page.py` and
-  `python -B scripts/sync_curseforge_page.py`. Check for drift before any
-  requested edit. Only Modrinth supports summary changes through these commands.
+  `python -B scripts/sync_curseforge_page.py`. Follow the
+  [listing guide](gradle/modrinth-project-pages.md#sync-the-listings) for the
+  manual workflow and [CurseForge-only procedure](gradle/modrinth-project-pages.md#push-the-curseforge-description).
+  Review any drift before editing. Use `--apply` locally or a fresh
+  `apply=true` dispatch on current `main` only for an explicitly requested
+  live update. CurseForge's short summary is check-only. Recheck both stores
+  and record the result. Allow for CFWidget caching before considering a retry.
   Test write paths offline with `python -B -m unittest discover -s scripts`.
 - After a real Modrinth publish succeeds, create an annotated Git tag for the
   released `mod_version`, using `v<mod_version>` such as `v2.7.0`. The tag must

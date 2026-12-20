@@ -4,6 +4,11 @@ Use [Publish Modrinth and CurseForge](../.github/workflows/modrinth-publish.yml)
 in GitHub Actions. The existing workflow filename preserves the dispatch URL.
 Normal pushes and pull requests run the build and offline publisher tests.
 
+The release workflow publishes files and changelogs. Follow the separate
+[listing guide](modrinth-project-pages.md#sync-the-listings) to check both
+project pages or [update just the CurseForge description](modrinth-project-pages.md#push-the-curseforge-description)
+when requested. Listing checks need no jar build or version bump.
+
 ## Choose files for either loader
 
 Leave `release_profiles` empty for four Fabric and two NeoForge jars.
@@ -63,9 +68,9 @@ uses the following project IDs from `gradle.properties`.
    exact publish SHA and push it. Create one GitHub Release linking both
    projects and their individual files. Verify download hashes, record
    run and file IDs, and commit updated evidence separately. Project pages
-   and galleries are maintained separately from file uploads. Sync the
-   [project summary and description](modrinth-project-pages.md) to both
-   listings and check their public text and loader filters.
+   and galleries are maintained separately from file uploads. Compare the
+   public text with the [shared copy](modrinth-project-pages.md#sync-the-listings)
+   and check the loader filters. Only change live listings when requested.
 
 ## How validation works
 

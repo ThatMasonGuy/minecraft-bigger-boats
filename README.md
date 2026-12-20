@@ -82,6 +82,8 @@ remains available on 1.1.0.
 
 The [release guide](gradle/modrinth-publishing.md) covers the guarded
 GitHub Actions workflow, both storefronts and partial upload recovery.
+Use the separate [store listing guide](gradle/modrinth-project-pages.md#sync-the-listings)
+to check the public descriptions from the terminal or GitHub Actions.
 
 ## Build
 

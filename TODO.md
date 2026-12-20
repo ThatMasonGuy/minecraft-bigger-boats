@@ -2,12 +2,17 @@
 
 ## Current checkpoint
 
-- Added read-only checks for the [shared listing copy](gradle/modrinth-project-pages.md).
-  On 2026-12-20 the public Modrinth project and CFWidget both matched.
-  All 41 offline tests passed. Direct Core API reads and store writes were
-  tested with mocks. No live listing changed.
-- Next, add the separate manual workflow and document how to verify a
-  requested edit without repeating an uncertain write.
+- Added the [listing commands](gradle/modrinth-project-pages.md#sync-the-listings)
+  and [manual workflow](.github/workflows/sync-store-pages.yml). On 2026-12-20
+  the public Modrinth project and CFWidget matched the original summary and
+  description. All 41 offline tests passed. The workflow passed actionlint
+  and local dispatch guard checks. Direct Core API reads and store writes
+  were tested with mocks. No live listing changed.
+- After an approved merge, [check both stores](gradle/modrinth-project-pages.md#run-both-commands-from-github)
+  and [CurseForge alone](gradle/modrinth-project-pages.md#push-the-curseforge-description)
+  on `main` with `apply=false`. Verify each run's URL, commit and logs,
+  including the skipped Modrinth step on the second run. Keep live changes
+  for a separate explicit request.
 
 ## Released 1.2.1
 
