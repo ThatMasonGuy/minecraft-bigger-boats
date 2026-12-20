@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+- Added read-only checks for the [shared listing copy](gradle/modrinth-project-pages.md).
+  On 2026-12-20 the public Modrinth project and CFWidget both matched.
+  All 41 offline tests passed. Direct Core API reads and store writes were
+  tested with mocks. No live listing changed.
+- Next, add the separate manual workflow and document how to verify a
+  requested edit without repeating an uncertain write.
+
+## Released 1.2.1
+
 - Released 1.2.1 for Minecraft 26.4.1 on Fabric and NeoForge on 2026-12-18.
   [PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) extended both ranges without changing gameplay or compile anchors.
   The annotated tag and [GitHub Release v1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.1) point to

@@ -14,8 +14,8 @@ Read these files before making changes:
 6. `gradle/smoke-tests.md` for the planned local and CI smoke-test gates.
 7. `gradle/modrinth-publishing.md` for Modrinth and CurseForge release notes,
    secrets, dry runs and guarded publishing.
-8. `gradle/modrinth-project-pages.md` for the Modrinth project summary and
-   description-page source copy.
+8. [Store listings](gradle/modrinth-project-pages.md) for the shared
+   Modrinth and CurseForge summary and description.
 9. `gradle/compatibility-release-playbook.md` for the portable strategy borrowed
    from Inventory Sort and adapted to this simpler single-mod repo.
 10. [NeoForge porting guide](gradle/neoforge-porting.md) for the candidate
@@ -55,10 +55,13 @@ unrelated user changes.
   Both stores use these notes as the file changelog. Reserve `CHANGELOG.md`
   for repository history. For loader-specific installation instructions,
   see the [NeoForge notes override](gradle/modrinth-publishing.md#release-notes).
-- Keep both stores' project-page copy in `gradle/modrinth-project-pages.md`. Version
-  publishing uploads jars and per-version changelogs only; it does not update
-  the project summary, description body, gallery, categories, or other
-  page-level metadata.
+- Keep both stores' public copy in `gradle/modrinth-project-pages.md`. Preserve
+  the Summary, Description and Live Update Record headings in that order.
+  Keep operator instructions above Summary. Jar publishing remains independent.
+  Check both listings with `python -B scripts/sync_modrinth_page.py` and
+  `python -B scripts/sync_curseforge_page.py`. Check for drift before any
+  requested edit. Only Modrinth supports summary changes through these commands.
+  Test write paths offline with `python -B -m unittest discover -s scripts`.
 - After a real Modrinth publish succeeds, create an annotated Git tag for the
   released `mod_version`, using `v<mod_version>` such as `v2.7.0`. The tag must
   point at the exact commit used by the successful publish workflow, not a later
