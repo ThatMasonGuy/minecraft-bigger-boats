@@ -2,17 +2,16 @@
 
 ## Current checkpoint
 
-- Added the [listing commands](gradle/modrinth-project-pages.md#sync-the-listings)
-  and [manual workflow](.github/workflows/sync-store-pages.yml). On 2026-12-20
-  the public Modrinth project and CFWidget matched the original summary and
-  description. All 41 offline tests passed. The workflow passed actionlint
-  and local dispatch guard checks. Direct Core API reads and store writes
-  were tested with mocks. No live listing changed.
-- After an approved merge, [check both stores](gradle/modrinth-project-pages.md#run-both-commands-from-github)
-  and [CurseForge alone](gradle/modrinth-project-pages.md#push-the-curseforge-description)
-  on `main` with `apply=false`. Verify each run's URL, commit and logs,
-  including the skipped Modrinth step on the second run. Keep live changes
-  for a separate explicit request.
+- Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) as `f836690` on 2026-12-20.
+  Both [read-only checks on main](gradle/modrinth-project-pages.md#live-update-record)
+  passed. Modrinth and CFWidget matched the public copy. GitHub explicitly
+  skipped the Modrinth step when only CurseForge was selected.
+- The [manual listing workflow](.github/workflows/sync-store-pages.yml)
+  passed actionlint and local dispatch guard checks. All 41 offline tests
+  passed. Direct Core API reads and writes to either store used mocks only.
+- No listing edits are pending. For a future requested change, follow the
+  [listing guide](gradle/modrinth-project-pages.md#sync-the-listings), run a
+  read-only check first and verify the selected stores after the edit.
 
 ## Released 1.2.1
 

@@ -159,6 +159,18 @@ Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub iss
 
 ## Live Update Record
 
+- 2026-12-20. Verified the [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13)
+  workflow on `main` at [f836690](https://github.com/ThatMasonGuy/minecraft-bigger-boats/commit/f8366904af537cee14c6cb0460bda9e9acb5474f).
+  Both runs used `apply=false`, passed 21 offline tests and skipped the
+  write guard. [Both stores](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50608385141)
+  matched the checked-in summary and description. Modrinth returned
+  exact Markdown and CFWidget returned matching rendered HTML.
+  The [CurseForge-only job](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50608392585/job/156158935902)
+  reported `Modrinth summary and description` as `skipped`. Its log shows
+  only the CurseForge CLI ran after tests, and the listing matched.
+  No live changes were made. Direct Core API reads and write requests
+  remain verified with mocks only.
+
 - 2026-12-18. Updated both public descriptions for 26.4.1 and checked
   the install instructions against the copy above. Verified both
   [1.2.1 file pairs](modrinth-publishing.md#publish-history) and

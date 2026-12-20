@@ -67,6 +67,10 @@ unrelated user changes.
   live update. CurseForge's short summary is check-only. Recheck both stores
   and record the result. Allow for CFWidget caching before considering a retry.
   Test write paths offline with `python -B -m unittest discover -s scripts`.
+  When verifying a workflow change, follow the [recorded checks](gradle/modrinth-project-pages.md#live-update-record)
+  on `main` with `apply=false`. Check the run SHA and step conclusions.
+  A CurseForge-only run still tests both commands offline and must skip
+  the live Modrinth step.
 - After a real Modrinth publish succeeds, create an annotated Git tag for the
   released `mod_version`, using `v<mod_version>` such as `v2.7.0`. The tag must
   point at the exact commit used by the successful publish workflow, not a later

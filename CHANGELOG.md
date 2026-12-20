@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) and verified both
+  [read-only workflow runs](gradle/modrinth-project-pages.md#live-update-record)
+  on `main`. The CurseForge-only run skipped Modrinth. Both listings matched.
 - Added a separate manual [listing workflow](.github/workflows/sync-store-pages.yml)
   and [operator guide](gradle/modrinth-project-pages.md#sync-the-listings).
   Checks run by default. Writes require a fresh dispatch on current `main`.
