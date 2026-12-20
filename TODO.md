@@ -2,6 +2,20 @@
 
 ## Current checkpoint
 
+- Added the [listing commands](gradle/modrinth-project-pages.md#sync-the-listings)
+  and [manual workflow](.github/workflows/sync-store-pages.yml). On 2026-12-20
+  the public Modrinth project and CFWidget matched the original summary and
+  description. All 41 offline tests passed. The workflow passed actionlint
+  and local dispatch guard checks. Direct Core API reads and store writes
+  were tested with mocks. No live listing changed.
+- After an approved merge, [check both stores](gradle/modrinth-project-pages.md#run-both-commands-from-github)
+  and [CurseForge alone](gradle/modrinth-project-pages.md#push-the-curseforge-description)
+  on `main` with `apply=false`. Verify each run's URL, commit and logs,
+  including the skipped Modrinth step on the second run. Keep live changes
+  for a separate explicit request.
+
+## Released 1.2.1
+
 - Released 1.2.1 for Minecraft 26.4.1 on Fabric and NeoForge on 2026-12-18.
   [PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) extended both ranges without changing gameplay or compile anchors.
   The annotated tag and [GitHub Release v1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.2.1) point to

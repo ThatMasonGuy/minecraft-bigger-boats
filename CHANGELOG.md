@@ -1,4 +1,17 @@
 # Changelog
+
+## Unreleased
+
+- Added a separate manual [listing workflow](.github/workflows/sync-store-pages.yml)
+  and [operator guide](gradle/modrinth-project-pages.md#sync-the-listings).
+  Checks run by default. Writes require a fresh dispatch on current `main`.
+  The public copy and jar release workflow are unchanged.
+- Added Python listing checks for Modrinth and CurseForge using the existing
+  shared Markdown. The commands verify project identity before changes and
+  read the result back. CurseForge's short summary is check-only.
+  Added offline tests for field selection, formatting, credentials and
+  failed or unverified requests.
+
 ## 1.2.1 - 2026-12-18
 
 - Merged [PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) and tagged
