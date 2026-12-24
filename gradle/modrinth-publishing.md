@@ -144,6 +144,31 @@ even though the upload documentation shows one.
   `publishModrinth` Gradle tasks handle Fabric on Modrinth only.
   Use the workflow for NeoForge, Forge and joint releases.
 
+## 1.3.0 dry run
+
+The [both-store rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547569858)
+on 2026-12-24 used `64e121ccb31570fc22ecd682b8b7c67b44fbb688`,
+`dry_run=true`, `destination=both`, `release`, `listed` and no profile
+filter. Maven Central returned HTTP 429 for Gson before the newer NeoForge
+worker compiled. Retrying the failed job on the same commit completed
+all nine profiles. The [release job](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547569858/job/159325354391)
+generated the plans and skipped **Verify all jars and publish**.
+The report contained 18 JSON files and no upload receipts.
+
+The [audit](verification/1.3.0-rehearsal.json) covers 52 Fabric, 48
+NeoForge and 48 Forge launches. Fabric pins are shown as Loader/API.
+The plan entries are SHA-256 digests of each JSON file. The release
+notes digest covers the trimmed Markdown sent to the stores. The
+downloaded jars matched both sets of SHA-512 values. Replaying all
+18 requests against mocks reproduced their metadata and exact bytes.
+CurseForge returned 7498 for Forge, 7499 for Fabric, 10150 for NeoForge,
+9638 for Client and 9639 for Server. Only Fabric had a required dependency.
+
+Use the hosted files for comparison. All compiled classes matched the
+Windows builds. Fabric 26.x differed in the order of the manifest's
+client entries and the older NeoForge jar in `pack.mcmeta` line endings.
+The other seven files matched byte for byte. No public files were created.
+
 ## NeoForge dry run
 
 [Run 50186384159](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50186384159)

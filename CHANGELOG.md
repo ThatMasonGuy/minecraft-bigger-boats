@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Audited the [1.3.0 dry run](gradle/modrinth-publishing.md#130-dry-run).
+  All nine jars passed 148 launches. Matched both stores' 18 plans to
+  tested bytes and mocked multipart requests. The upload step was skipped.
+  Verified the same Forge 1.21.1 jar with seven clients, server restart,
+  reconnection, driver handoff and client-side rendering.
+
 - Let push and PR builds select the last enabled Forge range even when
   the render-state range is temporarily disabled for a new game.
 
@@ -49,7 +55,7 @@
   The pilot is unpublished and excluded from release planning.
 
 - Recorded the pre-Forge baseline on Gradle 9.8.0 with Java 17, 21 and 25.
-  The current six profiles and the independent listing workflow remain intact.
+  Preserved the six existing profiles and independent listing workflow.
 
 - Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) and verified both
   [read-only workflow runs](gradle/modrinth-project-pages.md#live-update-record)

@@ -34,6 +34,20 @@ client logs reported a Forge beta channel on 1.20, 1.20.3, 1.21, 1.21.6,
 68.0.2. No Minecraft snapshots, pre-releases or release candidates are
 included.
 
+## Verified builds
+
+- Audited [48 candidate launches](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578)
+  on `e598f46` before promotion. The [candidate record](verification/forge-candidates.json)
+  includes the [ride results](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170)
+  for the identical 1.21.1 jar.
+- Rebuilt 1.3.0 at `64e121c` in the [guarded dry run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547569858).
+  The [rehearsal record](verification/1.3.0-rehearsal.json) lists every
+  validation job, jar hash, exact pin and individual log SHA-256. All
+  three Forge jars matched the local Windows builds byte for byte.
+  The [release ride](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
+  used the same 1.21.1 release jar. See the [store audit](modrinth-publishing.md#130-dry-run)
+  for the retry, comparisons and upload guard.
+
 ## Why three files
 
 The [isolated Gradle build](../modules/forge/build.gradle) uses the
