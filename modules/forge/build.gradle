@@ -3,6 +3,8 @@ import groovy.json.JsonSlurper
 
 plugins {
     id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42' apply false
+    id 'net.minecraftforge.renamer' version '1.1.8' apply false
 }
 
 def repo = file('../..')
@@ -21,15 +23,44 @@ layout.buildDirectory.set(layout.projectDirectory.dir("build/$label"))
 def output = release ? new File(repo, "build/release/forge-$label") : file("build/$label/candidates")
 def compat = new File(repo, "src/compat/${profile.compat}")
 def neo = file('../neoforge/src')
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+def state = profile.compat == 'renderState'
+def srg = profile.anchor in ['1.20', '1.20.1', '1.20.2', '1.20.3', '1.20.4']
+java.toolchain.languageVersion = JavaLanguageVersion.of(srg ? 17 : 21)
 compileJava.options.release = profile.java
 
+if (srg) {
+    apply plugin: 'net.minecraftforge.gradle'
+    apply plugin: 'net.minecraftforge.renamer'
+    minecraft {
+        mappings channel: 'official', version: profile.anchor
+        mavenizerArguments.addAll('--decompile-memory', '3G')
+    }
+    repositories {
+        minecraft.mavenizer(it)
+        maven fg.forgeMaven
+        maven fg.minecraftLibsMaven
+    }
+    dependencies {
+        implementation minecraft.dependency("net.minecraftforge:forge:${profile.anchor}-${profile.runtimes[profile.anchor]}")
+        annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    }
+    renamer.mappings.from minecraft.dependency.toSrgFile
+    renamer.enableMixinRefmaps {
+        config('bigger-boats.mixins.json')
+        refMap = 'bigger-boats.refmap.json'
+    }
+    renamer.classes(tasks.named('jar', Jar)) {
+        archiveClassifier = 'srg'
+        mappings renamer.mixin.generatedMappings
+    }
+} else {
+    def paths = providers.exec {
+        commandLine 'python', '-B', '../neoforge/installed.py', label
+    }.standardOutput.asText.get().readLines()
+    dependencies { compileOnly files(paths) }
+}
 repositories { mavenCentral() }
-def paths = providers.exec {
-    commandLine 'python', '-B', '../neoforge/installed.py', label
-}.standardOutput.asText.get().readLines()
 dependencies {
-    compileOnly files(paths)
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
     testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.9'
@@ -39,11 +70,18 @@ test { useJUnitPlatform() }
 sourceSets {
     main.java {
         srcDir "$repo/src/common/java"
-        srcDirs "$compat/main/java", "$compat/client/java"
+        if (state) {
+            srcDir 'src/state/java'
+            srcDir "$neo/renderState/java"
+            exclude { it.file.name == 'BiggerBoatsRendererMixin.java' && it.file.toPath().startsWith(neo.toPath()) }
+        } else {
+            srcDirs 'src/direct/java', "$compat/main/java", "$compat/client/java"
+        }
         exclude '**/BoatSmokeEntities.java'
     }
     test.java.srcDir "$repo/src/test/java"
     installedTest {
+        java.srcDir state ? 'src/stateTest/java' : 'src/directTest/java'
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
     }
 }
@@ -51,7 +89,8 @@ sourceSets {
 def pins = profile.runtimes.values()
 def propertiesForMod = [
     version: project.version,
-    level: "JAVA_${profile.java}",
+    mixin_compatibility_level: "JAVA_${profile.java}",
+    main_mixin: state ? "ServerConfigMixin" : "BoatCapacityMixin",
     loader_range: "[${pins.first().tokenize('.').first()},)",
     minecraft_range: profile.runtimes.keySet().collect { "[$it]" }.join(','),
     forge_range: pins.groupBy { it.tokenize('.').first() }.collect { major, versions ->
@@ -65,8 +104,10 @@ def pack = tasks.register('writePack') {
     outputs.file(target)
     doLast {
         def (low, high) = profile.pack
-        def fields = low instanceof List ? [min_format: low, max_format: high] :
-                [pack_format: low, supported_formats: [low, high]]
+        def fields = [pack_format: low, supported_formats: [low, high]]
+        if (high >= 82) {
+            fields += [min_format: [low, 0], max_format: [high, 0]]
+        }
         target.get().asFile.text = JsonOutput.toJson([pack: fields + [description: 'Bigger Boats']])
     }
 }
@@ -76,29 +117,70 @@ def pack = tasks.register('writePack') {
     task.filesMatching(['META-INF/mods.toml', '*.mixins.json']) { expand(propertiesForMod) }
 }
 processResources {
+    if (state) {
+        from("$neo/renderState/resources/bigger-boats.mixins.json") {
+            rename { 'bigger-boats.capacity.mixins.json' }
+            expand(mixin_compatibility_level: "JAVA_${profile.java}")
+        }
+    }
     from("$repo/src/main/resources") { include 'assets/bigger-boats/icon.jpg' }
 }
 jar {
-    manifest.attributes('MixinConfigs': 'bigger-boats.mixins.json')
+    manifest.attributes('MixinConfigs': 'bigger-boats.mixins.json' + (state ? ',bigger-boats.capacity.mixins.json' : ''))
     from(repo) { include 'LICENSE', 'LICENSE-GPL-3.0' }
-    destinationDirectory = output
+    if (!srg) destinationDirectory = output
 }
 
 // Reuse the actual server assertions in the test mod's own Java package.
 def assertions = tasks.register('stageAssertions', Sync) {
     from("$repo/src/main/java/tempeststudios/biggerboats/BiggerBoatsServerFunctionalTest.java")
-    from("$compat/main/java/tempeststudios/biggerboats/BoatSmokeEntities.java")
-    from("$neo/installedTest/java") { include '**/TitleScreenProbe.java' }
+    if (state) from("$neo/renderStateTest/java")
+    else from("$compat/main/java/tempeststudios/biggerboats/BoatSmokeEntities.java")
+    if (srg) from("src/srgTest/java")
+    else from("$neo/installedTest/java") { include '**/TitleScreenProbe.java' }
     into layout.buildDirectory.dir('generated/installedTest')
     filter { line -> line == 'package tempeststudios.biggerboats;' ?
         'package tempeststudios.biggerboats.installed;\nimport tempeststudios.biggerboats.BiggerBoats;' :
         line.replace('BIGGERBOATS_NEOFORGE_', 'BIGGERBOATS_FORGE_') }
 }
 sourceSets.installedTest.java.srcDir assertions
-processInstalledTestResources { from("$neo/installedTest/resources") }
-tasks.register('installedTestJar', Jar) {
+compileInstalledTestJava.options.release = profile.java
+if (!srg) processInstalledTestResources {
+    from("$neo/installedTest/resources")
+    if (state) filesMatching('bigger-boats.installed.mixins.json') {
+        filter { it.replace('"client":', '"server": ["ServerProbe"], "client":').replace('JAVA_17', 'JAVA_21') }
+    }
+}
+def testJar = tasks.register('probeJar', Jar) {
     from sourceSets.installedTest.output
-    manifest.attributes('MixinConfigs': 'bigger-boats.installed.mixins.json')
-    destinationDirectory = layout.buildDirectory.dir('probes')
+    if (!srg) manifest.attributes('MixinConfigs': 'bigger-boats.installed.mixins.json')
+    destinationDirectory = layout.buildDirectory.dir(srg ? 'unmapped' : 'probes')
     archiveFileName = 'bigger-boats-installed-test.jar'
 }
+
+def probe = tasks.register('installedTestJar') { dependsOn testJar }
+if (srg) {
+    processResources.filesMatching('bigger-boats.mixins.json') {
+        filter { line -> line.contains('"required"') ? '  "refmap": "bigger-boats.refmap.json",\n' + line : line }
+    }
+    def stage = tasks.register('stageSrg', Copy) {
+        from(tasks.named('renameJar').flatMap { it.output })
+        into output
+        rename { it.replace('-srg.jar', '.jar') }
+    }
+    tasks.named('build') { dependsOn stage }
+    renamer.classes(testJar) { archiveClassifier = 'probe-srg' }
+    def stageProbe = tasks.register('stageSrgProbe', Copy) {
+        from(tasks.named('renameProbeJar').flatMap { it.output })
+        into layout.buildDirectory.dir('probes')
+        rename { 'bigger-boats-installed-test.jar' }
+    }
+    probe.configure { dependsOn stageProbe }
+}
+
+tasks.register('verifyForgeJar', Exec) {
+    dependsOn srg ? 'stageSrg' : 'jar'
+    def archive = new File(output, "${base.archivesName.get()}-${project.version}.jar")
+    commandLine 'python', '-B', '../../scripts/forge.py', label, project.version, archive
+}
+tasks.named('check') { dependsOn 'verifyForgeJar' }

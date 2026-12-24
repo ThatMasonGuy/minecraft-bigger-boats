@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Grouped Forge by the SRG boundary and the change to AbstractBoat.
+  A metadata-only widening failed on 1.20.6 for `m_213801_` and on
+  1.21.3 for `Boat.getMaxPassengers`. Shared the render-state capacity
+  code and selected exactly one render or submit hook without MixinExtras.
+  Verified both modern mixin registrations after a failed 1.21.8 third
+  boarding attempt. Isolated legacy remapping and test-only watcher cleanup.
+
 - Added the isolated Forge 1.21.1 pilot with the shared direct boat mixins,
   configuration and tests. Shared installer and launcher code keeps separate
   Forge installations, pinned client and server launch arguments and probes.

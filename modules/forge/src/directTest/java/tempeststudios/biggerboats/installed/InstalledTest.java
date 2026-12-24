@@ -1,6 +1,8 @@
 package tempeststudios.biggerboats.installed;
 
+import com.electronwill.nightconfig.core.file.FileWatcher;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.versions.forge.ForgeVersion;
@@ -14,6 +16,16 @@ public final class InstalledTest {
             System.out.println("BIGGERBOATS_FORGE_RUNTIME game=" + MCPVersion.getMCVersion()
                     + " forge=" + ForgeVersion.getVersion());
             MinecraftForge.EVENT_BUS.addListener(InstalledTest::started);
+            // This pin can leave NightConfig running after the disposable server stops.
+            if ("51.0.33".equals(ForgeVersion.getVersion())) {
+                MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+                    try {
+                        FileWatcher.defaultInstance().stop();
+                    } catch (Exception failure) {
+                        throw new IllegalStateException(failure);
+                    }
+                });
+            }
         }
     }
 

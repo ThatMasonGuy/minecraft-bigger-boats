@@ -50,6 +50,7 @@ def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest, for
     if forge:
         passed &= f"BIGGERBOATS_FORGE_RUNTIME game={game} forge={nf}" in text
         passed &= not any(error in text for error in ("Mixin apply failed", "InjectionError", "InvalidMixinException",
+                           "Missing metadata in pack mod:biggerboats", "Couldn't load mod:biggerboats",
                            "NoSuchMethodError", "NoClassDefFoundError", "Failed to load mod", "ModLoadingException"))
     if side == "server":
         passed &= ("Bigger Boats server started with maxPassengers=6." in text

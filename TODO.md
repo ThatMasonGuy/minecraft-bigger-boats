@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+- Pinned three Forge candidates for 24 stable games. The Mojang and
+  Modrinth catalogs list 26 releases through 26.4.1. Forge Maven has
+  no stable game build for 1.20.5 or 1.21.2. Verified installer checksums
+  and 9,805 shared files. Local package checks and shared tests passed.
+  Windows spot checks covered 1.20, 1.20.4, 1.20.6, 1.21, 1.21.1,
+  1.21.3, 1.21.8, 1.21.9 and 26.4.1. Local parallel launches exhausted
+  Windows commit capacity. Keep local games sequential and use hosted
+  jobs for full evidence. Next run the installed candidate matrix.
+
 - Forge 52.1.22 pilot passed on installed Minecraft 1.21.1, JDK 21,
   with candidate SHA-256 `460365e9c76079104721a2c27f579ed9a5c3684971cfed37a39887323f028865`.
   The client found the BoatRenderer injection and checked geometry through
