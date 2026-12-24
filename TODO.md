@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+- Integrated both stores' Forge release plans and existing recovery path.
+  Native plans recheck the downloaded bytes. Forge also binds each log and
+  pin to the source commit. All 48 offline checks and actionlint passed.
+  No Forge selector is live yet. Audit installed candidates before promotion.
+
 - With only Bigger Boats on Forge 52.1.22, a fresh 1.21.1 server
   generated four seats and reloaded six on restart. Both NeoForge
   observers and the Forge observer compiled. All 44 offline tests and

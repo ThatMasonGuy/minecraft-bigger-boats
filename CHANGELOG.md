@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added guarded Forge validation, loader-specific catalog resolution,
+  filenames, player notes and both-store plan checks. Covered missing
+  evidence, metadata mutations, recovery and exact mocked upload bytes.
+
 - Shared the server interaction, overflow, driver and packet checks
   across the Forge and NeoForge multiplayer test mods. Added a separate
   Forge job to restart a real server, reconnect the test players and

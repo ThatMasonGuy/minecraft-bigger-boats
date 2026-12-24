@@ -15,7 +15,7 @@ on:
         default: both
         options: [both, modrinth, curseforge]
       release_profiles:
-        description: Comma-separated profiles, e.g. 26.1-26.4.1,neoforge-1.21.2-26.4.1 (empty selects both loaders)
+        description: Comma-separated profiles, e.g. 26.1-26.4.1,forge-1.20-1.20.4 (empty selects all loaders)
         required: false
         type: string
         default: ''
@@ -62,6 +62,7 @@ jobs:
     outputs:
       profiles: ${{ steps.plan.outputs.profiles }}
       curseforge_ids: ${{ steps.plan.outputs.curseforge_ids }}
+      source_sha: ${{ steps.source.outputs.source_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +71,7 @@ jobs:
       - name: Test release planning
         run: python3 -B -m unittest discover -s scripts
       - name: Check source workflow and successful validation jobs for recovery
+        id: source
         if: inputs.modrinth_run_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -88,7 +90,7 @@ jobs:
       matrix:
         profile: ${{ fromJSON(needs.plan.outputs.profiles) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ startsWith(matrix.profile, 'neoforge-') && 120 || 60 }}
+    timeout-minutes: ${{ (startsWith(matrix.profile, 'neoforge-') || startsWith(matrix.profile, 'forge-')) && 120 || 60 }}
     env:
       SDL_VIDEO_FORCE_EGL: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -115,7 +117,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
       - name: Build and launch Fabric on every declared client and server
-        if: ${{ !startsWith(matrix.profile, 'neoforge-') }}
+        if: ${{ !startsWith(matrix.profile, 'neoforge-') && !startsWith(matrix.profile, 'forge-') }}
         run: |
           chmod +x ./gradlew
           ./gradlew publishModrinthDryRun -Pbiggerboats_smoke_xvfb=true \
@@ -136,6 +138,19 @@ jobs:
           xvfb-run -a -s '-screen 0 1280x720x24' python3 -B modules/neoforge/smoke.py \
             "$range" --release --jobs 2 --eula "$RUNNER_TEMP/eula.txt"
           python3 -B scripts/publish.py plan-neoforge
+      - name: Select Forge range
+        if: startsWith(matrix.profile, 'forge-')
+        id: forge
+        run: echo "range=${PROFILE#forge-}" >> "$GITHUB_OUTPUT"
+      - name: Build and launch Forge on every declared client and server
+        if: startsWith(matrix.profile, 'forge-')
+        uses: ./.github/actions/forge
+        with:
+          range: ${{ steps.forge.outputs.range }}
+          release: 'true'
+      - name: Check Forge evidence and plan the validated release
+        if: startsWith(matrix.profile, 'forge-')
+        run: python3 -B scripts/publish.py plan-forge
       - name: Save validated files and smoke logs
         uses: actions/upload-artifact@v4
         with:
@@ -158,6 +173,9 @@ jobs:
             build/neo-matrix/installed/*/*.log
             build/neo-matrix/smoke-*/**/console.log
             build/neo-matrix/smoke-*/**/crash-reports/
+            build/forge-matrix/installed/*/*.log
+            build/forge-matrix/smoke-*/**/console.log
+            build/forge-matrix/smoke-*/**/crash-reports/
 
   release:
     needs: [plan, validate]
@@ -172,6 +190,7 @@ jobs:
       contents: read
     env:
       CURSEFORGE_IDS: ${{ needs.plan.outputs.curseforge_ids }}
+      SOURCE_SHA: ${{ needs.plan.outputs.source_sha }}
     steps:
       - uses: actions/checkout@v4
         with:

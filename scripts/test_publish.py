@@ -92,7 +92,7 @@ class PublishingTest(unittest.TestCase):
         command.assert_not_called()
         command.side_effect = [json.dumps(source), "scripts/publish.py\n", json.dumps(passed)]
         with contextlib.redirect_stdout(io.StringIO()):
-            publish.check_source("123", self.selection)
+            self.assertEqual(publish.check_source("123", self.selection), "abc")
         for bad in [dict(source, head_branch="other"), dict(source, event="pull_request"),
                     dict(source, head_repository={"full_name": "fork/repo"}),
                     dict(source, path="other.yml"), dict(source, status="in_progress")]:
