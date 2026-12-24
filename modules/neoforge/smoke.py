@@ -2,6 +2,7 @@
 import argparse
 import concurrent.futures
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -90,19 +91,21 @@ def main():
     if set(games) - profile["runtimes"].keys() or len(set(games)) != len(games):
         parser.error("Expected distinct game labels from the selected profile")
     output = (installed.FORGE if args.forge else MODULE) / "build" / args.profile
+    key = f"{loader}-{args.profile}"
+    export = args.release or (args.forge and not args.games and args.side == "both")
     if args.release:
         if profile.get("release") is not True or args.games or args.side != "both":
             parser.error("Release smoke requires an enabled profile, all games and both sides")
-        key = f"{loader}-{args.profile}"
         directory = ROOT / "build/release" / key
         [jar] = directory.glob("*.jar")
         if not jar.name.startswith(f"bigger-boats-{loader}-mc{args.profile}-") or jar.name.endswith("-candidate.jar"):
             parser.error(f"Expected the {loader} release jar in {directory}")
-        evidence = ROOT / "build/smoke-logs" / key
-        evidence.mkdir(parents=True, exist_ok=True)
-        (evidence / "report.json").unlink(missing_ok=True)
     else:
         [jar] = (output / ("candidates" if args.forge else "libs")).glob(f"bigger-boats-{loader}-mc{args.profile}-*-candidate.jar")
+    if export:
+        evidence = ROOT / ("build/smoke-logs" if args.release else "build/candidate-logs") / key
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / "report.json").unlink(missing_ok=True)
     digest = sha(jar)
     probe = output / "probes/bigger-boats-installed-test.jar"
     probe_digest = sha(probe)
@@ -118,7 +121,7 @@ def main():
             print(game, side, str(exc)[:300], flush=True)
             ok = False
         log = run / game / side / "console.log"
-        if args.release and log.exists():
+        if export and log.exists():
             shutil.copyfile(log, evidence / f"{game}-{side}.log")
         print(time.strftime("%H:%M:%S"), game, side, "PASS" if ok else "FAIL", flush=True)
         return {"minecraft": game, loader: profile["runtimes"][game], "side": side, "passed": ok}
@@ -126,10 +129,15 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(check, [(game, side) for game in games for side in sides]))
     report = {"profile": args.profile, "sha256": digest, "probe_sha256": probe_digest, "checks": results}
+    if args.forge:
+        report["commit"] = os.getenv("GITHUB_SHA") or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        report["logs"] = {f"{game}-{side}": sha(path) for game in games for side in sides
+                          if (path := run / game / side / "console.log").exists()}
     (run / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     if sha(jar) != digest or sha(probe) != probe_digest or not all(item["passed"] for item in results):
         raise SystemExit(1)
-    if args.release:
+    if export:
         shutil.copyfile(run / "report.json", evidence / "report.json")
 
 

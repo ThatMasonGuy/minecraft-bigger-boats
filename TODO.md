@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+- Installed Forge candidate jobs now export each tested jar, both sides'
+  logs, the commit, pins and hashes. All 44 offline checks and actionlint
+  passed. The local 59.0.5 server exited cleanly with test-only Forge
+  config cleanup. Audit all three ranges before promotion.
+
 - Pinned three Forge candidates for 24 stable games. The Mojang and
   Modrinth catalogs list 26 releases through 26.4.1. Forge Maven has
   no stable game build for 1.20.5 or 1.21.2. Verified installer checksums

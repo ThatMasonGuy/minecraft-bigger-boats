@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added Forge selection to the manual candidate workflow and a fast
+  representative build. Keep complete evidence separate from partial
+  checks and validate exact games, loader markers, hashes and commits.
+
 - Grouped Forge by the SRG boundary and the change to AbstractBoat.
   A metadata-only widening failed on 1.20.6 for `m_213801_` and on
   1.21.3 for `Boat.getMaxPassengers`. Shared the render-state capacity

@@ -1,0 +1,30 @@
+name: Installed Bigger Boats Forge checks
+description: Build one jar, verify it and launch every pinned client and dedicated server
+inputs:
+  range:
+    description: Exact key in modules/forge/profiles.json
+    required: true
+  release:
+    description: Select release output for an enabled group
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RANGE: ${{ inputs.range }}
+        RELEASE: ${{ inputs.release }}
+        LIBGL_ALWAYS_SOFTWARE: '1'
+        SDL_VIDEO_FORCE_EGL: '1'
+      run: |
+        set -euo pipefail
+        chmod +x ./gradlew
+        python3 -B modules/neoforge/prepare.py --forge --profile "$RANGE" --jobs 2
+        JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=4 ./gradlew -p modules/forge build installedTestJar \
+          "-Pforge_profile=$RANGE" "-Pforge_release=$RELEASE" --max-workers=3 --no-daemon --console=plain
+        flags=()
+        if [[ "$RELEASE" = true ]]; then flags+=(--release); fi
+        printf 'eula=true\n' > "$RUNNER_TEMP/eula.txt"
+        xvfb-run -a -s '-screen 0 1280x720x24' python3 -B modules/neoforge/smoke.py \
+          "$RANGE" --forge "${flags[@]}" --jobs 2 --eula "$RUNNER_TEMP/eula.txt"
+        python3 -B scripts/forge.py "$RANGE" --logs "${flags[@]}"

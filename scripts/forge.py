@@ -117,10 +117,79 @@ def inspect(blob, profile, version):
     return hashlib.sha256(blob).hexdigest()
 
 
+def select(request):
+    groups = catalog()
+    selected = list(groups) if request == "all" else request.split(",")
+    if not selected or set(selected) - groups.keys() or len(set(selected)) != len(selected):
+        raise ValueError(f"Select distinct Forge ranges from {list(groups)}")
+    return selected
+
+
+def verify_logs(label, profile, directory, digest, *, commit=None):
+    report = json.loads((directory / "report.json").read_bytes(), object_pairs_hook=unique)
+    checks = [dict(minecraft=game, forge=pin, side=side, passed=True)
+              for game, pin in profile["runtimes"].items() for side in ("server", "client")]
+    if (report["profile"] != label or report["checks"] != checks or report["sha256"] != digest
+            or not re.fullmatch(r"[a-f0-9]{64}", report["probe_sha256"])
+            or (commit and report["commit"] != commit)):
+        raise ValueError(f"Stale or incomplete Forge report for {label}")
+    renderer = "AbstractBoatRenderer" if profile["compat"] == "renderState" else "BoatRenderer"
+    for row in checks:
+        game, pin, side = row["minecraft"], row["forge"], row["side"]
+        raw = (directory / f"{game}-{side}.log").read_bytes()
+        if report["logs"][f"{game}-{side}"] != hashlib.sha256(raw).hexdigest():
+            raise ValueError(f"Changed Forge log for {game} {side}")
+        text = raw.decode(errors="replace")
+        markers = [f"BIGGERBOATS_FORGE_RUNTIME game={game} forge={pin}\n"]
+        if side == "client":
+            markers.append(f"BIGGERBOATS_FORGE_CLIENT_PASS renderer={renderer} geometryThrough=8")
+        else:
+            markers.extend(["Bigger Boats server started with maxPassengers=6.",
+                            "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=6 overflowRejected=true "
+                            "seatsSeparated=true driverVerified=true remount=true",
+                            "BIGGERBOATS_FORGE_SERVER_PASS", "Stopping server"])
+        if (not all(m in text.replace("\r\n", "\n") for m in markers)
+                or any(f in text for f in ("Mixin apply failed", "InjectionError", "InvalidMixinException",
+                                           "Missing metadata in pack mod:biggerboats", "Couldn't load mod:biggerboats",
+                                           "NoSuchMethodError", "NoClassDefFoundError", "ModLoadingException"))):
+            raise ValueError(f"Forge log failed for {game} {side}")
+    return report
+
+
+def verify_group(label, root, release=False, commit=None):
+    p = catalog()[label]
+    if release and not p["release"]:
+        raise ValueError("Cannot verify an unpromoted Forge group as a release")
+    key = "forge-" + label
+    build = root / "build"
+    folder = build / "release" / key if release else root / "modules/forge/build" / label / "candidates"
+    version = next(s.split("=")[1] for s in (ROOT / "gradle.properties").read_text().splitlines()
+                   if s.startswith("mod_version=")) + ("" if release else "-candidate")
+    [jar] = folder.glob("*.jar")
+    if jar.name != f"bigger-boats-forge-mc{label}-{version}.jar":
+        raise ValueError(f"Wrong Forge package {jar}")
+    digest = inspect(jar.read_bytes(), p, version)
+    logs = build / ("smoke-logs" if release else "candidate-logs") / key
+    report = verify_logs(label, p, logs, digest, commit=commit)
+    print("Verified", key, len(report["checks"]), "launches", digest)
+    return report
+
+
 if __name__ == "__main__":
+    import os
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=catalog())
-    parser.add_argument("version")
-    parser.add_argument("jar", type=Path)
+    parser.add_argument("profile", choices=catalog(), nargs="?")
+    parser.add_argument("version", nargs="?")
+    parser.add_argument("jar", type=Path, nargs="?")
+    parser.add_argument("--select")
+    parser.add_argument("--logs", action="store_true")
+    parser.add_argument("--release", action="store_true")
     args = parser.parse_args()
-    print("Verified Forge SHA-256", inspect(args.jar.read_bytes(), catalog()[args.profile], args.version))
+    if args.select is not None:
+        print("ranges=" + json.dumps(select(args.select)))
+    elif args.logs and args.profile:
+        verify_group(args.profile, ROOT, args.release, os.getenv("GITHUB_SHA"))
+    elif args.jar and args.version and args.profile:
+        print("Verified Forge SHA-256", inspect(args.jar.read_bytes(), catalog()[args.profile], args.version))
+    else:
+        parser.error("Choose a group and provide a version and jar or --logs")
