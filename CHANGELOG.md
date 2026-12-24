@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Recorded all Forge candidate pins, jar and probe SHA-256 values,
+  per-side log digests and two multiplayer rides after downloading the
+  successful GitHub artifacts and verifying all three packages.
+
 - Allow the standalone seven-client job to verify release bytes as well
   as candidates. It has no publishing steps or store credentials.
 

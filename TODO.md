@@ -2,6 +2,13 @@
 
 ## Current checkpoint
 
+- Audited the [Forge candidates](gradle/verification/forge-candidates.json)
+  at `e598f46` from [run 51545106578](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578).
+  All 48 checks passed, with 10, 6 and 32 launches across the three groups.
+  Verified every console log hash, side, marker, runtime, jar, probe and
+  commit. Local and hosted jar hashes match for all three. Next enable
+  the tested profiles and rebuild all loaders as 1.3.0 for rehearsal.
+
 - Added a separate `forge_ride_release=true` run to compare the multiplayer
   jar with a guarded rehearsal. Confirmed Gradle rejects release builds for
   a disabled range, 49 tests and actionlint passed. The original
