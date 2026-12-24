@@ -14,7 +14,7 @@ import tempfile
 import time
 import uuid
 
-from smoke import PROFILES, WORK as MATRIX, java_for, wanted
+from installed import PROFILES, WORK as MATRIX, java_for, wanted
 
 MODULE = Path(__file__).resolve().parent
 WORK = MODULE.parents[1] / "build/neo1211"

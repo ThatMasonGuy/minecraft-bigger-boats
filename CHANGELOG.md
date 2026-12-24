@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added the isolated Forge 1.21.1 pilot with the shared direct boat mixins,
+  configuration and tests. Shared installer and launcher code keeps separate
+  Forge installations, pinned client and server launch arguments and probes.
+  The pilot is unpublished and excluded from release planning.
+
 - Recorded the pre-Forge baseline on Gradle 9.8.0 with Java 17, 21 and 25.
   The current six profiles and the independent listing workflow remain intact.
 

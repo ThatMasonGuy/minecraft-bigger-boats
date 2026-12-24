@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- Forge 52.1.22 pilot passed on installed Minecraft 1.21.1, JDK 21,
+  with candidate SHA-256 `460365e9c76079104721a2c27f579ed9a5c3684971cfed37a39887323f028865`.
+  The client found the BoatRenderer injection and checked geometry through
+  eight. The dedicated server verified six seats, overflow, spacing, driver
+  and remount. Verified native metadata, Java 17 classes, icon and licenses.
+  All 41 offline tests and the 1.21.2 NeoForge client/server rerun passed.
+  Next probe SRG and official-name ranges and test stock clients.
+
 - Started the Forge port from clean [main a386b2a](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50608532648).
   On 2026-12-24 all 41 offline tests, Fabric buildAllVersions and
   verifySmokeTestMatrix, and both NeoForge build and installedTestJar

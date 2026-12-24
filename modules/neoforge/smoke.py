@@ -1,103 +1,25 @@
-"""Launch installed NeoForge with a packaged mod and a separate test probe."""
+"""Launch installed Forge or NeoForge with a packaged mod and a separate test probe."""
 import argparse
 import concurrent.futures
-import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 
-MODULE = Path(__file__).resolve().parent
-ROOT = MODULE.parents[1]
-WORK = ROOT / "build/neo-matrix"
-PROFILES = json.loads((MODULE / "profiles.json").read_bytes())
-WINDOWS = sys.platform == "win32"
+if __package__:
+    from . import installed
+else:
+    import installed
+
+MODULE, ROOT, WORK = installed.MODULE, installed.ROOT, installed.WORK
+PROFILES, sha = installed.PROFILES, installed.sha
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def java_for(game):
-    version = 25 if game.startswith("26.") else 17 if game in {"1.20.2", "1.20.3", "1.20.4"} else 21
-    return Path(os.environ[f"JAVA_HOME_{version}_X64"]) / ("bin/java.exe" if WINDOWS else "bin/java")
-
-
-def wanted(lib):
-    system = "windows" if WINDOWS else "linux"
-    if lib.get("rules") and {"action": "allow", "os": {"name": system}} not in lib["rules"]:
-        return False
-    return not lib["name"].endswith(("windows-arm64", "windows-x86"))
-
-
-def client_args(folder, install, mc, nf):
-    version = install / "versions" / mc
-    game = json.loads((version / f"{mc}.json").read_bytes())
-    loader = f"neoforge-{nf}"
-    neo = json.loads((install / f"versions/{loader}/{loader}.json").read_bytes())
-    if neo["inheritsFrom"] != mc or neo["id"] != loader:
-        raise RuntimeError(f"Wrong installed NeoForge client for {mc}")
-    libs = install / "libraries"
-    paths = [libs / lib["downloads"]["artifact"]["path"] for lib in neo["libraries"]]
-    replaced = {tuple(lib["name"].split(":")[:2]) for lib in neo["libraries"]}
-    for lib in game["libraries"]:
-        if tuple(lib["name"].split(":")[:2]) in replaced or not wanted(lib):
-            continue
-        paths.append(WORK / "mc-libs" / lib["downloads"]["artifact"]["path"])
-    paths.append(version / f"{mc}.jar")
-    for path in paths:
-        if not path.is_file():
-            raise FileNotFoundError(path)
-    jvm = [arg.replace("${library_directory}", str(libs)).replace("${classpath_separator}", os.pathsep)
-           .replace("${version_name}", mc) for arg in neo["arguments"]["jvm"]]
-    if mc.startswith("26."):
-        jvm.extend(["--enable-native-access=ALL-UNNAMED", "--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED"])
-    (folder / "options.txt").write_text("""version:3955
-onboardAccessibility:false
-pauseOnLostFocus:false
-enableVsync:false
-soundCategory_master:0.0
-maxFps:30
-renderDistance:2
-mipmapLevels:0
-""")
-    return [*jvm, "-cp", os.pathsep.join(map(str, paths)), neo["mainClass"], *neo["arguments"]["game"],
-            "--version", loader, "--gameDir", str(folder), "--assetsDir", str(WORK / "assets"),
-            "--assetIndex", game["assetIndex"]["id"], "--accessToken", "0", "--username", "BoatSmoke",
-            "--uuid", "6ee05260df2831edb159f560d7c510af", "--width", "520", "--height", "320"]
-
-
-def server_args(folder, install, nf, eula):
-    if "eula=true" not in eula.read_text().splitlines():
-        raise RuntimeError("Provide an accepted EULA from the disposable test server")
-    shutil.copyfile(eula, folder / "eula.txt")
-    shutil.copytree(install / "libraries", folder / "libraries", copy_function=os.link)
-    (folder / "config").mkdir()
-    (folder / "config/bigger-boats.properties").write_text("maxPassengers=6\n")
-    (folder / "server.properties").write_text("""server-ip=127.0.0.1
-server-port=0
-online-mode=false
-enforce-secure-profile=false
-difficulty=peaceful
-spawn-protection=0
-view-distance=3
-simulation-distance=3
-sync-chunk-writes=false
-level-type=minecraft:flat
-generate-structures=false
-generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}
-""")
-    args = "win_args.txt" if WINDOWS else "unix_args.txt"
-    return [f"@libraries/net/neoforged/neoforge/{nf}/{args}", "nogui"]
-
-
-def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest):
+def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest, forge=False):
     nf = profile["runtimes"][game]
-    install = WORK / "installed" / game
+    install = (installed.FORGE_WORK if forge else WORK) / "installed" / game
     folder = run / game / side
     mods = folder / "mods"
     mods.mkdir(parents=True)
@@ -106,20 +28,29 @@ def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest):
     if sha(staged) != digest or sha(staged_probe) != probe_digest:
         raise RuntimeError("Artifact changed while staging")
     renderer = "AbstractBoatRenderer" if profile["compat"] == "renderState" else "BoatRenderer"
-    args = (server_args(folder, install, nf, eula) if side == "server"
-            else client_args(folder, install, game, nf))
+    args = (installed.server_args(folder, install, nf, eula, game if forge else None) if side == "server"
+            else installed.client_args(folder, install, game, nf, forge))
     log = folder / "console.log"
-    env = {k: v for k, v in os.environ.items()
-           if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "CLASSPATH")}
+    loader = "FORGE" if forge else "NEOFORGE"
+    cmd = installed.command(game, folder, args, "-Dbiggerboats.installedTest=true",
+                            f"-Dbiggerboats.renderer={renderer}")
     with log.open("wb") as output:
-        result = subprocess.run([java_for(game), "-Xmx2G", "-XX:ActiveProcessorCount=4",
-                                 "-Dbiggerboats.installedTest=true", f"-Dbiggerboats.renderer={renderer}", *args],
-                                cwd=folder, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
-                                timeout=180, env=env)
+        with subprocess.Popen(cmd, cwd=folder, env=installed.isolated_env(folder),
+                              stdin=subprocess.PIPE if forge and side == "server" else subprocess.DEVNULL,
+                              stdout=output, stderr=subprocess.STDOUT) as result:
+            try:
+                result.wait(timeout=240)
+            finally:
+                if result.poll() is None:
+                    result.kill()
     text = log.read_text(errors="replace")
-    marker = f"BIGGERBOATS_NEOFORGE_{side.upper()}_PASS"
+    marker = f"BIGGERBOATS_{loader}_{side.upper()}_PASS"
     passed = (result.returncode == 0 and marker in text and sha(staged) == digest
               and sha(staged_probe) == probe_digest)
+    if forge:
+        passed &= f"BIGGERBOATS_FORGE_RUNTIME game={game} forge={nf}" in text
+        passed &= not any(error in text for error in ("Mixin apply failed", "InjectionError", "InvalidMixinException",
+                           "NoSuchMethodError", "NoClassDefFoundError", "Failed to load mod", "ModLoadingException"))
     if side == "server":
         passed &= ("Bigger Boats server started with maxPassengers=6." in text
                    and "BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS riders=6 overflowRejected=true "
@@ -140,7 +71,8 @@ def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("profile")
+    parser.add_argument("--forge", action="store_true")
     parser.add_argument("--release", action="store_true",
                         help="Test the complete release profile and export its report and console logs")
     parser.add_argument("--games", nargs="+", help="Subset of exact game labels")
@@ -148,35 +80,39 @@ def main():
     parser.add_argument("--eula", type=Path, default=ROOT / "build/neo1211/server/eula.txt")
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
-    profile = PROFILES[args.profile]
+    loader = "forge" if args.forge else "neoforge"
+    profiles = installed.FORGE_PROFILES if args.forge else PROFILES
+    if args.profile not in profiles:
+        parser.error(f"Unknown {loader} profile")
+    profile = profiles[args.profile]
     games = args.games or list(profile["runtimes"])
     if set(games) - profile["runtimes"].keys() or len(set(games)) != len(games):
         parser.error("Expected distinct game labels from the selected profile")
-    output = MODULE / "build" / args.profile
+    output = (installed.FORGE if args.forge else MODULE) / "build" / args.profile
     if args.release:
         if profile.get("release") is not True or args.games or args.side != "both":
             parser.error("Release smoke requires an enabled profile, all games and both sides")
-        key = f"neoforge-{args.profile}"
+        key = f"{loader}-{args.profile}"
         directory = ROOT / "build/release" / key
         [jar] = directory.glob("*.jar")
-        if not jar.name.startswith(f"bigger-boats-neoforge-mc{args.profile}-") or jar.name.endswith("-candidate.jar"):
-            parser.error(f"Expected the NeoForge release jar in {directory}")
+        if not jar.name.startswith(f"bigger-boats-{loader}-mc{args.profile}-") or jar.name.endswith("-candidate.jar"):
+            parser.error(f"Expected the {loader} release jar in {directory}")
         evidence = ROOT / "build/smoke-logs" / key
         evidence.mkdir(parents=True, exist_ok=True)
         (evidence / "report.json").unlink(missing_ok=True)
     else:
-        [jar] = (output / "libs").glob(f"bigger-boats-neoforge-mc{args.profile}-*-candidate.jar")
+        [jar] = (output / ("candidates" if args.forge else "libs")).glob(f"bigger-boats-{loader}-mc{args.profile}-*-candidate.jar")
     digest = sha(jar)
     probe = output / "probes/bigger-boats-installed-test.jar"
     probe_digest = sha(probe)
     sides = ["server", "client"] if args.side == "both" else [args.side]
-    run = Path(tempfile.mkdtemp(prefix="smoke-", dir=WORK))
+    run = Path(tempfile.mkdtemp(prefix="smoke-", dir=installed.FORGE_WORK if args.forge else WORK))
     print(run, jar.name, digest, flush=True)
 
     def check(pair):
         game, side = pair
         try:
-            ok = launch(game, side, profile, jar, probe, args.eula, run, digest, probe_digest)
+            ok = launch(game, side, profile, jar, probe, args.eula, run, digest, probe_digest, args.forge)
         except (OSError, subprocess.TimeoutExpired, RuntimeError) as exc:
             print(game, side, str(exc)[:300], flush=True)
             ok = False
@@ -184,7 +120,7 @@ def main():
         if args.release and log.exists():
             shutil.copyfile(log, evidence / f"{game}-{side}.log")
         print(time.strftime("%H:%M:%S"), game, side, "PASS" if ok else "FAIL", flush=True)
-        return {"minecraft": game, "neoforge": profile["runtimes"][game], "side": side, "passed": ok}
+        return {"minecraft": game, loader: profile["runtimes"][game], "side": side, "passed": ok}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = list(pool.map(check, [(game, side) for game in games for side in sides]))
