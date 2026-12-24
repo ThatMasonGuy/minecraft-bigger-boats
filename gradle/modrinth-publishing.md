@@ -9,9 +9,9 @@ The release workflow publishes files and changelogs. Follow the separate
 project pages or [update just the CurseForge description](modrinth-project-pages.md#push-the-curseforge-description)
 when requested. Listing checks need no jar build or version bump.
 
-## Choose files for either loader
+## Choose files by loader
 
-Leave `release_profiles` empty for four Fabric and two NeoForge jars.
+Leave `release_profiles` empty for four Fabric, two NeoForge and three Forge jars.
 For a subset, use the exact comma-separated selectors below. Each selector
 gets one validation job and one `validated-<selector>` artifact. The same
 file goes to both stores when `destination=both`.
@@ -24,6 +24,14 @@ file goes to both stores when `destination=both`.
 | `26.1-26.4.1` | Fabric | 7 | `+mc26.1-26.4.1` |
 | `neoforge-1.20.2-1.21.1` | NeoForge | 7 | `+neoforge-mc1.20.2-1.21.1` |
 | `neoforge-1.21.2-26.4.1` | NeoForge | 17 | `+neoforge-mc1.21.2-26.4.1` |
+| `forge-1.20-1.20.4` | Forge | 5 | `+forge-mc1.20-1.20.4` |
+| `forge-1.20.6-1.21.1` | Forge | 3 | `+forge-mc1.20.6-1.21.1` |
+| `forge-1.21.3-26.4.1` | Forge | 16 | `+forge-mc1.21.3-26.4.1` |
+
+For a Forge-only rehearsal, use `dry_run=true`, `destination=both` and
+`release_profiles=forge-1.20-1.20.4,forge-1.20.6-1.21.1,forge-1.21.3-26.4.1`.
+Only enabled [Forge ranges](../modules/forge/profiles.json) appear here.
+Both stores use `bigger-boats-forge-mc<range>-<mod_version>.jar`.
 
 For a NeoForge-only rehearsal, use `dry_run=true`, `destination=both`
 and `release_profiles=neoforge-1.20.2-1.21.1,neoforge-1.21.2-26.4.1`.
@@ -83,12 +91,15 @@ mod version type for each Minecraft line. A Fabric worker calls
 A NeoForge worker builds the release and test jars separately, installs
 only its pinned runtimes and runs [installed client and server checks](neoforge-porting.md#verify-the-exact-release-file)
 under Xvfb. The disposable CI server uses the same EULA setting as the
-Fabric smoke job. The seven-client diagnostic stays local.
+Fabric smoke job. A [Forge worker](forge-porting.md#release-builds) runs the
+same checks with Forge installations. The separate seven-client tests
+run locally or, for Forge, in the manual candidate workflow.
 
-Neither worker receives publishing secrets. Its validated artifact contains
-the mod jar, launch logs and an upload plan including SHA-512. The NeoForge
-worker also saves a report of every exact game, loader pin and side. The
-worker and upload job compare this report to the checked-out profile,
+Validation workers receive no publishing secrets. Each validated artifact
+contains the mod jar, launch logs and an upload plan including SHA-512.
+Both native loaders save a report of each exact game, loader pin and
+side. Forge also checks the source commit and individual log hashes.
+The worker and upload job compare the report to the checked-out profile,
 verify pass markers and match the jar SHA-256. They read the packaged TOML
 files together to check the mod version, dependencies and exact game list.
 
@@ -97,7 +108,7 @@ downloaded artifact against the plan and checkout, prepare the store
 metadata and, on a real run, submit the files. Modrinth receives one
 loader per file. CurseForge receives the numeric IDs for that loader,
 the exact games, Client and Server. Both stores receive the same notes
-and release channel for a given jar. NeoForge has no Fabric API dependency.
+and release channel for a given jar. Only Fabric depends on Fabric API.
 For Fabric, send the required CurseForge relation's
 `projectID` as the JSON integer `306612`. The live API rejects a quoted ID
 even though the upload documentation shows one.
@@ -126,12 +137,12 @@ even though the upload documentation shows one.
   may differ. Before submitting anything, check the plans as usual
   and compare loader, games, version, filename and SHA-512 against the
   listed Modrinth primary files. Use the original selector including
-  `neoforge-` for NeoForge recovery.
+  `neoforge-` or `forge-` for native loader recovery.
   A missing or mismatched file stops the entire selection.
 - To test locally, run `python -B -m unittest discover -s scripts` with Python
   3.11+. The root `publishModrinthDryRun` and explicitly confirmed
   `publishModrinth` Gradle tasks handle Fabric on Modrinth only.
-  Use the workflow for NeoForge and joint releases.
+  Use the workflow for NeoForge, Forge and joint releases.
 
 ## NeoForge dry run
 
@@ -328,9 +339,10 @@ release notes and packaged classes.
 ## Release Notes
 
 The workflow reads `gradle/release-notes/<mod_version>.md` for both stores.
-Keep installation guidance accurate for both loaders. A shared file is
-the default. If `gradle/release-notes/neoforge/<mod_version>.md` exists,
-both stores use it on the NeoForge files only. The
+Keep installation guidance accurate for every loader. Both stores use
+the shared file by default. If `gradle/release-notes/forge/<mod_version>.md`
+or `gradle/release-notes/neoforge/<mod_version>.md` exists, both stores
+use the override for that loader alone. The
 [NeoForge rehearsal notes](release-notes/neoforge/1.1.1.md) leave the
 [published Fabric 1.1.1 notes](release-notes/1.1.1.md) intact. The
 rehearsal does not create a new version or update the project page.

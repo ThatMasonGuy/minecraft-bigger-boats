@@ -483,5 +483,5 @@ of occupied boats in a world remains separate.
 5. Exercise a mixed selection, a loader-only dry run and a missing-store
    recovery. Check the two plans' SHA-512 values against the archived
    file. Inspect the changelog as well as tags for old installation advice.
-   See the [selector table](modrinth-publishing.md#choose-files-for-either-loader)
+   See the [selector table](modrinth-publishing.md#choose-files-by-loader)
    and [recovery steps](modrinth-publishing.md#recovery).

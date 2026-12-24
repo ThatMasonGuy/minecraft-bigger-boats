@@ -11,7 +11,8 @@ testing before publishing.
 
 Treat each loader independently. The [NeoForge guide](neoforge-porting.md)
 shows how to share sources while using just two different build anchors
-for the 24 games that also have Fabric builds.
+for 24 games. The [Forge guide](forge-porting.md) covers three anchors
+and a different set of 24 games. Check each manifest separately.
 
 ## Bigger Boats Drift Points
 
@@ -27,12 +28,15 @@ for the 24 games that also have Fabric builds.
 
 Do not call a profile publish-ready until:
 
-- The profile passes Fabric `buildRelease` or the [NeoForge release build](neoforge-porting.md#produce-release-jars)
+- The profile passes Fabric `buildRelease`, the [NeoForge build](neoforge-porting.md#produce-release-jars) or the [Forge build](forge-porting.md#release-builds)
 - packaged metadata verifies the Bigger Boats id, icon, licenses, and mixins
 - Fabric client and server smoke print `BIGGERBOATS_SMOKE_TEST_PASS`
   and `BIGGERBOATS_SERVER_SMOKE_TEST_PASS` respectively
 - NeoForge installed checks print `BIGGERBOATS_NEOFORGE_CLIENT_PASS`
   and `BIGGERBOATS_NEOFORGE_SERVER_PASS` for every pin in the report
+- Forge checks print `BIGGERBOATS_FORGE_RUNTIME`, then the matching
+  `BIGGERBOATS_FORGE_CLIENT_PASS` or `BIGGERBOATS_FORGE_SERVER_PASS`
+  for each game and side with matching report and log digests
 - server checks print `BIGGERBOATS_SERVER_FUNCTIONAL_TEST_PASS` on every version
 - neither launcher reports a missing Bigger Boats mixin target
 - release notes exist for the active `mod_version`

@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- All nine 1.3.0 jars built locally, including both NeoForge test mods and
+  the Fabric smoke matrix check. An extra Windows launch pair on 26.4.1
+  with Forge 68.0.2 passed. See the [Forge guide](gradle/forge-porting.md)
+  for exact commands, boundaries and beta channels. Parsed eight PowerShell
+  blocks, checked local links, ran 50 offline tests and confirmed both store
+  listings still match. Proposed copy is outside the parsed fields. Await
+  the full rehearsal and retry transient dependency download failures only.
+
 - Prepared 1.3.0 for rehearsal with all three audited Forge groups.
   The nine selectors cover 26 Fabric, 24 NeoForge and 24 Forge games.
   Verified all three local Forge release jars, 50 offline tests and

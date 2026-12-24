@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Documented Forge installation, version discovery, tested boundaries,
+  installer setup, checks, multiplayer scope and next-game procedure.
+  Included review-only store wording without changing the active fields.
+
 - Enabled three Forge profiles for 1.3.0 after the complete candidate
   audit. Added shared player notes and a representative Forge release
   check to the Fabric and NeoForge push and PR workflow.

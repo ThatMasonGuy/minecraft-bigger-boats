@@ -4,6 +4,16 @@ The supported Fabric matrix covers 26 stable Minecraft versions across four jars
 All seven stable 26.x launches use one release file and each exact runtime's
 matching Fabric API. The previous 1.1.0 runs included 26.3 Snapshot 1.
 
+## Forge release checks
+
+Use the [Forge instructions](forge-porting.md) for candidate and release
+commands. Each of the three jars gets a fresh client and dedicated server
+per [pin](../modules/forge/profiles.json). The probe checks the installed
+game and loader, renderer injection and geometry through eight, plus
+six riders, overflow, spacing, driver and remount on the server. A separate
+1.21.1 exercise connects seven clients twice and checks the model transform
+in a real frame. See the [candidate results](verification/forge-candidates.json).
+
 ## NeoForge release checks
 
 The two [enabled profiles](../modules/neoforge/profiles.json) require
@@ -110,9 +120,9 @@ the next loader update using the [26.4 diagnostic](neoforge-porting.md#diagnose-
 
 The root `ciValidation` and `publishValidation` tasks run Fabric client
 and dedicated-server checks. The joint workflow also runs
-[NeoForge release checks](#neoforge-release-checks) when selected.
-An unfiltered run covers 26 Fabric and 24 NeoForge game versions on
-each side, for 100 launches.
+[NeoForge](#neoforge-release-checks) and [Forge](#forge-release-checks)
+checks when selected. An unfiltered run covers 26 Fabric, 24 NeoForge
+and 24 Forge game versions on each side, for 148 launches.
 
 Client pass marker:
 

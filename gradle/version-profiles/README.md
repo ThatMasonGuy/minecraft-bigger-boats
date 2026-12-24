@@ -7,9 +7,14 @@ Use [NeoForge profiles](../../modules/neoforge/profiles.json) and
 [`-Pneo_profile`](../neoforge-porting.md#produce-release-jars) for the
 two NeoForge builds. The properties in this directory are for Fabric.
 Keep experimental NeoForge ranges out of the workflow by leaving
-`release` unset or false. The [store selector](../modrinth-publishing.md#choose-files-for-either-loader)
+`release` unset or false. The [store selector](../modrinth-publishing.md#choose-files-by-loader)
 adds `neoforge-` to the range. Gradle and the installed launcher take
 the range alone.
+
+Use the [Forge profiles](../../modules/forge/profiles.json) for the three
+Forge builds. Set `"release": false` for any untested group. The selector
+uses `forge-`, the build and launcher use the plain range. See the
+[Forge guide](../forge-porting.md) for exact pins and Java targets.
 
 ## Goal
 
