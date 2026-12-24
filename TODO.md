@@ -2,6 +2,13 @@
 
 ## Current checkpoint
 
+- [Fast build 51547571181](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547571181)
+  passed on the rehearsal commit. When the latest range is a candidate,
+  use the last enabled Forge range in the fast build. All 50 tests and
+  actionlint passed. An in-memory check of the three local jars rejected
+  all 38 altered packages, including changed loader, version, game list,
+  side, licenses, mixins and test classes. Await the remaining hosted jobs.
+
 - All nine 1.3.0 jars built locally, including both NeoForge test mods and
   the Fabric smoke matrix check. An extra Windows launch pair on 26.4.1
   with Forge 68.0.2 passed. See the [Forge guide](gradle/forge-porting.md)

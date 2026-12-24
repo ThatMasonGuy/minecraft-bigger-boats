@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Let push and PR builds select the last enabled Forge range even when
+  the render-state range is temporarily disabled for a new game.
+
 - Documented Forge installation, version discovery, tested boundaries,
   installer setup, checks, multiplayer scope and next-game procedure.
   Included review-only store wording without changing the active fields.

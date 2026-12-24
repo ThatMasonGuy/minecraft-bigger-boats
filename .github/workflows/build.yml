@@ -49,7 +49,8 @@ jobs:
         run: |
           set -euo pipefail
           manifest=modules/forge/profiles.json
-          range=$(jq -er '[to_entries[] | select(.value.release and .value.compat == "renderState")] | last | .key' "$manifest")
+          # The newest range may still be a disabled candidate on a porting branch.
+          range=$(jq -er '[to_entries[] | select(.value.release == true)] | last | .key' "$manifest")
           anchor=$(jq -er --arg range "$range" '.[$range].anchor' "$manifest")
           python3 -B modules/neoforge/prepare.py --forge --games "$anchor"
           ./gradlew -p modules/forge build installedTestJar "-Pforge_profile=$range" -Pforge_release=true \
