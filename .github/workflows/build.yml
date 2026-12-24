@@ -45,10 +45,14 @@ jobs:
               "-Pneo_profile=$profile" --project-cache-dir ".gradle/neoforge-$profile" \
               --no-daemon --console=plain
           done
-      - name: Build and inspect one Forge candidate
+      - name: Build and inspect a representative Forge release
         run: |
-          python3 -B modules/neoforge/prepare.py --forge --games 1.21.8
-          ./gradlew -p modules/forge build installedTestJar -Pforge_profile=1.21.3-26.4.1 \
+          set -euo pipefail
+          manifest=modules/forge/profiles.json
+          range=$(jq -er '[to_entries[] | select(.value.release and .value.compat == "renderState")] | last | .key' "$manifest")
+          anchor=$(jq -er --arg range "$range" '.[$range].anchor' "$manifest")
+          python3 -B modules/neoforge/prepare.py --forge --games "$anchor"
+          ./gradlew -p modules/forge build installedTestJar "-Pforge_profile=$range" -Pforge_release=true \
             --max-workers=3 --no-daemon --console=plain
       - name: capture build artifacts
         uses: actions/upload-artifact@v4

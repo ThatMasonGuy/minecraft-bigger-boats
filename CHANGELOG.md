@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Enabled three Forge profiles for 1.3.0 after the complete candidate
+  audit. Added shared player notes and a representative Forge release
+  check to the Fabric and NeoForge push and PR workflow.
+
 - Recorded all Forge candidate pins, jar and probe SHA-256 values,
   per-side log digests and two multiplayer rides after downloading the
   successful GitHub artifacts and verifying all three packages.

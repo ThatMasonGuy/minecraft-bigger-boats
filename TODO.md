@@ -2,6 +2,13 @@
 
 ## Current checkpoint
 
+- Prepared 1.3.0 for rehearsal with all three audited Forge groups.
+  The nine selectors cover 26 Fabric, 24 NeoForge and 24 Forge games.
+  Verified all three local Forge release jars, 50 offline tests and
+  actionlint. The fast workflow builds one representative Forge release.
+  Next check all nine rebuilt files in the guarded dry run and compare
+  multiplayer and release SHA-256. No release or listing write requested.
+
 - Audited the [Forge candidates](gradle/verification/forge-candidates.json)
   at `e598f46` from [run 51545106578](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578).
   All 48 checks passed, with 10, 6 and 32 launches across the three groups.

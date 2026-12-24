@@ -29,6 +29,14 @@ class ForgeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(forge.version_rows(games, coords, tags, groups))
 
+    def test_release_selection(self):
+        profiles = publish.profiles(publish.properties("gradle.properties"), "")
+        ids = [p["profile_id"] for p in profiles.values()]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual([key for key, p in profiles.items() if p["loader"] == "forge"],
+                         ["forge-1.20-1.20.4", "forge-1.20.6-1.21.1", "forge-1.21.3-26.4.1"])
+        self.assertEqual(len(profiles), 9)
+
     def test_selection(self):
         self.assertEqual(forge.select("all"), list(forge.catalog()))
         for request in ("", "all,all", "unknown", "1.20-1.20.4,1.20-1.20.4", "1.21.2", "neoforge-1.20.2-1.21.1"):
