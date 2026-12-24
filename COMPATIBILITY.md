@@ -1,9 +1,9 @@
 # Compatibility
 
-Bigger Boats 1.3.0 targets 26 stable games with four Fabric jars, 24 with
+Bigger Boats 1.3.0 supports 26 stable games with four Fabric jars, 24 with
 two NeoForge jars and 24 with three Forge jars. The two 24-game sets
-differ. The [published files](gradle/modrinth-publishing.md#publish-history)
-are still 1.2.0 and 1.2.1 for Fabric and NeoForge.
+differ. See the [nine published files](gradle/modrinth-publishing.md#publish-history)
+and [verification record](gradle/verification/1.3.0-release.json).
 
 ## Fabric release profiles
 

@@ -36,6 +36,11 @@ included.
 
 ## Verified builds
 
+- [Published 1.3.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.3.0)
+  from `e680f29`. All three Forge files passed the [48 installed
+  checks](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066) again and matched the
+  [verified downloads](verification/1.3.0-release.json) on both stores.
+
 - Audited [48 candidate launches](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578)
   on `e598f46` before promotion. The [candidate record](verification/forge-candidates.json)
   includes the [ride results](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170)

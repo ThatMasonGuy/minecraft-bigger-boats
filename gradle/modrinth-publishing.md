@@ -191,6 +191,49 @@ release records. No store received a file in either rehearsal.
 
 ## Publish History
 
+### 1.3.0 on 2026-12-24
+
+[PR #14](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/14) added Forge. The annotated tag and
+[GitHub Release v1.3.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.3.0) point to
+`e680f299d59a4f412d368a72ea3c62f060f861d3`, the merge commit used for both runs.
+
+Both runs used all nine profiles, the release channel and listed visibility.
+The [main dry run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51557692183) passed 148 launches after two validation
+retries for a Maven Central HTTP 429 on JUnit and a Minecraft asset
+download failure. GitHub skipped the upload step.
+
+The [publish run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066) repeated all 148 launches.
+The first attempt stopped when the 1.20.2 asset download failed, before
+the release job ran. Retrying only the failed job completed validation.
+GitHub uploaded each file once per store.
+
+| Loader | Minecraft | Modrinth | CurseForge |
+| --- | --- | --- | --- |
+| Fabric | 1.20–1.21.1 | [27PC4sIL](https://modrinth.com/mod/bigger-boats/version/27PC4sIL) | [10573111](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573111) |
+| Fabric | 1.21.2–1.21.8 | [fOMwYDf7](https://modrinth.com/mod/bigger-boats/version/fOMwYDf7) | [10573113](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573113) |
+| Fabric | 1.21.9–1.21.11 | [IIMrn8tG](https://modrinth.com/mod/bigger-boats/version/IIMrn8tG) | [10573114](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573114) |
+| Fabric | 26.1–26.4.1 | [kZe2A1j3](https://modrinth.com/mod/bigger-boats/version/kZe2A1j3) | [10573115](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573115) |
+| NeoForge | 1.20.2–1.21.1 | [IgeZrST5](https://modrinth.com/mod/bigger-boats/version/IgeZrST5) | [10573116](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573116) |
+| NeoForge | 1.21.2–26.4.1 | [q2qhdDtU](https://modrinth.com/mod/bigger-boats/version/q2qhdDtU) | [10573117](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573117) |
+| Forge | 1.20–1.20.4 | [58LrAW3z](https://modrinth.com/mod/bigger-boats/version/58LrAW3z) | [10573118](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573118) |
+| Forge | 1.20.6–1.21.1 | [yhOeNvtz](https://modrinth.com/mod/bigger-boats/version/yhOeNvtz) | [10573120](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573120) |
+| Forge | 1.21.3–26.4.1 | [64IkYl07](https://modrinth.com/mod/bigger-boats/version/64IkYl07) | [10573121](https://www.curseforge.com/minecraft/mc-mods/bigger-boats/files/10573121) |
+
+Modrinth listed all nine versions. The CurseForge author dashboard
+marked all nine files as Approved and the public Files tab showed them.
+Each store's loader filters returned four Fabric, two NeoForge and three
+Forge files for 1.3.0. Only the Fabric files require Fabric API.
+
+All 18 downloads matched the validated jars byte for byte. Both dry runs
+produced identical jars. See the [SHA-256 and SHA-512 hashes and validation
+jobs](verification/1.3.0-release.json).
+
+The [pre-merge rehearsal](#130-dry-run) records the exact loader pins
+and catalog IDs. See the [Forge guide](forge-porting.md#verified-builds)
+for the two multiplayer tests. The [main build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51557652987)
+and [tag build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51567531801) each produced
+seven jars identical to the published files.
+
 ### 1.2.1 on 2026-12-18
 
 [PR #12](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/12) extended the existing Fabric and NeoForge jars to Minecraft 26.4.1.

@@ -132,7 +132,7 @@ The command reads the rendered result back and reports summary drift separately.
 
 ### Forge copy for review
 
-Hold these edits until the 1.3.0 files have been published and verified.
+The 1.3.0 files are published. These edits still need separate approval.
 The current shared copy below remains active. Review the following
 three changes together. The CurseForge summary needs a separate manual
 edit if approved. Keep the rest of the page and both galleries unchanged.
@@ -177,6 +177,13 @@ Start the server once to create `config/bigger-boats.properties`. Set `maxPassen
 Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-bigger-boats/issues/new) and include your Minecraft version and loader.
 
 ## Live Update Record
+
+- 2026-12-24. Published [1.3.0 for all three loaders](modrinth-publishing.md#publish-history).
+  Checked the summary and description on both stores before and after release.
+  Both read-only commands matched. The active copy still describes Fabric
+  and NeoForge and recommends 1.2.1 for Minecraft 26.4.1.
+  The [proposed Forge wording](#forge-copy-for-review) remains outside
+  the synced fields. No listing or gallery changes.
 
 - 2026-12-20. Verified the [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13)
   workflow on `main` at [f836690](https://github.com/ThatMasonGuy/minecraft-bigger-boats/commit/f8366904af537cee14c6cb0460bda9e9acb5474f).

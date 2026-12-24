@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-24
+
+- Merged [PR #14](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/14) and tagged
+  `e680f299d59a4f412d368a72ea3c62f060f861d3` as `v1.3.0` after the
+  [guarded publish](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066). Both main runs passed 148 launches.
+  All nine Modrinth versions were listed and all nine CurseForge files
+  were approved. All 18 downloads matched the validated jars.
+  Recorded [file IDs and hashes](gradle/verification/1.3.0-release.json)
+  and refreshed the Fabric smoke matrix. Checked both stores read-only.
+
 - Audited the [1.3.0 dry run](gradle/modrinth-publishing.md#130-dry-run).
   All nine jars passed 148 launches. Matched both stores' 18 plans to
   tested bytes and mocked multipart requests. The upload step was skipped.

@@ -2,19 +2,20 @@
 
 ## Current checkpoint
 
-- 2026-12-24. Bigger Boats 1.3.0 is ready for review on
-  `codex/bigger-boats-forge`. The [both-store rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547569858)
-  passed on `64e121c` after retrying one rate-limited Maven download.
-  Audited [nine jars, 148 launches and 18 plans](gradle/verification/1.3.0-rehearsal.json).
-  The live step was skipped. No receipts, release, tag or listing edits.
-  [Seven players on Forge 1.21.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
-  passed both rides with the same release jar. The other games have
-  installed client and dedicated server coverage.
-- Next review the draft PR. After merge, rerun the guarded dry run on
-  main. Keep publishing, tags, GitHub Releases and live listing changes
-  subject to approval. Both read checks still match. The [proposed copy](gradle/modrinth-project-pages.md#forge-copy-for-review)
-  remains outside the synced fields. Use the [Forge guide](gradle/forge-porting.md#next-stable-game)
-  to add the next stable game.
+- Released [Bigger Boats 1.3.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/releases/tag/v1.3.0) on 2026-12-24 from
+  `e680f299d59a4f412d368a72ea3c62f060f861d3` after [PR #14](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/14).
+  The [dry run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51557692183) and [publish run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066) each
+  passed 148 launches. Verified nine listed Modrinth versions, nine approved
+  CurseForge files and [all 18 downloads](gradle/verification/1.3.0-release.json).
+  The annotated tag points to the publish commit. See the [file links](gradle/modrinth-publishing.md#publish-history).
+- Both store descriptions still match the synced Markdown, which names
+  Fabric and NeoForge. The [Forge wording](gradle/modrinth-project-pages.md#forge-copy-for-review)
+  awaits separate approval. Changing the CurseForge summary is a manual step.
+  Follow the [listing guide](gradle/modrinth-project-pages.md#sync-the-listings)
+  for any authorized changes.
+- For the next Minecraft release, use the [Forge instructions](gradle/forge-porting.md#next-stable-game).
+  Check all loaders independently. The 1.21.1 [seven-player rides](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
+  used the release jar and remain separate from the installed checks.
 
 ### Forge verification history
 
@@ -54,7 +55,7 @@
 - The [manual listing workflow](.github/workflows/sync-store-pages.yml)
   passed actionlint and local dispatch guard checks. All 41 offline tests
   passed. Direct Core API reads and writes to either store used mocks only.
-- No listing edits are pending. For a future requested change, follow the
+- No listing edits were pending at that checkpoint. For a requested change, follow the
   [listing guide](gradle/modrinth-project-pages.md#sync-the-listings), run a
   read-only check first and verify the selected stores after the edit.
 
@@ -264,7 +265,7 @@
   - `1.0.1+mc26.1-26.1.2`: `ViIEU5Hi`
   - `1.0.1+mc26.2`: `7jcZxjqL`
   - `1.0.1+mc26.3-snapshot-1`: `gNaGk4dn`
-- Both stores use the [1.2.1 release notes](gradle/release-notes/1.2.1.md) for the two updated jars.
+- Both stores use the [1.3.0 release notes](gradle/release-notes/1.3.0.md) for all nine jars.
 - Keep the previous `1.0.0` release notes in `gradle/release-notes/1.0.0.md`.
 - Keep public project-page copy in `gradle/modrinth-project-pages.md`.
 - After a successful real publish, tag the exact publish workflow commit.

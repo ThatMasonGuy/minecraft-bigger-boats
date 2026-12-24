@@ -24,6 +24,10 @@ result for each exact Minecraft and NeoForge pair. The separate
 
 ### Release build evidence
 
+[Release 1.3.0](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066) verified both NeoForge jars on all
+24 clients and dedicated servers. The [release record](verification/1.3.0-release.json)
+links each validation job and records the downloaded file hashes.
+
 [Release 1.2.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150) verified the same
 `neoforge-1.21.2-26.4.1` jar on 17 clients and 17 dedicated servers.
 Its SHA-256 is `0a0e9a69b7147aadc02daa8417ba31ba924efd0f1aa8e12d61afea3daba2b1a5`.
@@ -279,6 +283,15 @@ For the current group, use the selected commands below.
 ```
 
 ## Publish Evidence
+
+- 2026-12-24. [Dry run 51557692183](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51557692183) and
+  [publish run 51562415066](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51562415066) on the 1.3.0 release commit
+  each passed 148 launches. Checked all 296 console logs across
+  26 Fabric, 24 NeoForge and 24 Forge versions. Clients tested geometry
+  for up to eight riders. Fabric servers tested four riders. NeoForge and
+  Forge tested six. All verified overflow, seat separation, driver control
+  and remounting. [Connected riders](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
+  were a separate 1.21.1 check with the identical Forge jar.
 
 - 2026-12-18. Release 1.2.1 passed [dry run 50201511207](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50201511207)
   and [publish run 50204753150](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50204753150). Each run covered seven Fabric and 17 NeoForge versions
