@@ -1,0 +1,141 @@
+{
+  "commit": "e598f46bf93a31b1aa27d86cb838172245f1b819",
+  "run": "https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578",
+  "attempt": 1,
+  "version": "1.2.1-candidate",
+  "groups": {
+    "1.20-1.20.4": {
+      "job": "https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578/job/159303311011",
+      "artifact": "candidate-forge-1.20-1.20.4",
+      "anchor": "1.20.4",
+      "sha256": "a167f80f4632455cb9df204677f773a822da0f820da27f71998e3c594d7a31b6",
+      "probe_sha256": "cd5079322a26a2e6b97e7a12cc5bf87ca41f161d659b3f92542957cd575c4d2c",
+      "pins": {
+        "1.20": "46.0.14",
+        "1.20.1": "47.4.32",
+        "1.20.2": "48.1.0",
+        "1.20.3": "49.0.2",
+        "1.20.4": "49.2.13"
+      },
+      "passed": 10,
+      "logs": {
+        "1.20-server": "96b125c06f4fba8b8ea5fe68b78386a76b368db4a68308aeca2e3ac4ac9a782f",
+        "1.20-client": "996bd21e2fa7d4b349bd6e872731736cc3ca0d8454d356a72238ac916c262a37",
+        "1.20.1-server": "21e2fb6dcc9c694c9ea9902c9f34d28ff70ea0b44374be4bf68eac1721318a47",
+        "1.20.1-client": "f3f9351ba0cfba643ae3df815cf010c609364ae96a1d0b3d1ffa670a109aff3d",
+        "1.20.2-server": "9b4cc97eba5d8785a214b58d855d701a0281bb9bb59471139ea0127fa2be6551",
+        "1.20.2-client": "ac85dea378dfa7b894e442ac50d44b19c7587b87c4e1440ad9e59151ccced8c1",
+        "1.20.3-server": "fda5d0f5ab8a51b4da28a03cc54a65e88928a0f2749853e67a4e7ac9d7a50ece",
+        "1.20.3-client": "3e025a823e213b379a34432764a113dec91862a804273ea0816dfff64e2168b2",
+        "1.20.4-server": "b290d29c7fc423942263f34a3d79184f2302fec0d19915d868ae2446f06f2d38",
+        "1.20.4-client": "21074c91250ad12ba481fee8e859c9185ac151fa2befdc17aabb17f279c8a774"
+      }
+    },
+    "1.20.6-1.21.1": {
+      "job": "https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578/job/159303311060",
+      "artifact": "candidate-forge-1.20.6-1.21.1",
+      "anchor": "1.21.1",
+      "sha256": "cff520074ba9c9ea5dbae4f1a8efb3f814690b30f1da41c0d588e7634588469f",
+      "probe_sha256": "64d9dd8872c639083a62fc678f5b1f91899382e7457cc2a7cb5c751aa8c9865e",
+      "pins": {
+        "1.20.6": "50.2.17",
+        "1.21": "51.0.33",
+        "1.21.1": "52.1.22"
+      },
+      "passed": 6,
+      "logs": {
+        "1.20.6-server": "9fc64f63eeb3c5f78917d283ef8250b12a7a4e13797c7463e7c18f1ca6a65b3b",
+        "1.20.6-client": "c6316e858c1a721291e90fdfa239d3f7af8b68b1ff6ed64865cf286ab61bbcb1",
+        "1.21-server": "75d309b735e561c3685b90c083add3f9f8d306075bc8f0d29a2f5800f77f17f5",
+        "1.21-client": "8f2769563bac5aabb6d8104066c8d9f697356e2ce0a91d3818de4acbd44c93fc",
+        "1.21.1-server": "395b8c67805700d8200721f2fe65e7fda0fb7ff77b4ff1d31198dc5ff7ae199b",
+        "1.21.1-client": "c0834ebd7fc044c479aa211c1208a496b33258242c424b2536a49e9c37bd5ac9"
+      }
+    },
+    "1.21.3-26.4.1": {
+      "job": "https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578/job/159303311144",
+      "artifact": "candidate-forge-1.21.3-26.4.1",
+      "anchor": "1.21.8",
+      "sha256": "6b6d326c452fef27691d434078fddcb40f47cba4b4b1d71f17108b6ac54ad824",
+      "probe_sha256": "f44916e9739aa5d318fd63f38733cee877e2d9b0709a95166a05b790c3a15d7f",
+      "pins": {
+        "1.21.3": "53.1.16",
+        "1.21.4": "54.1.22",
+        "1.21.5": "55.1.18",
+        "1.21.6": "56.0.9",
+        "1.21.7": "57.0.3",
+        "1.21.8": "58.1.26",
+        "1.21.9": "59.0.5",
+        "1.21.10": "60.1.18",
+        "1.21.11": "61.2.6",
+        "26.1": "62.0.9",
+        "26.1.1": "63.0.2",
+        "26.1.2": "64.1.8",
+        "26.2": "65.1.10",
+        "26.3": "66.1.13",
+        "26.4": "67.0.8",
+        "26.4.1": "68.0.1"
+      },
+      "passed": 32,
+      "logs": {
+        "1.21.3-server": "16c4b028c6f853f9145c518fb01e56327c4b0089e6d7c22275df1e19e83634bc",
+        "1.21.3-client": "83c9d64b1c2d594c180646f29c781c7d34dc7f0c5536bc0ed9d8fdba3d737b72",
+        "1.21.4-server": "d0be1a20245276c77aab9b0eb3bd79095c5095487f0bef96f959ebc4fc646dec",
+        "1.21.4-client": "65b5eba04a55dcdabd4370ad8fe7bd01659867de3b427da31c6d257c3f736909",
+        "1.21.5-server": "9e84b70c0596f5c12652585488f124d3573347e132c7c1c5b7704092c2695caa",
+        "1.21.5-client": "80e927ef41076f7241ea215670efd309768546c596ffc8498f695de5ad775e59",
+        "1.21.6-server": "afeec7048c87694ce4935e02ed3fa4654ae49e4aa735d3c7985d07e1986a770d",
+        "1.21.6-client": "7ec4d06259daa4bd9b48f6264de7dd781388d6e2447c701d30000a9c8ded53cb",
+        "1.21.7-server": "248236e6a94fa580a7a6f751c008b9c41bdd5557d4899b065124e5781025c4b5",
+        "1.21.7-client": "7c0c9288af635526477c8a1b6ab8a7cae5ebd145d1d91dd9d9e43db0d55df17c",
+        "1.21.8-server": "ecb42d9101a5a3cc7dfd8bc7cc4f745ef09635410a451a1bf28b35298c0aaebf",
+        "1.21.8-client": "ade9e3a76ce7e88abafc47b716fa725d846084bc7d0ee0d9d85cdff86e38881d",
+        "1.21.9-server": "37fe5bd6452e28328643043557885a28d2e19ad1382f60853df96cbb9afad31d",
+        "1.21.9-client": "be11a4a3f42e85d2e9e8dcfdcc91b9bcaee8295ce056a5bf842c073fa16558ec",
+        "1.21.10-server": "9b9a2550a85499b7610b4ad486243322c1671f70175a89facd568eda799979a5",
+        "1.21.10-client": "4429e304d1ea282205688c057a0fd7e04201a286142002c76cdb9d925449cc21",
+        "1.21.11-server": "4cc505b290e047b689079385bc5fab4021ec276ff48b0c2fb3d2e2a31720fb3c",
+        "1.21.11-client": "08724223e62b0eaf8c2c26044934c690eb398dd35fe45d128dad292e90b2c515",
+        "26.1-server": "daf8614098470f76518ad169a6d663921c4a576d647f25ff0665f2ae3fa756ef",
+        "26.1-client": "ed2b3e52e00a0de018645b47fd87738e2066f2bc4c6cb6ac407f844183de96e3",
+        "26.1.1-server": "5aff68eae36b62403c9643d8d9043e4879757c6de6ba0efc5d21092954d21206",
+        "26.1.1-client": "f0007c8a9340792cdb258fd87c687d253d5f0f42a1fa207672fe563c2ef3b874",
+        "26.1.2-server": "63f5cc8a06a84788826ac6b8ccc02e5bcb445fb9b0abae42da6efca8a3f35693",
+        "26.1.2-client": "492b63713e38ea01ffb3e716b43fd4eefed04778e18f1c8cf4e65b760b048a70",
+        "26.2-server": "413185f708db421b8e8bef24a389725c0560af76b2d251b5c97422398e09d74b",
+        "26.2-client": "a2e581c8caf36c433569baee72baf752989e7cd9db62c2dcb658e7e4ccccff8d",
+        "26.3-server": "df27366eb7f2fd54b5d6f875157d94aa2c6e56dbdd5af57213f79e07c8e852e6",
+        "26.3-client": "563aa6aed1b70833df62200e452a165e766f963925a2b9c530322aafb73b207a",
+        "26.4-server": "20a85fc3c707f99272e1cb9def2632b082fbad819d44be1796dae64319ed8310",
+        "26.4-client": "3f652468633c537a6e51d394b6aee29f82f47bbb04de7e839cc3e6d15632c891",
+        "26.4.1-server": "2260082628d54677be51f4078badb7d72032d70816505f46a07b338248634b9a",
+        "26.4.1-client": "97a87ec29201f273d5dd043a526a3efa4e05334953ddb62dfc2ec0eec49667c5"
+      }
+    }
+  },
+  "ride": {
+    "commit": "30da7dc7420f4ede77392c160cf5a86f9a78b509",
+    "run": "https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170",
+    "attempt": 1,
+    "artifact": "forge-ride",
+    "minecraft": "1.21.1",
+    "forge": "52.1.22",
+    "sha256": "cff520074ba9c9ea5dbae4f1a8efb3f814690b30f1da41c0d588e7634588469f",
+    "observer_sha256": "90860a713af845cc9c961ff4196b744f841e89b32bae35aed8744d1614043b3d",
+    "restart": [
+      4,
+      6
+    ],
+    "vanilla": [
+      "BIGGERBOATS_RIDERS [BoatTest1=100, BoatTest2=101, BoatTest3=100, BoatTest4=101, BoatTest5=100, BoatTest6=102] vehicle=BoatTest1=100 spacing=0.6",
+      "BIGGERBOATS_RIDERS [BoatTest2=100, BoatTest3=99, BoatTest4=100, BoatTest5=100, BoatTest6=101, BoatTest7=101] vehicle=BoatTest2=98 spacing=0.6"
+    ],
+    "enhanced": [
+      "BIGGERBOATS_RIDERS [BoatTest1=100, BoatTest2=101, BoatTest3=102, BoatTest4=101, BoatTest5=99, BoatTest6=101] vehicle=BoatTest1=100 spacing=0.6",
+      "BIGGERBOATS_RIDERS [BoatTest2=100, BoatTest3=98, BoatTest4=101, BoatTest5=101, BoatTest6=100, BoatTest7=99] vehicle=BoatTest2=99 spacing=0.6"
+    ],
+    "overflow": "blocked",
+    "driver": "1 -> 2",
+    "enhancedFrame": "riders=6 spacing=0.6 scale=2"
+  }
+}

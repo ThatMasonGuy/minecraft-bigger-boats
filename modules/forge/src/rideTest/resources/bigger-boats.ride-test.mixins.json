@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tempeststudios.biggerboats.probe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BoatFrame"],
+  "server": ["RiderPackets"],
+  "injectors": { "defaultRequire": 1 }
+}

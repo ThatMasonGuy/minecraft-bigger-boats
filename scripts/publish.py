@@ -12,7 +12,9 @@ import tomllib
 import zipfile
 from pathlib import Path
 
-LOADERS = {"fabric": "Fabric", "neoforge": "NeoForge"}
+import forge
+
+LOADERS = {"fabric": "Fabric", "neoforge": "NeoForge", "forge": "Forge"}
 
 
 def properties(path):
@@ -26,14 +28,17 @@ def profiles(config, selected):
     supported = {}
     for name in config["supported_minecraft_version_profiles"].split(","):
         supported[name] = dict(properties(f"gradle/version-profiles/{name}.properties"), loader="fabric")
-    for label, profile in json.loads(Path("modules/neoforge/profiles.json").read_bytes()).items():
-        if profile.get("release") is not True:
-            continue
-        key = f"neoforge-{label}"
-        if key in supported or profile["anchor"] not in profile["runtimes"]:
-            raise ValueError(f"Invalid NeoForge profile {key}")
-        supported[key] = dict(profile, loader="neoforge", profile_id=key, range=label,
-                              modrinth_game_versions=",".join(profile["runtimes"]))
+    native = {"neoforge": json.loads(Path("modules/neoforge/profiles.json").read_bytes()),
+              "forge": forge.catalog()}
+    for loader, groups in native.items():
+        for label, profile in groups.items():
+            if profile.get("release") is not True:
+                continue
+            key = f"{loader}-{label}"
+            if key in supported or profile["anchor"] not in profile["runtimes"]:
+                raise ValueError(f"Invalid {LOADERS[loader]} profile {key}")
+            supported[key] = dict(profile, loader=loader, profile_id=key, range=label,
+                                  modrinth_game_versions=",".join(profile["runtimes"]))
     names = [s.strip() for s in selected.split(",")] if selected.strip() else list(supported)
     if len(names) != len(set(names)) or not set(names) <= supported.keys():
         raise ValueError(f"Select each supported profile at most once from {list(supported)}")
@@ -97,7 +102,7 @@ def curseforge_ids(catalog, versions, loaders=("fabric",)):
 def curseforge_metadata(data, ids, fabric_api_id, profile):
     [loader] = data["loaders"]
     labels = [*data["game_versions"], LOADERS[loader], "Client", "Server"]
-    display = profile if loader == "fabric" else f"NeoForge {profile.removeprefix('neoforge-')}"
+    display = profile if loader == "fabric" else f"{LOADERS[loader]} {profile.removeprefix(loader + '-')}"
     metadata = {
         "displayName": f"Bigger Boats {data['version_number'].split('+')[0]} ({display})",
         "gameVersions": [ids[name] for name in labels],
@@ -132,8 +137,8 @@ def release_notes(config, loader="fabric"):
     version = config["mod_version"]
     path = Path(f"gradle/release-notes/{version}.md")
     # A newly added loader can have different install instructions from an already shipped file.
-    override = path.parent / "neoforge" / path.name
-    if loader == "neoforge" and override.is_file():
+    override = path.parent / loader / path.name
+    if loader != "fabric" and override.is_file():
         path = override
     notes = path.read_text(encoding="utf-8").strip()
     if not notes:
@@ -141,13 +146,37 @@ def release_notes(config, loader="fabric"):
     return notes
 
 
-def neoforge_plan(config, profile, folder, channel, status):
+def native_plan(config, profile, folder, channel, status):
     """Check the release build on the worker and again from the downloaded artifact."""
     pid, label = profile["profile_id"], profile["range"]
     version = config["mod_version"]
-    filename = f"{config['archives_base_name']}-neoforge-mc{label}-{version}.jar"
+    loader = profile["loader"]
+    filename = f"{config['archives_base_name']}-{loader}-mc{label}-{version}.jar"
     jar = (folder / "release" / pid / filename).read_bytes()
     logs = folder / "smoke-logs" / pid
+    if loader == "forge":
+        digest = forge.inspect(jar, profile, version)
+        commit = os.environ["SOURCE_SHA"] if os.getenv("MODRINTH_RUN_ID") else os.getenv("GITHUB_SHA")
+        forge.verify_logs(label, profile, logs, digest, commit=commit)
+    elif loader == "neoforge":
+        verify_neoforge(profile, version, jar, logs)
+    else:
+        raise ValueError(f"Unexpected native loader {loader}")
+
+    data = {
+        "name": f"Bigger Boats {version} for Minecraft {label} ({LOADERS[loader]})",
+        "version_number": f"{version}+{loader}-mc{label}",
+        "project_id": config["modrinth_project_id"],
+        "game_versions": list(profile["runtimes"]), "loaders": [loader], "dependencies": [],
+        "changelog": release_notes(config, loader), "version_type": channel, "requested_status": status,
+        "featured": False, "file_parts": ["file"], "primary_file": "file",
+    }
+    plan = {"profile_id": pid, "metadata": data, "file": filename, "sha512": hashlib.sha512(jar).hexdigest()}
+    return plan, jar
+
+
+def verify_neoforge(profile, version, jar, logs):
+    pid, label = profile["profile_id"], profile["range"]
     report = json.loads((logs / "report.json").read_bytes())
     checks = [{"minecraft": mc, "neoforge": pin, "side": side, "passed": True}
               for mc, pin in profile["runtimes"].items() for side in ("server", "client")]
@@ -179,17 +208,6 @@ def neoforge_plan(config, profile, folder, channel, status):
         if sorted(packaged) != sorted(f"[{game}]" for game in games):
             raise ValueError(f"Unexpected Minecraft versions in {pid}")
 
-    data = {
-        "name": f"Bigger Boats {version} for Minecraft {label} (NeoForge)",
-        "version_number": f"{version}+neoforge-mc{label}",
-        "project_id": config["modrinth_project_id"],
-        "game_versions": games, "loaders": ["neoforge"], "dependencies": [],
-        "changelog": release_notes(config, "neoforge"), "version_type": channel, "requested_status": status,
-        "featured": False, "file_parts": ["file"], "primary_file": "file",
-    }
-    plan = {"profile_id": pid, "metadata": data, "file": filename, "sha512": hashlib.sha512(jar).hexdigest()}
-    return plan, jar
-
 
 def validated(config, selection, root, channel, status):
     version = config["mod_version"]
@@ -199,10 +217,10 @@ def validated(config, selection, root, channel, status):
         folder = root / f"validated-{name}"
         [plan] = json.loads((folder / "modrinth/upload-plan.json").read_text(encoding="utf-8"))
         pid = profile["profile_id"]
-        if profile["loader"] == "neoforge":
-            expected, jar = neoforge_plan(config, profile, folder, channel, status)
+        if profile["loader"] != "fabric":
+            expected, jar = native_plan(config, profile, folder, channel, status)
             if plan != expected:
-                raise ValueError(f"Unexpected NeoForge upload plan for {pid}")
+                raise ValueError(f"Unexpected {LOADERS[profile['loader']]} upload plan for {pid}")
             jars.append((pid, plan["metadata"], plan["file"], jar))
             continue
         filename = f"{config['archives_base_name']}-{version}.jar"
@@ -261,6 +279,7 @@ def check_source(run_id, selection):
     if not {f"validate ({name})" for name in selection} <= passed:
         raise ValueError("Missing successful profile validation in the source run")
     print(f"Verified source run {run_id} at {run['head_sha']} for {list(selection)}")
+    return run["head_sha"]
 
 
 def check_listed(config, jars):
@@ -285,7 +304,7 @@ def deliver(config, jars, stores, ids, publish):
         if "curseforge" in stores:
             cf = curseforge_metadata(data, ids, config["curseforge_fabric_api_project_id"], pid)
             route = f"/api/projects/{config['curseforge_project_id']}/upload-file"
-            cf_name = filename if data["loaders"] == ["neoforge"] else f"{filename[:-4]}-mc{pid}.jar"
+            cf_name = filename if data["loaders"] != ["fabric"] else f"{filename[:-4]}-mc{pid}.jar"
             uploads.append(("curseforge", pid, route, "metadata", cf, cf_name, jar))
 
     output = Path("release-report")
@@ -320,7 +339,7 @@ def deliver(config, jars, stores, ids, publish):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["check-source", "preflight", "plan-neoforge", "dry-run", "publish"])
+    parser.add_argument("command", choices=["check-source", "preflight", "plan-neoforge", "plan-forge", "dry-run", "publish"])
     args = parser.parse_args()
     config = properties("gradle.properties")
     selection = profiles(config, os.environ["RELEASE_PROFILES"])
@@ -332,7 +351,9 @@ def main():
     if source and destination != "curseforge":
         raise ValueError("Recovery from Modrinth requires destination=curseforge")
     if args.command == "check-source":
-        check_source(source, selection)
+        sha = check_source(source, selection)
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+            print("source_sha=" + sha, file=outputs)
         return
     status = os.environ["REQUESTED_STATUS"]
     channel = os.environ["VERSION_TYPE"]
@@ -341,16 +362,15 @@ def main():
     if "curseforge" in stores and status != "listed":
         raise ValueError("For draft and unlisted uploads, select Modrinth only.")
     if args.command == "preflight":
-        release_notes(config)
-        if any(p["loader"] == "neoforge" for p in selection.values()):
-            release_notes(config, "neoforge")
+        for loader in {p["loader"] for p in selection.values()}:
+            release_notes(config, loader)
         preflight(selection, stores)
         return
-    if args.command == "plan-neoforge":
+    if args.command.startswith("plan-"):
         profile = selection[os.environ["PROFILE"]]
-        if profile["loader"] != "neoforge" or source:
-            raise ValueError("Expected a new NeoForge validation worker")
-        plan, _ = neoforge_plan(config, profile, Path("build"), channel, status)
+        if profile["loader"] != args.command.removeprefix("plan-") or source:
+            raise ValueError("Expected the selected native validation worker")
+        plan, _ = native_plan(config, profile, Path("build"), channel, status)
         output = Path("build/modrinth/upload-plan.json")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps([plan], indent=2) + "\n", encoding="utf-8")

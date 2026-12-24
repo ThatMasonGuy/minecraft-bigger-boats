@@ -1,9 +1,9 @@
 # Compatibility
 
-Four Fabric jars cover 26 stable Minecraft versions and two NeoForge jars
-cover 24 of those versions. Minecraft 26.4.1 requires Bigger Boats 1.2.1
-on either loader. The four older ranges remain on 1.2.0. See the
-[verified downloads](gradle/modrinth-publishing.md#publish-history).
+Bigger Boats 1.3.0 targets 26 stable games with four Fabric jars, 24 with
+two NeoForge jars and 24 with three Forge jars. The two 24-game sets
+differ. The [published files](gradle/modrinth-publishing.md#publish-history)
+are still 1.2.0 and 1.2.1 for Fabric and NeoForge.
 
 ## Fabric release profiles
 
@@ -36,9 +36,9 @@ on either loader. The four older ranges remain on 1.2.0. See the
 ## NeoForge release profiles
 
 The [NeoForge profiles](modules/neoforge/profiles.json) have their own
-anchors and pins. The [guarded workflow](gradle/modrinth-publishing.md#choose-files-for-either-loader)
+anchors and pins. The [guarded workflow](gradle/modrinth-publishing.md#choose-files-by-loader)
 uses the `neoforge-` prefix for these jars. NeoForge support starts with
-Bigger Boats 1.2.0. Minecraft 1.20 and 1.20.1 use Fabric.
+Bigger Boats 1.2.0. For 1.20 and 1.20.1 use Fabric or the new Forge build.
 
 | Jar range | Anchor | Exact Minecraft versions |
 | --- | --- | --- |
@@ -55,6 +55,25 @@ for beta-only pins and test scope.
 The [vanilla multiplayer results](gradle/smoke-tests.md#vanilla-multiplayer)
 cover six riders and a seventh client attempting to board. These tests
 are separate from the installed client and server checks on every version.
+
+## Forge release profiles
+
+Forge support starts in 1.3.0. The [profiles](modules/forge/profiles.json)
+pin a separate Forge installation per game. Use the prefix `forge-` for
+the release workflow only. The [build guide](gradle/forge-porting.md)
+explains the class mappings, failed boundary probes and installed tests.
+
+| Jar range | Anchor | Exact Minecraft versions |
+| --- | --- | --- |
+| `1.20-1.20.4` | 1.20.4 | 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4 |
+| `1.20.6-1.21.1` | 1.21.1 | 1.20.6, 1.21, 1.21.1 |
+| `1.21.3-26.4.1` | 1.21.8 | 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 |
+
+The [Forge index](https://files.minecraftforge.net/net/minecraftforge/forge/)
+and Maven metadata have no builds for 1.20.5 or 1.21.2. Fabric and
+NeoForge cover those games. Only stable Minecraft releases are included.
+Every Forge game uses the server and client checks. The multiplayer test
+with connected vanilla and enhanced clients covers 1.21.1 only.
 
 ## Server-Only Contract
 

@@ -45,6 +45,16 @@ jobs:
               "-Pneo_profile=$profile" --project-cache-dir ".gradle/neoforge-$profile" \
               --no-daemon --console=plain
           done
+      - name: Build and inspect a representative Forge release
+        run: |
+          set -euo pipefail
+          manifest=modules/forge/profiles.json
+          # The newest range may still be a disabled candidate on a porting branch.
+          range=$(jq -er '[to_entries[] | select(.value.release == true)] | last | .key' "$manifest")
+          anchor=$(jq -er --arg range "$range" '.[$range].anchor' "$manifest")
+          python3 -B modules/neoforge/prepare.py --forge --games "$anchor"
+          ./gradlew -p modules/forge build installedTestJar "-Pforge_profile=$range" -Pforge_release=true \
+            --max-workers=3 --no-daemon --console=plain
       - name: capture build artifacts
         uses: actions/upload-artifact@v4
         with:

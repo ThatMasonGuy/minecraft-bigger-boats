@@ -2,6 +2,51 @@
 
 ## Current checkpoint
 
+- 2026-12-24. Bigger Boats 1.3.0 is ready for review on
+  `codex/bigger-boats-forge`. The [both-store rehearsal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547569858)
+  passed on `64e121c` after retrying one rate-limited Maven download.
+  Audited [nine jars, 148 launches and 18 plans](gradle/verification/1.3.0-rehearsal.json).
+  The live step was skipped. No receipts, release, tag or listing edits.
+  [Seven players on Forge 1.21.1](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
+  passed both rides with the same release jar. The other games have
+  installed client and dedicated server coverage.
+- Next review the draft PR. After merge, rerun the guarded dry run on
+  main. Keep publishing, tags, GitHub Releases and live listing changes
+  subject to approval. Both read checks still match. The [proposed copy](gradle/modrinth-project-pages.md#forge-copy-for-review)
+  remains outside the synced fields. Use the [Forge guide](gradle/forge-porting.md#next-stable-game)
+  to add the next stable game.
+
+### Forge verification history
+
+- The [push build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51549004030)
+  passed with the last enabled range selected for Forge. All 50 offline
+  tests and actionlint passed. An in-memory check of three local jars
+  rejected 38 modified packages including wrong loader, version, games,
+  side, licenses, mixins and test classes.
+- The [release build](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547571181)
+  passed on the rehearsal commit. All nine 1.3.0 jars built locally.
+  Verified the Fabric smoke matrix and both NeoForge test mods. An extra
+  Windows client and server pair passed on Forge 68.0.2 for 26.4.1. Keep
+  68.0.1 as the tested lower bound.
+- [Forge candidates](gradle/verification/forge-candidates.json) passed
+  [all 48 launches](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545106578)
+  on `e598f46` with the same three jar hashes on Windows and Linux.
+  [Both candidate rides](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170)
+  passed. Keep local launches sequential. Parallel tests exhausted Windows
+  commit capacity during expansion. Use hosted jobs for seven clients.
+- Verified installer checksums and 9,805 shared files. Forge Maven had
+  no 1.20.5 or 1.21.2 game build. Windows spot checks covered 1.20, 1.20.4,
+  1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.8, 1.21.9 and 26.4.1.
+- The initial 1.21.1 pilot ran on Forge 52.1.22 with JDK 21 and passed
+  client geometry through eight and the six-rider dedicated server test.
+  Its SHA-256 was `460365e9c76079104721a2c27f579ed9a5c3684971cfed37a39887323f028865`.
+  The NeoForge 1.21.2 regression pair passed.
+- Started from clean [main a386b2a](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50608532648).
+  All 41 original offline tests, Fabric buildAllVersions and verifySmokeTestMatrix,
+  both NeoForge builds and both read-only listing checks passed.
+
+### Prior checkpoints
+
 - Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) as `f836690` on 2026-12-20.
   Both [read-only checks on main](gradle/modrinth-project-pages.md#live-update-record)
   passed. Modrinth and CFWidget matched the public copy. GitHub explicitly

@@ -20,13 +20,15 @@ Read these files before making changes:
    from Inventory Sort and adapted to this simpler single-mod repo.
 10. [NeoForge porting guide](gradle/neoforge-porting.md) for the candidate
     and release builds, installed matrix and reusable multiplayer test.
+11. [Forge porting guide](gradle/forge-porting.md) for Forge mappings,
+    exact pins, installed tests, multiplayer evidence and next-version steps.
 
 After reading the docs, run `git status --short` before editing. Preserve any
 unrelated user changes.
 
 ## Project Workflow
 
-- Keep focused checkpoints across the four Fabric and two NeoForge profiles.
+- Keep focused checkpoints across four Fabric, two NeoForge and three Forge profiles.
 - After each major change or implementation step:
   1. Update `TODO.md` with completed work, current state, and next relevant task.
   2. Update `CHANGELOG.md` with repo-facing engineering history.
@@ -48,13 +50,14 @@ unrelated user changes.
     `.\gradlew.bat ciValidation --no-daemon --console=plain`.
   - The root Gradle commands cover Fabric. For NeoForge use the
     [release build and installed checks](gradle/neoforge-porting.md#produce-release-jars).
-    A shared-code change needs both loaders. Use the guarded workflow for
+    For Forge use the [Forge builds and checks](gradle/forge-porting.md#release-builds).
+    A shared-code change needs all three loaders. Use the guarded workflow for
     full pre-publish validation.
 - Before any publish or dry run for a new `mod_version`, add a
   concise per-release note file at `gradle/release-notes/<mod_version>.md`.
   Both stores use these notes as the file changelog. Reserve `CHANGELOG.md`
   for repository history. For loader-specific installation instructions,
-  see the [NeoForge notes override](gradle/modrinth-publishing.md#release-notes).
+  see the [loader notes overrides](gradle/modrinth-publishing.md#release-notes).
 - Keep both stores' public copy in `gradle/modrinth-project-pages.md`. Preserve
   the Summary, Description and Live Update Record headings in that order.
   Keep operator instructions above Summary. Jar publishing remains independent.
@@ -137,6 +140,11 @@ Examples of major boundaries for this project:
   candidates out of the upload plan. Test the same jar on each listed
   NeoForge client and dedicated server. Document beta-only runtimes and
   distinguish the installed tests from the seven-client vanilla ride tests.
+- Keep Forge pins in `modules/forge/profiles.json`. Use the `forge-`
+  prefix only for release selectors. Audit a candidate on every listed
+  client and server before setting `"release": true`. Check the exact
+  release bytes again. Keep the 1.21.1 ride test separate from matrix
+  coverage and keep every test mod out of the store jars.
 - Preserve server-side gameplay support while keeping client installation
   optional and visual-only.
 - Do not add new entities, items, recipes, blocks, or data files unless the

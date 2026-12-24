@@ -14,7 +14,7 @@ import tempfile
 import time
 import uuid
 
-from smoke import PROFILES, WORK as MATRIX, java_for, wanted
+from installed import PROFILES, WORK as MATRIX, isolated_env, java_for, wanted
 
 MODULE = Path(__file__).resolve().parent
 WORK = MODULE.parents[1] / "build/neo1211"
@@ -48,17 +48,17 @@ def read_manifest(path, mc="1.21.1"):
     return manifest
 
 
-def vanilla_classpath(mc):
+def vanilla_classpath(mc, installation=None):
     # Keep the original Loom cache for 1.21.1. Only Mojang's manifest supplies the classpath.
     cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")).resolve() / "caches"
-    loom = mc == "1.21.1"
+    loom = mc == "1.21.1" and installation is None
     if loom:
         version = cache / "fabric-loom" / mc
         assets = cache / "fabric-loom/assets"
         manifest = read_manifest(version / "mojang_minecraft_info.json", mc)
         jar = version / "minecraft-client.jar"
     else:
-        version = MATRIX / "installed" / mc / "versions" / mc
+        version = (installation or MATRIX / "installed" / mc) / "versions" / mc
         assets = MATRIX / "assets"
         manifest = read_manifest(version / f"{mc}.json", mc)
         jar = version / f"{mc}.jar"
@@ -126,9 +126,7 @@ generator-settings={{"layers":[{{"block":"minecraft:bedrock","height":1}},{{"blo
 
 
 def start(java, folder, *args):
-    env = os.environ.copy()
-    for key in ["_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "JAVA_TOOL_OPTIONS", "CLASSPATH"]:
-        env.pop(key, None)
+    env = isolated_env(folder)
     with (folder / "console.log").open("wb") as log:
         return subprocess.Popen([java, *args], cwd=folder, env=env, stdin=subprocess.DEVNULL,
                                 stdout=log, stderr=subprocess.STDOUT)

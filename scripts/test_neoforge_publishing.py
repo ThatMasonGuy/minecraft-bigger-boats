@@ -57,7 +57,7 @@ versionRange="{','.join(f'[{game}]' for game in group)}"
                 (logs / f"{game}-{side}.log").write_text(f"BIGGERBOATS_NEOFORGE_{side.upper()}_PASS")
         report = dict(profile=label, sha256=hashlib.sha256(jar.read_bytes()).hexdigest(), checks=checks)
         (logs / "report.json").write_text(json.dumps(report))
-        plan, _ = publish.neoforge_plan(self.config, profile, folder, "beta", "listed")
+        plan, _ = publish.native_plan(self.config, profile, folder, "beta", "listed")
         (folder / "modrinth/upload-plan.json").write_text(json.dumps([plan]))
         return logs, jar
 
@@ -81,9 +81,10 @@ versionRange="{','.join(f'[{game}]' for game in group)}"
 
     def test_default_matrix_and_independent_filters(self):
         self.assertEqual(set(self.neo), {"neoforge-1.20.2-1.21.1", "neoforge-1.21.2-26.4.1"})
-        self.assertEqual(len(self.selection), 6)
+        original = [p for p in self.selection.values() if p["loader"] in ("neoforge", "fabric")]
+        self.assertEqual(len(original), 6)
         self.assertEqual([len(p["runtimes"]) for p in self.neo.values()], [7, 17])
-        self.assertEqual(len({p["profile_id"] for p in self.selection.values()}), 6)
+        self.assertEqual(len({p["profile_id"] for p in original}), 6)
         mixed = publish.profiles(self.config, "26.1-26.4.1, neoforge-1.21.2-26.4.1")
         self.assertEqual([p["loader"] for p in mixed.values()], ["fabric", "neoforge"])
         for profile in mixed.values():
@@ -92,7 +93,7 @@ versionRange="{','.join(f'[{game}]' for game in group)}"
                     "neoforge-1.21.2-26.4.1,neoforge-1.21.2-26.4.1"):
             with self.assertRaises(ValueError):
                 publish.profiles(self.config, bad)
-        with patch.object(Path, "read_bytes", return_value=b'{"future": {"release": false}}'):
+        with patch("forge.catalog", return_value={}), patch.object(Path, "read_bytes", return_value=b'{"future": {"release": false}}'):
             with self.assertRaises(ValueError):
                 publish.profiles(self.config, "neoforge-future")
 

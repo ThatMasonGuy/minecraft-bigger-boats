@@ -130,6 +130,25 @@ with `X-Api-Token` and one multipart field named `metadata`. Its JSON contains
 only `description` (the Markdown body) and `descriptionType` (`markdown`).
 The command reads the rendered result back and reports summary drift separately.
 
+### Forge copy for review
+
+Hold these edits until the 1.3.0 files have been published and verified.
+The current shared copy below remains active. Review the following
+three changes together. The CurseForge summary needs a separate manual
+edit if approved. Keep the rest of the page and both galleries unchanged.
+
+Proposed short summary
+
+> Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric, NeoForge or Forge server. Players can join without the mod.
+
+Add this bullet after NeoForge in the installation section.
+
+> - **Forge** supports Minecraft 1.20 through 26.4.1, except 1.20.5 and 1.21.2. Install the Forge file that lists your Minecraft version.
+
+Replace the sentence about Bigger Boats 1.2.1 with this line.
+
+> Forge support starts with Bigger Boats 1.3.0. Only Fabric needs Fabric API.
+
 ## Summary
 
 Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric or NeoForge server. Players can join without the mod.

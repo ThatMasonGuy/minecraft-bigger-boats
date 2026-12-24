@@ -2,6 +2,61 @@
 
 ## Unreleased
 
+- Audited the [1.3.0 dry run](gradle/modrinth-publishing.md#130-dry-run).
+  All nine jars passed 148 launches. Matched both stores' 18 plans to
+  tested bytes and mocked multipart requests. The upload step was skipped.
+  Verified the same Forge 1.21.1 jar with seven clients, server restart,
+  reconnection, driver handoff and client-side rendering.
+
+- Let push and PR builds select the last enabled Forge range even when
+  the render-state range is temporarily disabled for a new game.
+
+- Documented Forge installation, version discovery, tested boundaries,
+  installer setup, checks, multiplayer scope and next-game procedure.
+  Included review-only store wording without changing the active fields.
+
+- Enabled three Forge profiles for 1.3.0 after the complete candidate
+  audit. Added shared player notes and a representative Forge release
+  check to the Fabric and NeoForge push and PR workflow.
+
+- Recorded all Forge candidate pins, jar and probe SHA-256 values,
+  per-side log digests and two multiplayer rides after downloading the
+  successful GitHub artifacts and verifying all three packages.
+
+- Allow the standalone seven-client job to verify release bytes as well
+  as candidates. It has no publishing steps or store credentials.
+
+- Added read-only Mojang, Forge Maven and Modrinth discovery for the next
+  stable version and confirmed the multiplayer candidate on Forge 52.1.22.
+
+- Added guarded Forge validation, loader-specific catalog resolution,
+  filenames, player notes and both-store plan checks. Covered missing
+  evidence, metadata mutations, recovery and exact mocked upload bytes.
+
+- Shared the server interaction, overflow, driver and packet checks
+  across the Forge and NeoForge multiplayer test mods. Added a separate
+  Forge job to restart a real server, reconnect the test players and
+  measure six-seat spacing and model scale on one enhanced client.
+
+- Added Forge selection to the manual candidate workflow and a fast
+  representative build. Keep complete evidence separate from partial
+  checks and validate exact games, loader markers, hashes and commits.
+
+- Grouped Forge by the SRG boundary and the change to AbstractBoat.
+  A metadata-only widening failed on 1.20.6 for `m_213801_` and on
+  1.21.3 for `Boat.getMaxPassengers`. Shared the render-state capacity
+  code and selected exactly one render or submit hook without MixinExtras.
+  Verified both modern mixin registrations after a failed 1.21.8 third
+  boarding attempt. Isolated legacy remapping and test-only watcher cleanup.
+
+- Added the isolated Forge 1.21.1 pilot with the shared direct boat mixins,
+  configuration and tests. Shared installer and launcher code keeps separate
+  Forge installations, pinned client and server launch arguments and probes.
+  The pilot is unpublished and excluded from release planning.
+
+- Recorded the pre-Forge baseline on Gradle 9.8.0 with Java 17, 21 and 25.
+  Preserved the six existing profiles and independent listing workflow.
+
 - Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) and verified both
   [read-only workflow runs](gradle/modrinth-project-pages.md#live-update-record)
   on `main`. The CurseForge-only run skipped Modrinth. Both listings matched.
