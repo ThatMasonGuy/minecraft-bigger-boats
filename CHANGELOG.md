@@ -5,6 +5,9 @@
 - Updated the shared store summary and installation instructions for Forge
   support in 1.3.0. Listed the two unsupported Minecraft versions and
   clarified that only Fabric needs Fabric API.
+- Published and [verified both listings](gradle/modrinth-project-pages.md#live-update-record).
+  Edited the CurseForge summary in General. Confirmed both descriptions
+  and summaries after cached reads cleared without repeating any writes.
 
 ## 1.3.0 - 2026-12-24
 

@@ -8,10 +8,10 @@
   passed 148 launches. Verified nine listed Modrinth versions, nine approved
   CurseForge files and [all 18 downloads](gradle/verification/1.3.0-release.json).
   The annotated tag points to the publish commit. See the [file links](gradle/modrinth-publishing.md#publish-history).
-- Both read-only checks matched the previous copy. Moved the approved Forge
-  wording into the [shared listing](gradle/modrinth-project-pages.md#summary).
-  Check the differences on main, sync both stores, edit the CurseForge
-  summary in General and record the public results.
+- Published the approved Forge wording on both stores. Verified the live
+  pages, both local checks and the [final read-only run](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51587098358).
+  No listing changes remain. See the [live update record](gradle/modrinth-project-pages.md#live-update-record)
+  for the separate CurseForge summary edit and delayed readback.
 - For the next Minecraft release, use the [Forge instructions](gradle/forge-porting.md#next-stable-game).
   Check all loaders independently. The 1.21.1 [seven-player rides](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51547574951)
   used the release jar and remain separate from the installed checks.

@@ -160,6 +160,27 @@ Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub iss
 
 ## Live Update Record
 
+- 2026-12-24. Published the approved Forge wording from [main at 66747a6](https://github.com/ThatMasonGuy/minecraft-bigger-boats/commit/66747a6b235b896e81b23d7c2567ad99dbaba5ed).
+  Both stores matched the previous copy before editing. The [read-only check](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51576819838)
+  found the expected differences in both summaries and descriptions.
+  Saved the CurseForge summary in General and verified it after reloading.
+  The [both-store update](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51577016435)
+  changed Modrinth. The immediate read by ID still returned the old copy,
+  so the job failed and skipped CurseForge. The project slug returned the
+  new text first, followed by the ID.
+
+  After the [CurseForge-only check](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51577108229),
+  the [CurseForge-only update](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51577164165)
+  submitted the description once. Both runs skipped Modrinth. Both public
+  pages showed the exact summary and identical descriptions, including
+  the three loader bullets, configuration examples and feedback link.
+  The [initial readback](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51577375329)
+  matched Modrinth while CFWidget still served the old copy. After the
+  cache refreshed, both local commands and the [final read-only check](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51587098358)
+  matched both stores. All 21 offline listing tests passed and the write
+  guard was skipped on that check. No writes were repeated. Galleries,
+  files and release notes stayed unchanged.
+
 - 2026-12-24. Published [1.3.0 for all three loaders](modrinth-publishing.md#publish-history).
   Checked the summary and description on both stores before and after release.
   Both read-only commands matched. At release time the copy described
