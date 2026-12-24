@@ -17,6 +17,18 @@ class ForgeTest(unittest.TestCase):
         checked = [g for p in forge.catalog().values() for g in p["runtimes"]]
         self.assertCountEqual(checked, games - {"1.20.5", "1.21.2"})
 
+    def test_discovery_distinguishes_pins_gaps_and_new_releases(self):
+        games = [{"id": game, "type": "release"} for game in ("1.19", "1.20", "1.20.1", "1.21", "1.21.1")]
+        games.append({"id": "26.5", "type": "snapshot"})
+        groups = {"1.20.1": {"runtimes": {"1.20.1": "47.4.9"}}}
+        coordinates = {"1.20.1-47.4.9", "1.20.1-47.4.32", "1.21.1-52.1.22", "1.21-pre-1"}
+        rows = list(forge.version_rows(games, coordinates, {"1.20.1"}, groups))
+        self.assertEqual(rows, [("1.20", "-", "-", "-"), ("1.20.1", "47.4.9", "47.4.32", "yes"),
+                                ("1.21", "-", "nonstandard", "-"), ("1.21.1", "-", "52.1.22", "-")])
+        for coords, tags in ((coordinates, set()), (set(), {"1.20.1"})):
+            with self.assertRaises(ValueError):
+                list(forge.version_rows(games, coords, tags, groups))
+
     def test_selection(self):
         self.assertEqual(forge.select("all"), list(forge.catalog()))
         for request in ("", "all,all", "unknown", "1.20-1.20.4,1.20-1.20.4", "1.21.2", "neoforge-1.20.2-1.21.1"):

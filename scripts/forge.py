@@ -42,6 +42,44 @@ def catalog():
     return groups
 
 
+def version_rows(games, coordinates, labels, groups):
+    pins = {game: pin for group in groups.values() for game, pin in group["runtimes"].items()}
+    stable = {v["id"] for v in games if v["type"] == "release" and re.fullmatch(r"\d+\.\d+(?:\.\d+)?", v["id"])}
+
+    def numbers(version):
+        return tuple(map(int, version.split(".")))
+
+    for game in pins:
+        if game not in stable or game not in labels or f"{game}-{pins[game]}" not in coordinates:
+            raise ValueError(f"Missing stable game, Modrinth label or Forge build for {game}")
+    for game in sorted(stable, key=numbers):
+        if numbers(game) >= (1, 20):
+            matching = [v.removeprefix(game + "-") for v in coordinates if v.startswith(game + "-")]
+            releases = [v for v in matching if re.fullmatch(r"\d+\.\d+\.\d+", v)]
+            latest = max(releases, key=numbers) if releases else ("nonstandard" if matching else "-")
+            yield game, pins.get(game, "-"), latest, "yes" if game in labels else "-"
+
+
+def show_versions():
+    """Read-only discovery. Installer checksums and game metadata are checked during preparation."""
+    import sys
+    from xml.etree import ElementTree
+    sys.path.insert(0, str(ROOT / "modules/neoforge"))
+    from prepare import download
+
+    manifest = json.loads(download("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
+    maven = ElementTree.fromstring(download("https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml"))
+    coordinates = {v.text for v in maven.findall("./versioning/versions/version")}
+    tags = "https://api.modrinth.com/v2/tag/"
+    labels = {v["version"] for v in json.loads(download(tags + "game_version")) if v["version_type"] == "release"}
+    if not any(v["name"] == "forge" and "mod" in v["supported_project_types"]
+               for v in json.loads(download(tags + "loader"))):
+        raise ValueError("Missing Forge loader on Modrinth")
+    print("Minecraft   Pinned      Newest      Modrinth")
+    for game, pin, latest, present in version_rows(manifest["versions"], coordinates, labels, catalog()):
+        print(f"{game:11} {pin:11} {latest:11} {present}")
+
+
 def inspect(blob, profile, version):
     state = profile["compat"] == "renderState"
     pins = profile["runtimes"]
@@ -182,10 +220,13 @@ if __name__ == "__main__":
     parser.add_argument("version", nargs="?")
     parser.add_argument("jar", type=Path, nargs="?")
     parser.add_argument("--select")
+    parser.add_argument("--versions", action="store_true", help="Compare stable games, Forge builds and Modrinth tags")
     parser.add_argument("--logs", action="store_true")
     parser.add_argument("--release", action="store_true")
     args = parser.parse_args()
-    if args.select is not None:
+    if args.versions:
+        show_versions()
+    elif args.select is not None:
         print("ranges=" + json.dumps(select(args.select)))
     elif args.logs and args.profile:
         verify_group(args.profile, ROOT, args.release, os.getenv("GITHUB_SHA"))

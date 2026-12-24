@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- The [1.21.1 rides](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170)
+  passed with seven stock clients and then six plus one Forge client
+  reconnecting. Both showed six seats, blocked overflow and driver handoff.
+  Verified client spacing 0.6, scale 2 and the same candidate SHA-256 as
+  the six installed launches for this range. Rechecked all 26 stable games
+  with `python -B scripts/forge.py --versions`. 68.0.2 now exists, keep
+  the tested 68.0.1 pin for 26.4.1. All 49 offline tests passed.
+
 - Integrated both stores' Forge release plans and existing recovery path.
   Native plans recheck the downloaded bytes. Forge also binds each log and
   pin to the source commit. All 48 offline checks and actionlint passed.

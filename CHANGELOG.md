@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added read-only Mojang, Forge Maven and Modrinth discovery for the next
+  stable version and confirmed the multiplayer candidate on Forge 52.1.22.
+
 - Added guarded Forge validation, loader-specific catalog resolution,
   filenames, player notes and both-store plan checks. Covered missing
   evidence, metadata mutations, recovery and exact mocked upload bytes.
