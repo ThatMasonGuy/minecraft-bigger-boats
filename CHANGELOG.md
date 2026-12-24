@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Recorded the pre-Forge baseline on Gradle 9.8.0 with Java 17, 21 and 25.
+  The current six profiles and the independent listing workflow remain intact.
+
 - Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) and verified both
   [read-only workflow runs](gradle/modrinth-project-pages.md#live-update-record)
   on `main`. The CurseForge-only run skipped Modrinth. Both listings matched.

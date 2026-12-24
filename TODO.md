@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+- Started the Forge port from clean [main a386b2a](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/50608532648).
+  On 2026-12-24 all 41 offline tests, Fabric buildAllVersions and
+  verifySmokeTestMatrix, and both NeoForge build and installedTestJar
+  release builds passed. Both read-only listing checks matched.
+- Pilot a separate 1.21.1 candidate with the shared config, vanilla boat
+  mixins and six-rider assertions. Prove optional client use and test
+  each exact runtime before enabling any new store selectors.
+
 - Merged [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13) as `f836690` on 2026-12-20.
   Both [read-only checks on main](gradle/modrinth-project-pages.md#live-update-record)
   passed. Modrinth and CFWidget matched the public copy. GitHub explicitly
