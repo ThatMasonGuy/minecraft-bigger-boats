@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Allow the standalone seven-client job to verify release bytes as well
+  as candidates. It has no publishing steps or store credentials.
+
 - Added read-only Mojang, Forge Maven and Modrinth discovery for the next
   stable version and confirmed the multiplayer candidate on Forge 52.1.22.
 

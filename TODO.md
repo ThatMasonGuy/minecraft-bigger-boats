@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+- Added a separate `forge_ride_release=true` run to compare the multiplayer
+  jar with a guarded rehearsal. Confirmed Gradle rejects release builds for
+  a disabled range, 49 tests and actionlint passed. The original
+  `forge_ride=true` still selects the unpublished candidate.
+
 - The [1.21.1 rides](https://github.com/ThatMasonGuy/minecraft-bigger-boats/actions/runs/51545731170)
   passed with seven stock clients and then six plus one Forge client
   reconnecting. Both showed six seats, blocked overflow and driver handoff.
