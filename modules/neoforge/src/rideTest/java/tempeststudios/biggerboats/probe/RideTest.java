@@ -11,13 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-@Mod(value = "biggerboats_probe", dist = Dist.DEDICATED_SERVER)
-public final class RideTest {
+public abstract class RideTest {
     private static final Map<ServerPlayer, Integer> inputs = new HashMap<>();
     private static final Map<ServerPlayer, Integer> vehicleMoves = new HashMap<>();
     private static Entity boat;
@@ -28,11 +23,7 @@ public final class RideTest {
     private int tick;
     private boolean done;
 
-    public RideTest() {
-        if (Boolean.getBoolean("biggerboats.rideTest")) {
-            NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e -> run(e.getServer()));
-        }
-    }
+    protected abstract boolean expectedPeer(ServerPlayer player);
 
     public static void record(ServerPlayer player, boolean vehicle) {
         if (boat != null && player.getVehicle() == boat) {
@@ -40,7 +31,7 @@ public final class RideTest {
         }
     }
 
-    private void run(MinecraftServer server) {
+    protected final void run(MinecraftServer server) {
         if (done || !server.isDedicatedServer() || !"127.0.0.1".equals(server.getLocalIp())) {
             return;
         }
@@ -54,7 +45,7 @@ public final class RideTest {
                 require(players.size() == 7, "unexpected player count");
                 for (int i = 0; i < players.size(); i++) {
                     var player = players.get(i);
-                    require(name(player).equals("BoatTest" + (i + 1)) && player.connection.getConnectionType().isOther()
+                    require(name(player).equals("BoatTest" + (i + 1)) && expectedPeer(player)
                             && !player.isSpectator() && !player.isCreative(), "unexpected player " + name(player));
                 }
             }

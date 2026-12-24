@@ -2,6 +2,11 @@
 
 ## Current checkpoint
 
+- With only Bigger Boats on Forge 52.1.22, a fresh 1.21.1 server
+  generated four seats and reloaded six on restart. Both NeoForge
+  observers and the Forge observer compiled. All 44 offline tests and
+  actionlint passed. Run the two seven-client checks on a hosted display.
+
 - Installed Forge candidate jobs now export each tested jar, both sides'
   logs, the commit, pins and hashes. All 44 offline checks and actionlint
   passed. The local 59.0.5 server exited cleanly with test-only Forge

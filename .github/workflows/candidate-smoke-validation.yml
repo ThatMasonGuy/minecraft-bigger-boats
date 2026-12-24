@@ -3,6 +3,10 @@ name: candidate smoke validation
 on:
   workflow_dispatch:
     inputs:
+      forge_ride:
+        description: 'Run the independent seven-client Forge 1.21.1 ride test'
+        type: boolean
+        default: false
       forge_profiles:
         description: 'Forge candidate ranges separated by commas or all. Leave empty for Fabric.'
         type: string
@@ -25,7 +29,7 @@ on:
 
 jobs:
   smoke:
-    if: inputs.forge_profiles == ''
+    if: inputs.forge_profiles == '' && !inputs.forge_ride
     runs-on: ubuntu-24.04
     env:
       SDL_VIDEO_FORCE_EGL: "1"
@@ -159,3 +163,53 @@ jobs:
             build/forge-matrix/installed/*/*.log
             build/forge-matrix/smoke-*/report.json
             build/forge-matrix/smoke-*/*/*/console.log
+
+  forge-ride:
+    if: inputs.forge_ride
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: microsoft
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: temurin
+      - name: Install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
+      - name: Verify defaults and restart, then ride with and without the optional client
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          python3 -B modules/neoforge/prepare.py --forge --games 1.21.1
+          ./gradlew -p modules/forge build rideTestJar -Pforge_profile=1.20.6-1.21.1 \
+            --max-workers=3 --no-daemon --console=plain
+          printf 'eula=true\n' > "$RUNNER_TEMP/eula.txt"
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 -B modules/forge/ride.py --eula "$RUNNER_TEMP/eula.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-ride
+          overwrite: true
+          if-no-files-found: error
+          path: |
+            modules/forge/build/*/candidates/*.jar
+            build/forge-matrix/ride-*/sha256.json
+            build/forge-matrix/ride-*/**/*.log
+            build/forge-matrix/ride-*/**/crash-reports/*.txt

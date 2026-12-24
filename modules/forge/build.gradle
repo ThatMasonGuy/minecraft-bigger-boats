@@ -184,3 +184,21 @@ tasks.register('verifyForgeJar', Exec) {
     commandLine 'python', '-B', '../../scripts/forge.py', label, project.version, archive
 }
 tasks.named('check') { dependsOn 'verifyForgeJar' }
+
+// The loopback observer is a separate mod for the 1.21.1 multiplayer check.
+if (profile.anchor == '1.21.1') {
+    sourceSets {
+        rideTest {
+            java.srcDirs "$neo/legacyRide/java", "$neo/rideTest/java"
+            java.exclude '**/NeoRideObserver.java'
+            compileClasspath += sourceSets.main.compileClasspath
+        }
+    }
+    processRideTestResources { from(pack) }
+    tasks.register('rideTestJar', Jar) {
+        from sourceSets.rideTest.output
+        manifest.attributes('MixinConfigs': 'bigger-boats.ride-test.mixins.json')
+        destinationDirectory = layout.buildDirectory.dir('probes')
+        archiveFileName = 'bigger-boats-ride-test.jar'
+    }
+}

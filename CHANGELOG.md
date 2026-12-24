@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Shared the server interaction, overflow, driver and packet checks
+  across the Forge and NeoForge multiplayer test mods. Added a separate
+  Forge job to restart a real server, reconnect the test players and
+  measure six-seat spacing and model scale on one enhanced client.
+
 - Added Forge selection to the manual candidate workflow and a fast
   representative build. Keep complete evidence separate from partial
   checks and validate exact games, loader markers, hashes and commits.
