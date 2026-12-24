@@ -130,28 +130,9 @@ with `X-Api-Token` and one multipart field named `metadata`. Its JSON contains
 only `description` (the Markdown body) and `descriptionType` (`markdown`).
 The command reads the rendered result back and reports summary drift separately.
 
-### Forge copy for review
-
-The 1.3.0 files are published. These edits still need separate approval.
-The current shared copy below remains active. Review the following
-three changes together. The CurseForge summary needs a separate manual
-edit if approved. Keep the rest of the page and both galleries unchanged.
-
-Proposed short summary
-
-> Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric, NeoForge or Forge server. Players can join without the mod.
-
-Add this bullet after NeoForge in the installation section.
-
-> - **Forge** supports Minecraft 1.20 through 26.4.1, except 1.20.5 and 1.21.2. Install the Forge file that lists your Minecraft version.
-
-Replace the sentence about Bigger Boats 1.2.1 with this line.
-
-> Forge support starts with Bigger Boats 1.3.0. Only Fabric needs Fabric API.
-
 ## Summary
 
-Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric or NeoForge server. Players can join without the mod.
+Fit up to eight riders in a vanilla Minecraft boat. Set the limit on your Fabric, NeoForge or Forge server. Players can join without the mod.
 
 ## Description
 
@@ -163,8 +144,9 @@ Install one jar on your Minecraft Java server. Choose the file that matches your
 
 - **Fabric** supports Minecraft 1.20 through 26.4.1. Install Fabric API for your Minecraft version too.
 - **NeoForge** supports Minecraft 1.20.2 through 26.4.1. You only need NeoForge and Bigger Boats.
+- **Forge** supports Minecraft 1.20 through 26.4.1, except 1.20.5 and 1.21.2. Install the Forge file that lists your Minecraft version.
 
-For Minecraft 26.4.1, use Bigger Boats 1.2.1 on either loader.
+Forge support starts with Bigger Boats 1.3.0. Only Fabric needs Fabric API.
 
 Players can join and ride with a vanilla client. Installing Bigger Boats on the client is optional. With three or more riders, it spaces them along the boat and stretches the model to fit. Boats with one or two riders keep their vanilla look.
 
@@ -180,10 +162,10 @@ Missing a Minecraft version or have an idea for Bigger Boats? [Open a GitHub iss
 
 - 2026-12-24. Published [1.3.0 for all three loaders](modrinth-publishing.md#publish-history).
   Checked the summary and description on both stores before and after release.
-  Both read-only commands matched. The active copy still describes Fabric
-  and NeoForge and recommends 1.2.1 for Minecraft 26.4.1.
-  The [proposed Forge wording](#forge-copy-for-review) remains outside
-  the synced fields. No listing or gallery changes.
+  Both read-only commands matched. At release time the copy described
+  Fabric and NeoForge and recommended 1.2.1 for Minecraft 26.4.1.
+  The [Forge proposal](https://github.com/ThatMasonGuy/minecraft-bigger-boats/blob/70720229bd46210d79b36326d3b3201014d3d23d/gradle/modrinth-project-pages.md#forge-copy-for-review)
+  was separate from the synced fields. No listing or gallery changes.
 
 - 2026-12-20. Verified the [PR #13](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/13)
   workflow on `main` at [f836690](https://github.com/ThatMasonGuy/minecraft-bigger-boats/commit/f8366904af537cee14c6cb0460bda9e9acb5474f).

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Updated the shared store summary and installation instructions for Forge
+  support in 1.3.0. Listed the two unsupported Minecraft versions and
+  clarified that only Fabric needs Fabric API.
+
 ## 1.3.0 - 2026-12-24
 
 - Merged [PR #14](https://github.com/ThatMasonGuy/minecraft-bigger-boats/pull/14) and tagged
